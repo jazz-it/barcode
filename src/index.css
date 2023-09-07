@@ -19,6 +19,8 @@ html {
 
 body {
 	font-family: montserrat, arial, verdana;
+	height: 100vh;
+	overflow-y: auto; /* Add scrollbars if the content overflows the container */
 }
 
 /*form styles*/
