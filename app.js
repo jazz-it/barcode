@@ -225,7 +225,9 @@ function showStep(nextStep) {
   stepButtons.forEach((button, index) => {
     button.classList.toggle('is-current', index === currentStep);
     button.classList.toggle('is-complete', index < currentStep);
-    button.disabled = index > currentStep;
+    const canOpenNextStep = currentStep === 0 && index === 1;
+    button.classList.toggle('is-available', canOpenNextStep);
+    button.disabled = index > currentStep && !canOpenNextStep;
     button.removeAttribute('aria-current');
     if (index === currentStep) button.setAttribute('aria-current', 'step');
     button.querySelector('.stepper__number').textContent = index < currentStep ? '✓' : String(index + 1);
@@ -354,7 +356,13 @@ function connectEvents() {
   }));
   stepButtons.forEach((button) => button.addEventListener('click', () => {
     const index = Number(button.dataset.stepNav);
-    if (index < currentStep) showStep(index);
+    if (index < currentStep) {
+      showStep(index);
+    } else if (currentStep === 0 && index === 1 && validateCurrentStep()) {
+      // Platitelj je neobvezan: „Primatelj” je izravna navigacija
+      // i koristi istu validaciju kao gumb „Nastavi”.
+      showStep(1);
+    }
   }));
 
   formElement.addEventListener('submit', generate);
