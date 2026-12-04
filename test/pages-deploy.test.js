@@ -1,0 +1,90 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile, access } from 'node:fs/promises';
+import { constants } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { HUB3A_CURRENCIES as STATIC_CURRENCIES, validateStepThree as validateStaticStepThree } from '../site/lib/validation.js';
+import { PURPOSE_CODES as publishedPurposeCodes } from '../site/data/purpose-codes.js';
+
+const read = (path) => readFile(new URL(path, import.meta.url), 'utf8');
+const ROOT = fileURLToPath(new URL('../', import.meta.url));
+
+test('statička objava koristi iste validacijske module kao React izvor', async () => {
+  assert.equal(await read('../site/lib/validation.js'), await read('../src/lib/validation.js'));
+  assert.equal(await read('../site/lib/payment-models.js'), await read('../src/lib/payment-models.js'));
+  assert.equal(await read('../site/data/currencies.js'), await read('../src/data/currencies.js'));
+  assert.equal(await read('../site/data/purpose-codes.js'), await read('../src/data/purpose-codes.js'));
+  assert.equal(await read('../site/lib/autocomplete.js'), await read('../src/lib/autocomplete.js'));
+});
+
+test('GitHub Pages objava koristi relativne putanje i lokalne resurse', async () => {
+  const html = await read('../site/index.html');
+  assert.match(html, /href="\.\/styles\.css"/);
+  assert.match(html, /src="\.\/app\.js"/);
+  assert.equal((html.match(/<script type="module" src="\.\/app\.js"/g) ?? []).length, 1, 'statička aplikacija mora imati samo jednu ulaznu skriptu');
+  assert.match(html, /src="\.\/js\/pdf417\.js"/);
+  assert.doesNotMatch(html, /(?:src|href)="\/(?!\/)/);
+  for (const asset of ['../site/index.html', '../site/app.js', '../site/styles.css', '../site/data.js', '../site/js/pdf417.js', '../site/js/bcmath.js', '../site/js/libbcmath.js', '../site/lib/autocomplete.js', '../site/favicon.svg', '../site/.nojekyll']) {
+    await access(new URL(asset, import.meta.url), constants.R_OK);
+  }
+});
+
+test('statička objava koristi EUR kao nepromjenjivu valutu i istu validaciju', async () => {
+  assert.deepEqual(STATIC_CURRENCIES, ['EUR']);
+  assert.deepEqual(publishedPurposeCodes, (await import('../src/data/purpose-codes.js')).PURPOSE_CODES);
+  assert.match(validateStaticStepThree({ currency: 'USD', amount: '', model: 'HR99', reference: '', description: '' }).currency, /samo valuta EUR/);
+  const html = await read('../site/index.html');
+  assert.match(html, /id="currency"[^>]+value="EUR"[^>]+readonly/i);
+  assert.doesNotMatch(html, /currency-list|<datalist[^>]*currency/i);
+  assert.match(html, /id="currency"[^>]+readonly[^>]+aria-describedby="currency-hint"/i);
+  assert.match(await read('../site/styles.css'), /\.result-actions \.button \{ min-height: 46px; \}/);
+});
+
+test('statički obrazac ne izlaže poznate probleme i povezuje polja s porukama', async () => {
+  const html = await read('../site/index.html');
+  const app = await read('../site/app.js');
+  assert.match(html, /id="model-error" data-error-for="model"/);
+  assert.match(html, /id="purposeCode-error" data-error-for="purposeCode"/);
+  assert.match(html, /id="reference-error" data-error-for="reference"/);
+  assert.match(app, /currency: 'EUR'/);
+  assert.doesNotMatch(app, /isCopied/);
+  assert.match(app, /referenceInput.disabled = isHr99/);
+  assert.match(app, /buildHub3ARecord/);
+  assert.match(app, /validateAll/);
+  assert.match(html, /id="payer-postal-hint"/);
+  assert.match(html, /class="step-panel" data-step-panel="0"/, 'prvi korak mora biti vidljiv pri učitavanju');
+  assert.match(html, /class="step-panel is-hidden" data-step-panel="1"/);
+  assert.match(html, /class="step-panel is-hidden" data-step-panel="2"/);
+  assert.match(app, /panels\.forEach\(\(panel, index\) => panel\.classList\.toggle\('is-hidden', index !== currentStep\)\)/, 'prikazan smije biti samo aktivni korak');
+  assert.match(html, /id="global-error"[^>]*class="global-error is-hidden"|class="global-error is-hidden"[^>]*id="global-error"/);
+  assert.match(html, /class="raw-data is-hidden"/);
+  assert.match(await read('../site/styles.css'), /\.is-hidden\s*\{\s*display:\s*none\s*!important/);
+  assert.match(await read('../site/styles.css'), /\.global-error:empty, \.raw-data:empty/);
+  assert.doesNotMatch(html, /<datalist\b/);
+  assert.match(html, /role="listbox"/);
+  assert.match(html, /id="theme-toggle"/);
+  assert.match(html, /Svi podaci obrasca i generirani PDF417 zapis obrađuju se isključivo u vašem pregledniku/);
+  assert.doesNotMatch(html, /početni skup odredišta|pokrenite postupak ažuriranja iz dokumentacije/i);
+  assert.match(await read('../site/styles.css'), /\.barcode-canvas\s*\{[^}]*max-width:\s*900px/s);
+  assert.match(app, /renderer\.draw\(byteString, canvas, 3, 4, 4, 9\)/);
+  assert.match(html, /id="recipient-postal-hint"/);
+  assert.match(html, /role="status" aria-live="polite"/);
+});
+
+test('sve relativne ES module putanje statičke objave postoje', async () => {
+  for (const relativeFile of ['site/app.js', 'site/autocomplete.js']) {
+    const absoluteFile = resolve(ROOT, relativeFile);
+    const source = await readFile(absoluteFile, 'utf8');
+    const importPaths = [...source.matchAll(/from\s+['\"](\.\.?\/[^'\"]+)['\"]/g)].map((match) => match[1]);
+    assert.ok(importPaths.length > 0, `${relativeFile} treba imati očekivane lokalne module`);
+    for (const importPath of importPaths) {
+      await access(resolve(dirname(absoluteFile), importPath), constants.R_OK);
+    }
+  }
+});
+
+test('instalacijska skripta prolazi Bash provjeru sintakse', () => {
+  execFileSync('bash', ['-n', new URL('../install.sh', import.meta.url).pathname]);
+});

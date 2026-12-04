@@ -2,12 +2,14 @@
 
 Web-aplikacija za unos podataka platitelja, primatelja i plaćanja te generiranje PDF417 barkoda za hrvatski nalog za plaćanje HUB 3A.
 
+**Trenutačna verzija: 2.3.1.** U ovoj je verziji ispravljen uvoz službenog XML-a Hrvatske pošte: parser prepoznaje polja `brojPu` (poštanski broj) i `naselje` (naziv naselja).
+
 Projekt sadrži dvije inačice aplikacije:
 
 - **React/Vite inačicu** u direktoriju `src/`, namijenjenu razvoju i proširivanju aplikacije.
 - **Samostalnu statičku inačicu** u direktoriju `site/`, namijenjenu izravnoj objavi na GitHub Pagesu bez instaliranja npm paketa i bez postupka izgradnje na računalu koje služi za objavu.
 
-Uobičajeni rad aplikacije odvija se lokalno u pregledniku. Uneseni podatci ne šalju se na poslužitelj niti se za generiranje barkoda pozivaju vanjski API-ji ili CDN-ovi.
+Uobičajeni rad aplikacije odvija se lokalno u pregledniku. Uneseni podaci ne šalju se na poslužitelj niti se za generiranje barkoda pozivaju vanjski API-ji ili CDN-ovi.
 
 ---
 
@@ -55,7 +57,7 @@ Polja poštanskog broja i mjesta nude lokalne prijedloge. Odabirom jednoznačnog
 
 Nakon unosa IBAN-a aplikacija provjerava njegovu strukturu i kontrolne znamenke. Kada je IBAN valjan i vodeći broj postoji u lokalnom šifrarniku, prikazuje prepoznatu banku i njezin VBDI.
 
-U posljednjem koraku korisnik unosi podatke o plaćanju. Polje valute prikazuje fiksnu vrijednost `EUR`. Gumb za generiranje dostupan je tek kada svi obvezni podatci i sva pravila validacije prođu provjeru.
+U posljednjem koraku korisnik unosi podatke o plaćanju. Polje valute prikazuje fiksnu vrijednost `EUR`. Gumb za generiranje prikazan je u trećem koraku; generiranje se izvršava tek kada svi obvezni podaci i sva pravila validacije prođu provjeru.
 
 Nakon generiranja prikazuje se PDF417 barkod. Dostupne su akcije **Preuzmi PNG**, **Kopiraj HUB3A zapis** i **Ispis**. Moguće je prikazati i sirovi tekstualni zapis radi kontrole ili daljnje obrade.
 
@@ -188,21 +190,32 @@ Za stvarni barkod aplikacija zahtijeva potpun i valjan IBAN te sve ostale obvezn
 
 ### Poštanski brojevi i mjesta
 
-U isporučenom paketu `src/data/postal-places.json` sadrži početni skup od **60 parova poštanski broj–mjesto**. To nije potpuna baza svih hrvatskih naselja ni svih odredišnih poštanskih ureda. Sučelje zato prikazuje obavijest o ograničenju baze.
+U isporučenom paketu `src/data/postal-places.json` sadrži početni skup od **60 parova poštanski broj–mjesto**. To nije potpuna baza svih hrvatskih naselja ni svih odredišnih poštanskih ureda. Aplikacija zato omogućuje i ručni unos petoznamenkastog poštanskog broja i mjesta koje trenutačno nije u lokalnom skupu. Poznata kombinacija koja se ne podudara sa šifrarnikom odbija se kada su oba podatka prepoznata; nepoznata kombinacija ne blokira unos jer baza nije potpuna.
 
-Hrvatska pošta objavljuje podatke o poštanskim uredima u XML/XLSX obliku. Za osvježavanje lokalne baze postoji skripta:
+Hrvatska pošta objavljuje podatke o naseljima i odredišnim poštanskim uredima u XML/XLSX obliku. Za osvježavanje lokalne baze najprije instalirajte razvojne ovisnosti, a zatim pokrenite skriptu:
 
 ```bash
+npm install
 npm run postal:refresh
+npm run pages:sync
 ```
 
-Skripta može parsirati i prethodno preuzetu XML datoteku:
+Skripta preuzima službeni XML iz Hrvatske pošte. U XML-u se poštanski broj nalazi u elementu `brojPu`, a naziv naselja u elementu `naselje`; parser iz svakog zapisa izrađuje par `postalCode`–`city`. Ako automatski dohvat nije dostupan, najprije preuzmite XML u direktorij projekta, a zatim ga predajte skripti:
 
 ```bash
+curl -fL 'https://www.posta.hr/mjestaRh.aspx?vrsta=xml' -o ./mjestaRh.xml
+test -s ./mjestaRh.xml
 npm run postal:refresh -- ./mjestaRh.xml
+npm run pages:sync
 ```
 
-Uvoz treba provjeriti nakon pokretanja – osobito broj zapisa i prepoznata polja – prije nego što se ažurirani šifrarnik objavi. Aktualni potpuni XML nije bio dostupan u okruženju u kojem je pripremljen ovaj paket, pa ugrađenih 60 zapisa ne treba smatrati potpunom bazom.
+Ako ste datoteku spremili drugdje, navedite njezinu stvarnu putanju, primjerice:
+
+```bash
+npm run postal:refresh -- "$HOME/Downloads/mjestaRh.xml"
+```
+
+Skripta provjerava minimalan očekivani broj zapisa i različitih poštanskih brojeva te neće zamijeniti postojeću bazu ako je rezultat očito nepotpun. Ako navedena lokalna datoteka ne postoji, ispisuje njezinu razriješenu putanju i naredbu za preuzimanje. Nakon uvoza pregledajte broj zapisa i reprezentativne kombinacije manjih naselja prije objave. **U okruženju izrade ovog paketa nije bilo moguće dohvatiti cijeli XML zbog DNS ograničenja**, pa ugrađenih 60 zapisa i dalje nije potpuna baza. Parserovi testovi sada uključuju stvarne nazive polja `brojPu` i `naselje` koje koristi službeni XML. Potpuni izvorni XML nije bio dostupan za izravnu end-to-end provjeru u ovom okruženju.
 
 Izvor: [Hrvatska pošta – preuzimanje podataka o poštanskim uredima](https://www.posta.hr/preuzimanje-podataka-o-postanskim-uredima-6543/6543).
 
@@ -368,13 +381,14 @@ src/
     currencies.js          dopuštena valuta HUB 3A obrasca
   lib/
     validation.js          validacija podataka i izgradnja HUB3A zapisa
+    autocomplete.js         filtriranje lokalnih prijedloga
     payment-models.js      pravila modela poziva na broj
 
 site/
   index.html               statičko HTML sučelje za GitHub Pages
   app.js                   logika statičkog sučelja
   styles.css               stilovi
-  data.js                  lokalni podatci i metapodatci
+  data.js                  lokalni podaci i metapodaci
   data/                    dodatni lokalni moduli šifrarnika
   lib/                     zajednički validacijski moduli
   js/                      PDF417 biblioteka i pomoćne biblioteke
@@ -386,6 +400,7 @@ public/
 
 scripts/
   refresh-postal-data.mjs  uvoz/obnova lokalnog poštanskog šifrarnika
+  postal-data-parser.js    normalizacija i izdvajanje parova naselje–poštanski broj
   sync-pages.mjs           sinkronizacija zajedničkih datoteka u site/
 
 test/                      Node.js automatski testovi
@@ -416,7 +431,10 @@ Testni paket koristi ugrađeni Node.js test runner (`node:test`) i pokriva:
 - pravila modela i kontrolne znamenke poziva na broj
 - dopuštenu valutu i šifre namjene
 - izgradnju HUB3A zapisa i PDF417 matrice
-- relativne putanje i sinkronizaciju statičke Pages inačice
+- relativne putanje i postojanje svih modula statičke Pages inačice
+- početnu vidljivost samo prvog koraka obrasca i uvjetno prikazivanje ostalih koraka
+- lokalno ponašanje autocomplete izbornika, status prepoznavanja banke i četverostruku izvornu rezoluciju PNG-a
+- parsiranje reprezentativne XML strukture za poštanske podatke i ručni unos mjesta izvan početnog šifrarnika
 - ponašanje `install.sh` u Git repozitoriju i Git worktreeju
 
 Za objavu statičke inačice nije potrebno instalirati npm ovisnosti. Navedeni automatski testovi i razvojni alati ipak zahtijevaju Node.js; integracijski test instalacijske skripte zahtijeva i Bash, Git te `rsync`.
@@ -456,4 +474,4 @@ Statička Pages inačica koristi standardne pregledničke tehnologije i lokalno 
 
 ---
 
-*Dokumentacija odgovara strukturi paketa `barcode-generator-hr-ghpages-uxreview.zip`. Prije produkcijske uporabe provjerite aktualnost vanjskih specifikacija i osvježite lokalne šifrarnike prema službenim izvorima.*
+*Dokumentacija odgovara strukturi paketa `barcode-generator-hr-pages-postal-parser-fix.zip` (verzija 2.3.1). Prije produkcijske uporabe provjerite aktualnost vanjskih specifikacija i osvježite lokalne šifrarnike prema službenim izvorima.*

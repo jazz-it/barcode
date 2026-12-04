@@ -1,0 +1,29 @@
+{
+  "postalPlaces": {
+    "status": "full",
+    "importedAt": "2026-12-04",
+    "records": 6784,
+    "postalCodes": 899,
+    "source": "Hrvatska pošta – Naselje i odredišni poštanski ured",
+    "sourceUrl": "https://www.posta.hr/mjestaRh.aspx?vrsta=xml",
+    "note": "Lokalni šifrarnik generiran iz javno objavljenog XML izvora Hrvatske pošte."
+  },
+  "banks": {
+    "checkedAt": "2026-10-11",
+    "source": "Vodeći brojevi banaka – pregled s poveznicama na službene objave institucija",
+    "sourceUrl": "https://racunovodstvo.hr/korisne-informacije/sifrarnici/vodeci-brojevi-banaka/"
+  },
+  "paymentModels": {
+    "version": "2022-04-01",
+    "source": "HUB / FINA – Jedinstveni pregled osnovnih modela poziva na broj",
+    "sourceUrl": "https://www.hub.hr/sites/default/files/inline-files/Jedinstveni%20pregled%20osnovnih%20modela%20poziva%20na%20broj%20-%20primjena%20travanj%202022_0.pdf"
+  },
+  "currency": {
+    "allowedForHub3A": [
+      "EUR"
+    ],
+    "source": "Hrvatska poštanska banka – Uputa za popunjavanje naloga HUB 3/HUB 3A u eurima",
+    "sourceUrl": "https://www.hpb.hr/UserDocsImages/poslovni-korisnici/2023/Uputa%20za%20popunjavanje%20naloga%20HUB3_Hub3a_euro.pdf",
+    "note": "HUB 3A u ovom generatoru dopušta samo nacionalnu valutu EUR; opći ISO 4217 popis nije dopušteni skup vrijednosti za ovo polje."
+  }
+}

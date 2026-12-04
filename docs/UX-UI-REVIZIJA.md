@@ -1,0 +1,38 @@
+# UX/UI revizija i korekcije
+
+## Odluke u obrascu
+
+- **Valuta:** HUB 3A koristi EUR. Valuta je prikazana kao nepromjenjivo polje (`readonly`) iste širine, visine, tipografije i poravnanja kao ostala polja. Nema autocompletea jer nema izbora.
+- **Model i poziv na broj:** model je odvojeno validiran i pogreška se prikazuje uz model. Promjena modela uklanja zastarjelu pogrešku poziva na broj. HR99 automatski prazni i onemogućuje poziv na broj.
+- **Šifra namjene:** prijedlozi dolaze iz lokalnog šifrarnika, a ručno upisana vrijednost provjerava se prema tom popisu. Prazno polje koristi COST kao zadanu vrijednost.
+- **Poštanski broj i mjesto:** povezani su, ali se ne pogađa poštanski broj kada mjesto odgovara više zapisa. Brisanje jednog polja uklanja zastarjelu vrijednost drugoga. Poznati parovi međusobno se provjeravaju.
+- **IBAN i banka:** banka se prepoznaje iz VBDI-ja u hrvatskom IBAN-u. Narančasta točka označava da još nema 11 znakova potrebnih za izdvajanje VBDI-ja, zelena označava prepoznat VBDI, a crvena neprepoznat VBDI. Povratna informacija objavljuje se pristupačnim statusnim elementom.
+- **Višekoračni obrazac:** prikazuje se samo aktivni korak; sljedeći se otvara nakon uspješne validacije. Koraci koji još nisu dosegnuti ne mogu se otvoriti iz navigacije. Statički ulazni modul i njegov lokalni autocomplete modul provjeravaju se i na postojanje svih uvoznih putanja.
+- **Prazni elementi:** prazne globalne poruke, poruke pogreške i sirovi zapis ne zauzimaju prostor niti prikazuju okvir.
+- **Poštanski unos:** autocomplete predlaže lokalne zapise, ali ručni unos ostaje dopušten za naselja koja nisu u trenutačnom šifrarniku.
+
+## Responzivnost
+
+- Prijelom na jedan stupac aktivira se ispod 700 px.
+- Na zaslonima do 390 px smanjuju se rubni razmaci i sažima indikator koraka.
+- Polja imaju najmanje 49 px visine; glavne tipke 46–48 px, a akcije rezultata 46 px.
+- Barkod se generira u četverostrukoj izvornoj rezoluciji (4× osnovne dimenzije PDF417 matrice); pregled se skalira prema širini zaslona do najviše 900 px.
+- Smanjeno kretanje poštuje `prefers-reduced-motion`.
+
+## Pristupačnost i povratne informacije
+
+- Svako polje ima vidljivu oznaku; poruke pogreške povezuju se preko `aria-describedby` i `aria-invalid`.
+- Upute za par poštanskog broja i mjesta povezane su s oba polja.
+- Aktivni korak označen je s `aria-current="step"`; promjena koraka premješta fokus na naslov.
+- Rezultat generiranja prima fokus, a prepoznavanje banke koristi `role="status"` i `aria-live="polite"`.
+- Tipke imaju vidljiv fokus tipkovnice i dovoljno velike dodirne površine.
+
+## Uzrok ranijeg problema s prikazom
+
+Ranija Pages inačica imala je dva neovisna problema: stil `.is-hidden` nije bio definiran, a statička sinkronizacija nije kopirala lokalni modul `site/lib/autocomplete.js` koji je uvozio autocomplete. Prvi problem uzrokovao je prikaz praznih i neaktivnih elemenata, a drugi je sprječavao izvršavanje ulaznog JavaScripta. Oba su ispravljena; testovi provjeravaju CSS pravilo, početno stanje koraka i postojanje svih relativnih ES module putanja.
+
+## Provjere
+
+Automatski testovi pokrivaju validaciju, zapis HUB3A, PDF417 kodiranje i 4× rezoluciju, parsiranje reprezentativne XML strukture, relativne putanje, uvjetnu vidljivost elemenata, pristupačne reference i zamjenu postojeće GitHub Pages objave uz očuvanje `.git`, `.github` i konfiguracijskih datoteka.
+
+Vizualna provjera Chromiumom nije mogla biti provedena jer je preglednik u ovom okruženju blokiran pravilima izvršnog okruženja. Struktura HTML-a, CSS-a i programska logika provjerene su automatiziranim testovima i statičkom analizom; stvarnu provjeru na Pixelu 8 ili emulaciji širine 412 px i desktopu treba obaviti u uobičajenom pregledniku.
