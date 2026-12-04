@@ -2,7 +2,7 @@
 
 Web-aplikacija za unos podataka platitelja, primatelja i plaćanja te generiranje PDF417 barkoda za hrvatski nalog za plaćanje HUB 3A.
 
-**Trenutačna verzija: 2.4.5.** Prvi korak s podacima o platitelju u cijelosti je neobvezan. Poštanski autocomplete spaja šifrarnik naselja (`naselje`, `brojPu`, `nazivPu`) i zasebni popis poštanskih ureda; nepotpun dopunski popis ureda ne smije sakriti brojeve koji se mogu izvesti iz potpunog šifrarnika naselja.
+**Trenutačna verzija: 2.4.7.** Prvi korak s podacima o platitelju u cijelosti je neobvezan. Poštanski autocomplete koristi `brojPu` i `nazivPu` kao izričitu vezu između naselja i odredišnog ureda; naziv naselja nikada se ne koristi kao zamjenski naziv poštanskog ureda. Zasebni popis ureda služi kao dopuna samo za brojeve koji nedostaju u šifrarniku naselja.
 
 Projekt sadrži dvije inačice aplikacije:
 
@@ -34,7 +34,7 @@ Uobičajeni rad aplikacije odvija se lokalno u pregledniku. Uneseni podaci ne š
 
 - Trokoračni obrazac u kojem su sva polja platitelja neobvezna, dok su podaci primatelja i plaćanja obvezni prema pravilima obrasca.
 - Responzivno sučelje za mobilne uređaje, tablete i stolna računala, s kompaktnim zaglavljem, ograničenjem horizontalnog prelijevanja i prilagodbom mobilnoj tipkovnici.
-- Lokalni prijedlozi za poštanske brojeve, mjesta, šifre namjene i modele poziva na broj.
+- Lokalni prijedlozi za poštanske brojeve, mjesta, šifre namjene i modele poziva na broj; za ta su polja isključeni izvorni prijedlozi preglednika (`autocomplete="off"`) kako se ne bi preklapali s prilagođenim izbornicima.
 - Povezivanje poštanskog broja i mjesta te provjera poznatih kombinacija iz ugrađenog šifrarnika.
 - Provjera hrvatskog IBAN-a algoritmom MOD 97-10.
 - Prepoznavanje banke iz sedmeroznamenkastog vodećeg broja (VBDI) unutar IBAN-a.
@@ -49,11 +49,11 @@ Uobičajeni rad aplikacije odvija se lokalno u pregledniku. Uneseni podaci ne š
 
 Obrazac je podijeljen u tri koraka:
 
-1. **Platitelj** – neobvezni ime i prezime ili naziv, adresa, poštanski broj i mjesto. Korak se može preskočiti bez unosa ijednog podatka. Ako se pojedino polje ipak ispuni, njegova se duljina, format i međusobna usklađenost unesenih poštanskih podataka provjeravaju.
+1. **Platitelj** – neobvezni ime i prezime ili naziv, adresa, poštanski broj i mjesto. Korak se može preskočiti bez unosa ijednog podatka: klikom na „Nastavi” ili izravno klikom na korak „Primatelj” u navigaciji iznad obrasca. Ako se pojedino polje ipak ispuni, njegova se duljina, format i međusobna usklađenost unesenih poštanskih podataka provjeravaju.
 2. **Primatelj** – ime i prezime ili naziv, adresa, poštanski broj i mjesto te IBAN primatelja.
 3. **Plaćanje** – iznos, valuta, šifra namjene, model i poziv na broj te opis plaćanja.
 
-Polja poštanskog broja i mjesta nude odvojene lokalne prijedloge. Unos `10000` prikazuje `10000 — Zagreb`, a unos `20207` prikazuje `20207 — Mlini`; time se sprječava da više naselja istog odredišnog ureda zauzme cijeli popis prijedloga. Pretraga tolerira i jedan slučajno izostavljen znak nule: upit `2027` rangira `20207 — Mlini` ispred običnih prefiksnih rezultata, ali ih ne uklanja. U polju mjesta unos `Mlini` prikazuje `Mlini — 20207`, pri čemu točno podudaranje ima prednost. Autocomplete poštanskog broja ne ovisi o tome je li zasebni imenik ureda potpun: glavni se uredi izvode iz svih zapisa potpunog šifrarnika naselja, a dopunski se imenik samo spaja s njima. Odabirom jednoznačnog poznatog poštanskog broja automatski se popunjava pripadajući naziv odredišnog ureda. Ako mjesto ima više evidentiranih poštanskih brojeva, aplikacija ne odabire proizvoljno jedan, nego traži da korisnik odabere odgovarajući broj.
+Polja poštanskog broja i mjesta nude odvojene lokalne prijedloge. Unos `10000` prikazuje `10000 — Zagreb`, a unos `20207` prikazuje `20207 — Mlini`; time se sprječava da više naselja istog odredišnog ureda zauzme cijeli popis prijedloga. Pretraga tolerira i jedan slučajno izostavljen znak nule: upit `2027` rangira `20207 — Mlini` ispred običnih prefiksnih rezultata, ali ih ne uklanja. U polju mjesta unos `Mlini` prikazuje `Mlini — 20207`, pri čemu točno podudaranje ima prednost. Autocomplete poštanskog broja koristi isključivo naziv odredišnog ureda iz polja `nazivPu`. Naziv naselja (`naselje`) ne može postati naziv ureda samo zato što je prvo ili jedino naselje pronađeno za taj broj. Primjerice, `48306` prikazuje `48306 — Sokolovac`; `Grdak` ostaje zasebno naselje koje se nudi u polju mjesta. Zasebni imenik poštanskih ureda nadopunjuje samo brojeve koji nedostaju u šifrarniku naselja. Odabirom jednoznačnog poznatog poštanskog broja automatski se popunjava pripadajući naziv odredišnog ureda. Ako mjesto ima više evidentiranih poštanskih brojeva, aplikacija ne odabire proizvoljno jedan, nego traži da korisnik odabere odgovarajući broj.
 
 Nakon unosa IBAN-a aplikacija provjerava njegovu strukturu i kontrolne znamenke. Kada je IBAN valjan i vodeći broj postoji u lokalnom šifrarniku, prikazuje prepoznatu banku i njezin VBDI.
 
@@ -433,4 +433,4 @@ Statička Pages inačica koristi standardne pregledničke tehnologije i lokalno 
 
 ---
 
-*Dokumentacija odgovara strukturi izdanja 2.4.5. Prije produkcijske uporabe provjerite aktualnost vanjskih specifikacija i osvježite oba lokalna poštanska skupa prema službenim izvorima.*
+*Dokumentacija odgovara strukturi izdanja 2.4.7. Prije produkcijske uporabe provjerite aktualnost vanjskih specifikacija i osvježite oba lokalna poštanska skupa prema službenim izvorima.*

@@ -69,3 +69,18 @@ Automatski testovi provjeravaju podudarnost React i statičkog CSS-a, boju pozad
 - Brojčani upit s jednom izostavljenom nulom, primjerice `2027`, rangira `20207 — Mlini` ispred običnih prefiksnih rezultata, a točno podudaranje `10000` prikazuje `10000 — Zagreb`.
 - `install.sh` čuva potpuniji šifrarnik naselja koji već postoji na `main`. Nepotpun dopunski imenik poštanskih ureda sam za sebe ne blokira objavu kada potpuni šifrarnik naselja sadrži podatke `brojPu` i `nazivPu`.
 - Integracijski testovi pokrivaju prijenos baze s `main`, djelomičan imenik ureda, sinkronizaciju `site/` i objavu na `gh-pages`.
+
+
+## Izravna navigacija na korak „Primatelj” – izdanje 2.4.6
+
+Budući da su sva polja platitelja neobvezna, gumb „Primatelj” u navigaciji koraka aktivan je već na početnom koraku. Klik na njega pokreće istu provjeru kao gumb „Nastavi”, a zatim otvara korak primatelja. Time se ne zaobilaze provjere formata eventualno unesenih podataka platitelja. Treći korak ostaje nedostupan dok se ne prođe validacija podataka primatelja. Poveznice koraka povezane su s odgovarajućim panelima atributom `aria-controls`, a dostupni sljedeći korak vizualno je označen u svijetloj i tamnoj temi.
+
+## Razdvajanje browser autocompletea i lokalnog autocompletea – izdanje 2.4.7
+
+Poštanski broj, mjesto, šifra namjene i model koriste prilagođene lokalne listbox kontrole. Na tim poljima postavljen je `autocomplete="off"` kako preglednik ne bi istodobno prikazivao vlastite spremljene prijedloge. Dodatno su isključeni automatska korekcija, automatska kapitalizacija i provjera pravopisa na poljima prilagođenog autocompletea.
+
+## Naziv odredišnog poštanskog ureda – izdanje 2.4.7
+
+Naziv ureda izvodi se iz izričitog polja `nazivPu` u službenom skupu „Naselje i odredišni poštanski ured”, a ne iz naziva naselja. Za jedan poštanski broj grupiraju se zapisi i bira najčešći službeni naziv ureda. Zasebni popis poštanskih ureda nadopunjuje samo brojeve koji nedostaju u skupu naselja; ne smije nadjačati eksplicitnu vezu `brojPu` / `nazivPu`.
+
+Provjeren je primjer `48306`: Hrvatska pošta prikazuje ured „48306 SOKOLOVAC”, dok je „Grdak” jedno od naselja koja mu pripadaju. Zato se u polju poštanskog broja prikazuje „48306 — Sokolovac”, a u polju mjesta „Grdak — 48306”.

@@ -37,14 +37,17 @@ export function filterAutocompleteOptions(
 
 function officeFields(record) {
   const postalCode = String(record?.postalCode ?? record?.code ?? '').trim();
+  // Naziv poštanskog ureda mora doći iz izričitog polja `postalOffice` /
+  // `nazivPu`. Nikada ga ne izvodimo iz naziva naselja (`city`): naselje poput
+  // Grdaka može imati broj 48306, ali odredišni ured za taj broj je Sokolovac.
   const postalOffice = String(
-    record?.postalOffice ?? record?.name ?? record?.officeName ?? record?.office ?? record?.city ?? ''
+    record?.postalOffice ?? record?.officeName ?? record?.office ?? record?.name ?? ''
   ).trim();
-  const city = String(record?.city ?? record?.locality ?? record?.place ?? postalOffice).trim();
+  const city = String(record?.city ?? record?.locality ?? record?.place ?? '').trim();
   return { postalCode, postalOffice, city };
 }
 
-function addOfficeCandidate(groups, record, { preferOfficeLocation = false } = {}) {
+function addOfficeCandidate(groups, record) {
   const normalized = officeFields(record);
   if (!/^\d{5}$/.test(normalized.postalCode) || !normalized.postalOffice) return;
 
@@ -53,59 +56,56 @@ function addOfficeCandidate(groups, record, { preferOfficeLocation = false } = {
   const key = normalizeSearch(normalized.postalOffice);
   const current = names.get(key) ?? {
     postalOffice: normalized.postalOffice,
-    city: preferOfficeLocation ? (normalized.city || normalized.postalOffice) : normalized.postalOffice,
     count: 0,
-    fromOfficialDirectory: false,
+    // Sjedište poštanskog ureda potvrđeno je i u polju fizičke lokacije.
     locationMatchesOffice: false
   };
   current.count += 1;
-  if (preferOfficeLocation) {
-    current.city = normalized.city || normalized.postalOffice;
-    current.fromOfficialDirectory = true;
-    current.locationMatchesOffice ||= normalizeSearch(normalized.city) === normalizeSearch(normalized.postalOffice);
-  }
+  current.locationMatchesOffice ||= Boolean(
+    normalized.city && normalizeSearch(normalized.city) === normalizeSearch(normalized.postalOffice)
+  );
   names.set(key, current);
 }
 
 /**
  * Izgrađuje popis odredišnih poštanskih ureda.
  *
- * Važno: šifrarnik naselja obično je mnogo veći od zasebnog popisa ureda i
- * svaki njegov zapis već sadržava `brojPu` i `nazivPu`. Zasebni popis ureda
- * zato se ne smije koristiti kao zamjena za njega: ako je taj popis tek
- * djelomično uvezen, takav bi pristup sakrio sve ostale poštanske brojeve.
+ * Primarni izvor je skup „Naselje i odredišni poštanski ured”: `brojPu` i
+ * `nazivPu` izričito povezuju svako naselje s njegovim odredišnim uredom.
+ * Iz tog skupa naziv se određuje većinskim glasom za isti poštanski broj.
  *
- * Iz naselja se izvode svi brojevi i najčešći nazivi odredišnih ureda. Zasebni
- * službeni popis zatim se spaja s tim rezultatima i ima prednost za isti broj,
- * ali ne može sakriti kodove koji nedostaju u nepotpunom popisu ureda.
- * Time 10000 prikazuje Zagreb, a 20207 Mlini, bez popisa okolnih sela.
+ * Zasebni popis „Poštanski ured” služi samo kao dopuna za brojeve koji u skupu
+ * naselja nedostaju. Ne smije nadjačati izričito mapiranje `nazivPu` jer bi
+ * pogrešno parsiran naziv naselja mogao zamijeniti naziv poštanskog ureda.
+ * Primjer: Grdak je naselje koje pripada uredu 48306 Sokolovac; nije naziv
+ * poštanskog ureda.
  */
 export function buildPostalOfficeOptions(places = [], officialOffices = []) {
   const groups = new Map();
 
-  // Primarni izvor: svaki zapis naselja povezuje broj i naziv odredišnog ureda.
   for (const record of places) addOfficeCandidate(groups, record);
 
-  // Zasebni službeni popis dopunjava i potvrđuje nazive ureda. Ne koristimo
-  // ga kao zamjenski izvor jer može biti samo djelomično uvezen.
+  // Dopunski direktorij koristi se samo za kodove bez izričitog mapiranja
+  // u skupu naselja. Ako isti broj postoji u oba skupa, `nazivPu` ima prednost.
   for (const record of officialOffices) {
-    addOfficeCandidate(groups, record, { preferOfficeLocation: true });
+    const normalized = officeFields(record);
+    if (!/^\d{5}$/.test(normalized.postalCode) || !normalized.postalOffice) continue;
+    if (groups.has(normalized.postalCode) && groups.get(normalized.postalCode).size > 0) continue;
+    addOfficeCandidate(groups, record);
   }
 
   return [...groups.entries()]
     .map(([postalCode, names]) => {
       const [canonical] = [...names.values()].sort((a, b) => (
-        Number(b.fromOfficialDirectory) - Number(a.fromOfficialDirectory)
+        b.count - a.count
         || Number(b.locationMatchesOffice) - Number(a.locationMatchesOffice)
-        || b.count - a.count
-        || a.postalOffice.length - b.postalOffice.length
         || a.postalOffice.localeCompare(b.postalOffice, 'hr')
       ));
       return {
         postalCode,
-        // Za zapise naselja naziv odredišnog ureda predstavlja očekivani
-        // naziv mjesta koje se automatski popunjava uz poštanski broj.
-        city: canonical.city || canonical.postalOffice,
+        // Kod odabira poštanskog broja polje mjesta dobiva naziv odredišnog ureda,
+        // a ne proizvoljno naselje koje taj ured opslužuje.
+        city: canonical.postalOffice,
         postalOffice: canonical.postalOffice
       };
     })

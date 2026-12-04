@@ -55,3 +55,5 @@ Popis ISO 4217 koji održava SIX obuhvaća i fondovske i posebne kodove; taj op�
 ## GitHub Pages – statička objava
 
 U ZIP-u je unaprijed pripremljen sadržaj `site/` za objavu bez npm izgradnje. `install.sh` kopira ga u mapu koju već koristi GitHub Pages te štiti `.git/`, `.github/`, `CNAME` i `README.md`. Objavljivanje i odabir grane/mape i dalje se određuju postavkama repozitorija na GitHubu.
+
+Za potvrdu razlike između odredišnog ureda i naselja korištena je službena tražilica Hrvatske pošte: poštanski ured 48306 prikazan je kao SOKOLOVAC, dok je Grdak naveden kao naselje povezano s uredom 48306 Sokolovac. Službeni skupovi „Naselje i odredišni poštanski ured” i „Poštanski ured” dostupni su zasebno na stranici za preuzimanje podataka Hrvatske pošte.

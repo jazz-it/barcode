@@ -94,3 +94,19 @@ test('zasebni imenik ureda prepoznaje i kraće nazive polja', () => {
     address: 'GLAVNA 1'
   }]);
 });
+
+
+test('službeni zapis Hrvatske pošte povezuje Grdak s uredom 48306 Sokolovac', () => {
+  const parsed = {
+    mjestaRH: {
+      totalCount: '6787',
+      mjesto: [
+        { id: '1', brojPu: '48306', redBroj: '1', nazivPu: 'SOKOLOVAC', naselje: 'GRDAK', zupanija: 'KOPRIVNIČKO-KRIŽEVAČKA' },
+        { id: '2', brojPu: '48306', redBroj: '2', nazivPu: 'SOKOLOVAC', naselje: 'SOKOLOVAC', zupanija: 'KOPRIVNIČKO-KRIŽEVAČKA' }
+      ]
+    }
+  };
+  const places = extractPostalPlaces(parsed);
+  assert.ok(places.some((place) => place.postalCode === '48306' && place.city === 'Grdak' && place.postalOffice === 'Sokolovac'));
+  assert.ok(places.some((place) => place.postalCode === '48306' && place.city === 'Sokolovac' && place.postalOffice === 'Sokolovac'));
+});

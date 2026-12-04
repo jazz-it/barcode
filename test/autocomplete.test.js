@@ -60,12 +60,16 @@ test('svaki poštanski broj ostaje jedan prijedlog i ako ulazni XML ima više va
   assert.equal(matches[0].postalOffice, 'Zagreb');
 });
 
-test('stari zapisi bez naziva ureda ostaju kompatibilni', () => {
-  const legacy = buildPostalOfficeOptions([
-    { postalCode: '20207', city: 'Mlini' },
-    { postalCode: '10000', city: 'Zagreb' }
-  ]);
-  assert.deepEqual(legacy.map((item) => `${item.postalCode} — ${item.city}`), ['10000 — Zagreb', '20207 — Mlini']);
+test('stari zapisi naselja bez naziva ureda ne prikazuju se pogrešno kao poštanski uredi', () => {
+  const legacyPlaces = [
+    { postalCode: '48306', city: 'Grdak' },
+    { postalCode: '48306', city: 'Sokolovac' }
+  ];
+  const officialOffices = [
+    { postalCode: '48306', postalOffice: 'Sokolovac', city: 'Sokolovac' }
+  ];
+  const offices = buildPostalOfficeOptions(legacyPlaces, officialOffices);
+  assert.deepEqual(offices.map((item) => `${item.postalCode} — ${item.postalOffice}`), ['48306 — Sokolovac']);
 });
 
 test('polje mjesta prikazuje naselja, a ne nazive poštanskih ureda koji nisu naselja', () => {
@@ -164,4 +168,44 @@ test('točno podudaranje broja ima prednost pred djelomičnim i približnim rezu
   assert.ok(shortQueryMatches.some((office) => office.postalCode === '20270'), 'obično prefiksno podudaranje i dalje mora ostati dostupno');
   assert.equal(filterPostalOfficeOptions(options, '20207')[0].postalCode, '20207');
   assert.equal(filterPostalOfficeOptions(options, '10000')[0].postalCode, '10000');
+});
+
+test('48306 prikazuje poštanski ured Sokolovac, a ne naselje Grdak', () => {
+  const officialSettlementRows = [
+    { postalCode: '48306', city: 'Grdak', postalOffice: 'Sokolovac' },
+    { postalCode: '48306', city: 'Hudovljani', postalOffice: 'Sokolovac' },
+    { postalCode: '48306', city: 'Jankovac', postalOffice: 'Sokolovac' },
+    { postalCode: '48306', city: 'Sokolovac', postalOffice: 'Sokolovac' }
+  ];
+  // Simulacija lošeg/zastarjelog dopunskog imenika: njegov naziv ne smije
+  // nadjačati eksplicitni odnos brojPu/nazivPu iz glavnog HP šifrarnika.
+  const conflictingOfficeDirectory = [
+    { postalCode: '48306', postalOffice: 'Grdak', city: 'Grdak' }
+  ];
+
+  const offices = buildPostalOfficeOptions(officialSettlementRows, conflictingOfficeDirectory);
+  const byPostalCode = filterPostalPlaces(officialSettlementRows, '48306', 'postalCode', 8, conflictingOfficeDirectory);
+
+  assert.equal(offices.find((office) => office.postalCode === '48306')?.postalOffice, 'Sokolovac');
+  assert.deepEqual(byPostalCode.map((office) => `${office.postalCode} — ${office.postalOffice}`), [
+    '48306 — Sokolovac'
+  ]);
+
+  // Grdak ostaje valjan rezultat u polju naselja, ali nikada nije naziv ureda.
+  const settlements = buildPostalCityOptions(officialSettlementRows);
+  assert.ok(settlements.some((place) => place.city === 'Grdak' && place.postalCode === '48306'));
+});
+
+test('naselje bez polja nazivPu ne smije se pogrešno pretvoriti u poštanski ured', () => {
+  const settlements = [
+    { postalCode: '48306', city: 'Grdak' },
+    { postalCode: '48306', city: 'Sokolovac' }
+  ];
+  const offices = [
+    { postalCode: '48306', postalOffice: 'Sokolovac', city: 'Sokolovac' }
+  ];
+  const result = buildPostalOfficeOptions(settlements, offices);
+  assert.deepEqual(result.map((office) => `${office.postalCode} — ${office.postalOffice}`), [
+    '48306 — Sokolovac'
+  ]);
 });

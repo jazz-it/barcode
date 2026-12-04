@@ -152,6 +152,10 @@ function AutocompleteField({
           onBlur={() => setIsOpen(false)}
           onKeyDown={handleKeyDown}
           {...inputProps}
+          autoComplete="off"
+          autoCorrect="off"
+          autoCapitalize="off"
+          spellCheck={false}
         />
         <span className="autocomplete__indicator" aria-hidden="true">⌄</span>
       </div>
@@ -200,7 +204,6 @@ function PostalPair({ prefix, postalCode, city, errors, onChange, onSelectPlace 
         onSelect={(place) => onSelectPlace(prefix, place)}
         error={errors[`${prefix}PostalCode`]}
         inputMode="numeric"
-        autoComplete={`section-${prefix} postal-code`}
         maxLength={5}
         pattern="[0-9]{5}"
         placeholder="npr. 10000"
@@ -219,7 +222,6 @@ function PostalPair({ prefix, postalCode, city, errors, onChange, onSelectPlace 
         onChange={(value) => onChange(`${prefix}City`, value)}
         onSelect={(place) => onSelectPlace(prefix, place)}
         error={errors[`${prefix}City`]}
-        autoComplete={`section-${prefix} address-level2`}
         maxLength={25}
         placeholder="npr. Zagreb"
         aria-describedby={cityDescription}
@@ -462,11 +464,17 @@ function App() {
           <button
             type="button"
             key={item.title}
-            className={`stepper__item ${step === index ? 'is-current' : ''} ${step > index ? 'is-complete' : ''}`}
+            className={`stepper__item ${step === index ? 'is-current' : ''} ${step > index ? 'is-complete' : ''} ${step === 0 && index === 1 ? 'is-available' : ''}`}
             onClick={() => {
-              if (index < step) setStep(index);
+              if (index < step) {
+                setStep(index);
+              } else if (step === 0 && index === 1) {
+                // Platitelj je neobvezan: naslov „Primatelj” vodi izravno
+                // na sljedeći korak, uz ista pravila provjere kao „Nastavi”.
+                moveNext();
+              }
             }}
-            disabled={index > step}
+            disabled={index > step && !(step === 0 && index === 1)}
             aria-current={step === index ? 'step' : undefined}
           >
             <span className="stepper__number">{step > index ? '✓' : index + 1}</span>
