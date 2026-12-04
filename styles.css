@@ -619,68 +619,77 @@ section { min-width: 0; }
 }
 
 /*
- * Na uskim mobilnim zaslonima stepper prelazi u okomiti raspored:
- * broj je iznad naziva koraka, pa tekst više ne dijeli ograničenu širinu
- * s kružnom oznakom. Sva tri taba ostaju jednake širine i visine.
+ * Na mobilnim zaslonima zadržava se vodoravni raspored: sva tri taba imaju
+ * potpuno jednaku fleksibilnu širinu, a broj i naziv ostaju u jednom retku.
+ * Aktivni tab koristi isti round-out oblik kao na desktopu.
  */
 @media (max-width: 480px) {
   .stepper {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    display: flex;
+    flex-flow: row nowrap;
     align-items: stretch;
-    gap: 6px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    gap: 5px;
   }
 
   .stepper__item {
     box-sizing: border-box;
     display: flex;
-    flex-direction: column;
+    flex: 1 1 0;
+    width: 0;
+    max-width: 100%;
+    min-width: 0;
+    flex-direction: row;
     align-items: center;
     justify-content: center;
     gap: 5px;
-    width: 100%;
-    min-width: 0;
-    min-height: 64px;
-    padding: 8px 8px 10px;
-    text-align: center;
+    min-height: 52px;
+    padding: 7px 4px 8px;
+    text-align: left;
   }
 
   .stepper__item.is-current {
-    border-radius: 10px 10px 0 0;
+    border-radius: 14px 14px 0 0;
   }
 
   .stepper__number {
-    width: 22px;
-    height: 22px;
-    flex: 0 0 22px;
+    width: 24px;
+    height: 24px;
+    flex: 0 0 24px;
     font-size: .7rem;
   }
 
   .stepper__text {
     display: block;
-    width: 100%;
+    flex: 0 1 auto;
+    width: auto;
+    max-width: 100%;
     min-width: 0;
-    text-align: center;
+    overflow: hidden;
+    text-align: left;
   }
 
   .stepper__text strong {
     display: block;
     max-width: 100%;
     overflow: hidden;
-    font-size: clamp(.66rem, 2.9vw, .74rem);
+    font-size: clamp(.62rem, 2.8vw, .74rem);
     line-height: 1.15;
-    text-align: center;
+    letter-spacing: -.02em;
+    text-align: left;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 }
 
 @media (max-width: 350px) {
-  .stepper { gap: 4px; }
-  .stepper__item { min-height: 60px; padding: 7px 5px 8px; gap: 4px; }
-  .stepper__number { width: 20px; height: 20px; flex-basis: 20px; }
-  .stepper__text strong { font-size: .65rem; }
+  .stepper { gap: 3px; }
+  .stepper__item { gap: 3px; min-height: 48px; padding: 6px 2px 7px; }
+  .stepper__number { width: 21px; height: 21px; flex-basis: 21px; font-size: .64rem; }
+  .stepper__text strong { font-size: .6rem; }
 }
-
 
 /*
  * The active first/third tab joins the form at its outer edge. Square only
