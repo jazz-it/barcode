@@ -613,3 +613,11 @@ section { min-width: 0; }
   .barcode-frame { min-height: 0; padding: 4mm; border: 0; }
   .barcode-canvas { width: min(100%, 90mm); max-width: 90mm; }
 }
+
+/* Kratka napomena u prvom, neobveznom koraku obrasca. */
+.step-intro {
+  margin: 0.45rem 0 0;
+  color: var(--text-muted, #6b7280);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}

@@ -7,12 +7,13 @@ import {
   validateStepOne,
   validateStepTwo
 } from './lib/validation.js';
-import { banks, postalPlaces } from './data.js';
+import { banks, postalPlaces, postalOffices } from './data.js';
 import { PURPOSE_CODES as purposeCodes } from './data/purpose-codes.js';
-import { attachAutocomplete, buildPostalCityOptions, buildPostalOfficeOptions, filterAutocompleteOptions } from './autocomplete.js';
+import { attachAutocomplete, buildPostalCityOptions, buildPostalOfficeOptions, filterAutocompleteOptions, filterPostalOfficeOptions } from './autocomplete.js';
 
-const postalOfficeOptions = buildPostalOfficeOptions(postalPlaces);
-const postalCityOptions = buildPostalCityOptions(postalPlaces);
+const postalOfficeOptions = buildPostalOfficeOptions(postalPlaces, postalOffices);
+const postalCityOptions = buildPostalCityOptions(postalPlaces, postalOffices);
+const postalValidationPlaces = [...postalPlaces, ...postalOffices];
 
 const formElement = document.querySelector('#payment-form');
 const panels = [...document.querySelectorAll('[data-step-panel]')];
@@ -122,7 +123,7 @@ function initAutocompletes() {
 
     const optionsFor = (query) => {
       if (source === 'postal-code') {
-        return filterAutocompleteOptions(postalOfficeOptions, query, (place) => place.postalCode, 8, (place) => place.postalCode);
+        return filterPostalOfficeOptions(postalOfficeOptions, query, 8);
       }
       if (source === 'city') {
         return filterAutocompleteOptions(postalCityOptions, query, (place) => `${place.city} ${place.postalCode}`, 8, (place) => place.city);
@@ -134,7 +135,7 @@ function initAutocompletes() {
     };
 
     const labelFor = (option) => {
-      if (source === 'postal-code') return `${option.postalCode} — ${option.city}`;
+      if (source === 'postal-code') return `${option.postalCode} — ${option.postalOffice}`;
       if (source === 'city') return `${option.city} — ${option.postalCode}`;
       return source === 'model' ? option.label : option;
     };
@@ -241,9 +242,9 @@ function clearGlobalError() {
 function validateCurrentStep() {
   const form = readForm();
   const errors = currentStep === 0
-    ? validateStepOne(form, postalPlaces)
+    ? validateStepOne(form, postalValidationPlaces)
     : currentStep === 1
-      ? validateStepTwo(form, postalPlaces)
+      ? validateStepTwo(form, postalValidationPlaces)
       : validateStepThree(form);
   showErrors(errors);
   if (Object.keys(errors).length) {
@@ -307,7 +308,7 @@ function generate(event) {
     return;
   }
   const form = readForm();
-  const errors = validateAll(form, { postalPlaces });
+  const errors = validateAll(form, { postalPlaces: postalValidationPlaces });
   showErrors(errors);
   if (Object.keys(errors).length) {
     const firstKey = Object.keys(errors)[0];
@@ -325,7 +326,7 @@ function generate(event) {
   }
 
   try {
-    const record = buildHub3ARecord(form, { postalPlaces });
+    const record = buildHub3ARecord(form, { postalPlaces: postalValidationPlaces });
     if (!drawBarcode(record)) return;
     barcodeRecord = record;
     rawData.textContent = record;

@@ -26,7 +26,7 @@
 
       <nav class="stepper" aria-label="Koraci obrasca">
         <button type="button" class="stepper__item is-current" data-step-nav="0" aria-current="step">
-          <span class="stepper__number">1</span><span class="stepper__text"><strong>Platitelj</strong><small>Podaci osobe koja plaća</small></span>
+          <span class="stepper__number">1</span><span class="stepper__text"><strong>Platitelj</strong><small>Neobvezni podaci</small></span>
         </button>
         <button type="button" class="stepper__item" data-step-nav="1" disabled>
           <span class="stepper__number">2</span><span class="stepper__text"><strong>Primatelj</strong><small>Podaci primatelja i IBAN</small></span>
@@ -38,21 +38,21 @@
 
       <form class="form-card" id="payment-form" novalidate>
         <section class="step-panel" data-step-panel="0" aria-labelledby="payer-title">
-          <div class="section-heading"><div><p class="eyebrow">KORAK 1 OD 3</p><h2 id="payer-title" tabindex="-1">Podaci o platitelju</h2></div><span class="section-icon" aria-hidden="true">01</span></div>
+          <div class="section-heading"><div><p class="eyebrow">KORAK 1 OD 3</p><h2 id="payer-title" tabindex="-1">Podaci o platitelju</h2><p class="step-intro">Sva polja u ovom koraku su neobvezna. Možete nastaviti bez unosa.</p></div><span class="section-icon" aria-hidden="true">01</span></div>
           <div class="field-grid">
-            <div class="field"><label for="payerName">Ime i prezime / naziv</label><input id="payerName" name="payerName" autocomplete="section-payer name" aria-describedby="payerName-error" maxlength="30" placeholder="Ime, prezime ili naziv tvrtke" required /><small class="field__error" id="payerName-error" data-error-for="payerName" role="alert"></small></div>
-            <div class="field"><label for="payerAddress">Adresa</label><input id="payerAddress" name="payerAddress" autocomplete="section-payer street-address" aria-describedby="payerAddress-error" maxlength="27" placeholder="Ulica i kućni broj" required /><small class="field__error" id="payerAddress-error" data-error-for="payerAddress" role="alert"></small></div>
+            <div class="field"><label for="payerName">Ime i prezime / naziv</label><input id="payerName" name="payerName" autocomplete="section-payer name" aria-describedby="payerName-error" maxlength="30" placeholder="Ime, prezime ili naziv tvrtke" /><small class="field__error" id="payerName-error" data-error-for="payerName" role="alert"></small></div>
+            <div class="field"><label for="payerAddress">Adresa</label><input id="payerAddress" name="payerAddress" autocomplete="section-payer street-address" aria-describedby="payerAddress-error" maxlength="27" placeholder="Ulica i kućni broj" /><small class="field__error" id="payerAddress-error" data-error-for="payerAddress" role="alert"></small></div>
           </div>
           <div class="field-grid field-grid--postal">
             <div class="field autocomplete-field">
               <label for="payerPostalCode">Poštanski broj</label>
-              <div class="autocomplete__control"><input id="payerPostalCode" name="payerPostalCode" data-autocomplete="postal-code" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="payer-postal-listbox" inputmode="numeric" autocomplete="section-payer postal-code" aria-describedby="payer-postal-hint payerPostalCode-error" maxlength="5" pattern="[0-9]{5}" placeholder="npr. 10000" required /><span class="autocomplete__indicator" aria-hidden="true">⌄</span></div>
+              <div class="autocomplete__control"><input id="payerPostalCode" name="payerPostalCode" data-autocomplete="postal-code" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="payer-postal-listbox" inputmode="numeric" autocomplete="section-payer postal-code" aria-describedby="payer-postal-hint payerPostalCode-error" maxlength="5" pattern="[0-9]{5}" placeholder="npr. 10000" /><span class="autocomplete__indicator" aria-hidden="true">⌄</span></div>
               <div class="autocomplete__listbox is-hidden" id="payer-postal-listbox" role="listbox" aria-label="Prijedlozi poštanskih brojeva"></div>
               <small class="field__error" id="payerPostalCode-error" data-error-for="payerPostalCode" role="alert"></small>
             </div>
             <div class="field autocomplete-field">
               <label for="payerCity">Mjesto / grad</label>
-              <div class="autocomplete__control"><input id="payerCity" name="payerCity" data-autocomplete="city" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="payer-city-listbox" autocomplete="section-payer address-level2" aria-describedby="payer-postal-hint payerCity-error" maxlength="25" placeholder="npr. Zagreb" required /><span class="autocomplete__indicator" aria-hidden="true">⌄</span></div>
+              <div class="autocomplete__control"><input id="payerCity" name="payerCity" data-autocomplete="city" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="payer-city-listbox" autocomplete="section-payer address-level2" aria-describedby="payer-postal-hint payerCity-error" maxlength="25" placeholder="npr. Zagreb" /><span class="autocomplete__indicator" aria-hidden="true">⌄</span></div>
               <div class="autocomplete__listbox is-hidden" id="payer-city-listbox" role="listbox" aria-label="Prijedlozi mjesta"></div>
               <small class="field__error" id="payerCity-error" data-error-for="payerCity" role="alert"></small>
             </div>
