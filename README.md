@@ -2,7 +2,7 @@
 
 Web-aplikacija za unos podataka platitelja, primatelja i plaćanja te generiranje PDF417 barkoda za hrvatski nalog za plaćanje HUB 3A.
 
-**Trenutačna verzija: 2.4.9.** Prvi korak s podacima o platitelju u cijelosti je neobvezan. Poštanski autocomplete koristi `brojPu` i `nazivPu` kao izričitu vezu između naselja i odredišnog ureda; naziv naselja nikada se ne koristi kao zamjenski naziv poštanskog ureda. Zasebni službeni popis poštanskih ureda primarni je izvor prijedloga poštanskog broja; eksplicitne veze `postalOffice` / `nazivPu` iz šifrarnika naselja služe kao dopuna za nedostajuće brojeve.
+**Trenutačna verzija: 2.4.10.** Prvi korak s podacima o platitelju u cijelosti je neobvezan. Poštanski autocomplete koristi `brojPu` i `nazivPu` kao izričitu vezu između naselja i odredišnog ureda; naziv naselja nikada se ne koristi kao zamjenski naziv poštanskog ureda. Zasebni službeni popis poštanskih ureda primarni je izvor prijedloga poštanskog broja; eksplicitne veze `postalOffice` / `nazivPu` iz šifrarnika naselja služe kao dopuna za nedostajuće brojeve.
 
 Projekt sadrži dvije inačice aplikacije:
 
@@ -455,7 +455,7 @@ Statička Pages inačica koristi standardne pregledničke tehnologije i lokalno 
 
 ---
 
-*Dokumentacija odgovara strukturi izdanja 2.4.9. Prije produkcijske uporabe provjerite aktualnost vanjskih specifikacija i osvježite primarni šifrarnik „Naselje i odredišni poštanski ured”. Dopunski imenik fizičkih ureda nije obvezan.*
+*Dokumentacija odgovara strukturi izdanja 2.4.10. Prije produkcijske uporabe provjerite aktualnost vanjskih specifikacija i osvježite primarni šifrarnik „Naselje i odredišni poštanski ured”. Dopunski imenik fizičkih ureda nije obvezan.*
 
 
 ## Izdanje 2.4.9 – popravci testova instalacije
@@ -463,3 +463,12 @@ Statička Pages inačica koristi standardne pregledničke tehnologije i lokalno 
 - Integracijski testovi instalacijske skripte sada uklanjaju ANSI kontrolne sekvence prije tekstualnih usporedbi, pa nisu ovisni o bojama terminala.
 - Test migracije starog poštanskog šifrarnika samostalno stvara početne podatke, neovisno o tome sadrži li radni paket već puni šifrarnik nakon `npm run postal:refresh`.
 - Puna baza u stvarnom razvojnom projektu ostaje sačuvana; testne početne baze postoje samo u privremenim testnim direktorijima.
+
+
+## Izdanje 2.4.10 – mobilno zaglavlje koraka i zaobljeni tabovi
+
+- U mobilnom prikazu tekstualni dio `.section-heading` može se suziti bez guranja numeričke oznake koraka. `.section-icon` ima fiksnu fleksibilnu osnovu od 46 px, odnosno 36 px na zaslonima do 390 px, pa zadržava postojeće dimenzije i ne spljošti se kada opis prvog koraka prelama tekst.
+- Navigacija koraka vizualno je povezana s karticom obrasca. Aktivni tab koristi istu površinsku boju i rub kao sadržaj ispod njega, a ostali tabovi zadržavaju svoje pozadinske boje i obrube.
+- Na preglednicima koji podržavaju CSS `shape()` aktivni tab dobiva zaobljene donje prijelaze pomoću `clip-path`, prema pristupu iz [Modern CSS Round-Out Tabs](https://blog.master.dev/modern-css-round-out-tabs/). Ostali preglednici dobivaju jednostavniji fallback sa zaobljenim gornjim kutovima.
+- Dimenzije, raspored stupaca, unutarnji razmaci i tipografija steppera ostaju nepromijenjeni; uklonjen je samo razmak između navigacije i kartice kako bi aktivni tab mogao dijeliti zajednički rub s karticom.
+- CSS je sinkroniziran između React/Vite i GitHub Pages inačice.

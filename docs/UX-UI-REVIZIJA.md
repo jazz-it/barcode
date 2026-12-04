@@ -96,3 +96,12 @@ Provjeren je primjer `48306`: Hrvatska pošta prikazuje ured „48306 SOKOLOVAC�
 ## Izdanje 2.4.9 – pouzdanost testova instalacije
 
 Testovi integracije `install.sh` više ne ovise o lokalnom stanju poštanskog šifrarnika u paketu. Svaki scenarij priprema vlastite testne podatke. Tekstualne usporedbe normaliziraju ANSI escape sekvence kako bi rezultati bili jednaki u obojenom i neobojenom terminalu.
+
+
+## Mobilno zaglavlje kartice i zaobljeni stepper – izdanje 2.4.10
+
+Na uskim zaslonima prvi podređeni `div` unutar `.section-heading` sada smije se suziti (`min-width: 0; flex: 1 1 0`), dok `.section-icon` zadržava fiksnu širinu. Time se opis ne preklapa s oznakom `01`, a oznake `01`, `02` i `03` ostaju jednakih dimenzija u svim koracima.
+
+Stepper je spojen s karticom obrasca. Aktivni gumb koristi `--surface` i `--card-border`, jednake vrijednosti kao sadržaj ispod njega. Za preglednike s podrškom za `clip-path: shape()` primijenjen je round-out oblik donjih kutova, s odvojenim rubnim i unutarnjim slojem pseudoelemenata. Za starije preglednike ostaje fallback s običnim zaobljenim gornjim kutovima. Ne mijenjaju se širine stupaca, dimenzije brojeva, padding ni veličine teksta.
+
+Izvor tehnike: [Master.dev – Modern CSS Round-Out Tabs](https://blog.master.dev/modern-css-round-out-tabs/). Podrška za `shape()` potvrđena je u aktualnoj dokumentaciji [MDN-a](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/basic-shape/shape); budući da starije verzije preglednika možda ne podržavaju funkciju, CSS provjerava mogućnost pomoću `@supports` i zadržava fallback.

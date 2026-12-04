@@ -1,0 +1,62 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+
+const read = (path) => readFile(new URL(path, import.meta.url), 'utf8');
+
+async function styles() {
+  const [react, pages] = await Promise.all([
+    read('../src/styles.css'),
+    read('../site/styles.css')
+  ]);
+  assert.equal(react, pages, 'React i GitHub Pages moraju koristiti isti CSS');
+  return react;
+}
+
+test('mobilno zaglavlje koraka dopušta sužavanje teksta, ali ne i oznake 01/02/03', async () => {
+  const css = await styles();
+  const mobile = css.slice(css.indexOf('@media (max-width: 700px)'), css.indexOf('@media (max-width: 390px)'));
+  const narrow = css.slice(css.indexOf('@media (max-width: 390px)'), css.indexOf('@media (prefers-reduced-motion'));
+
+  assert.match(mobile, /\.section-heading\s*>\s*div:first-child\s*\{[^}]*flex:\s*1\s+1\s+0[^}]*min-width:\s*0/s);
+  assert.match(mobile, /\.section-heading\s+\.section-icon\s*\{[^}]*flex:\s*0\s+0\s+46px/s);
+  assert.match(narrow, /\.section-icon\s*\{[^}]*width:\s*36px[^}]*height:\s*36px[^}]*flex-basis:\s*36px/s);
+});
+
+test('aktivni stepper tab dijeli površinsku boju i rub s karticom obrasca', async () => {
+  const css = await styles();
+
+  assert.match(css, /--card-border:\s*var\(--line\)/);
+  assert.match(css, /\.stepper\s*\{[^}]*margin-bottom:\s*0/s);
+  assert.match(css, /\.form-card,\s*\.result-card\s*\{[^}]*border:\s*1px solid var\(--card-border\)/s);
+  assert.match(css, /\.stepper__item\.is-current\s*\{[^}]*border-color:\s*var\(--card-border\)[^}]*border-bottom-color:\s*var\(--surface\)[^}]*border-radius:\s*14px 14px 0 0[^}]*background:\s*var\(--surface\)/s);
+  assert.match(css, /:root\[data-theme="dark"\]\s+\.stepper__item\.is-current\s*\{[^}]*background:\s*var\(--surface\)/s);
+});
+
+test('aktivni tab koristi CSS shape() round-out efekt s kompatibilnim fallbackom', async () => {
+  const css = await styles();
+  const fallbackStart = css.indexOf('/* Fallback tab:');
+  const fallbackEnd = css.indexOf('.stepper__item.is-complete', fallbackStart);
+  const fallback = css.slice(fallbackStart, fallbackEnd);
+  const shapeStart = css.indexOf('@supports (clip-path: shape(');
+  const shapeEnd = css.indexOf('@media (prefers-reduced-motion', shapeStart);
+  const shape = css.slice(shapeStart, shapeEnd);
+
+  assert.ok(fallbackStart >= 0 && fallbackEnd > fallbackStart);
+  assert.match(fallback, /border-radius:\s*14px 14px 0 0/);
+  assert.ok(shapeStart >= 0 && shapeEnd > shapeStart);
+  assert.match(shape, /\.stepper__item\.is-current::before/);
+  assert.match(shape, /\.stepper__item\.is-current::after/);
+  assert.match(shape, /clip-path:\s*shape\(/);
+  assert.match(shape, /inset:\s*-1px -1px -1px/);
+  assert.match(shape, /inset:\s*0 0 -2px/);
+  assert.match(shape, /background:\s*var\(--card-border\)/);
+  assert.match(shape, /background:\s*var\(--surface\)/);
+});
+
+test('neaktivni tabovi zadržavaju postojeće boje i obrube', async () => {
+  const css = await styles();
+  assert.match(css, /\.stepper__item\s*\{[^}]*border:\s*1px solid var\(--line\)[^}]*background:\s*rgba\(255,255,255,0\.72\)/s);
+  assert.match(css, /\.stepper__item\.is-complete\s*\{[^}]*background:\s*#f4fbf8/);
+  assert.match(css, /\.stepper__item\.is-available\s*\{[^}]*background:\s*rgba\(255,255,255,\.9\)/);
+});

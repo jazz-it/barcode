@@ -71,7 +71,7 @@ test('statička objava koristi EUR kao nepromjenjivu valutu i istu validaciju', 
   assert.match(html, /id="currency"[^>]+readonly[^>]+aria-describedby="currency-hint"/i);
   assert.match(await read('../site/styles.css'), /\.result-actions \.button \{ min-height: 46px; \}/);
   const styles = await read('../site/styles.css');
-  assert.match(styles, /\.form-card, \.result-card \{\s*overflow:\s*visible;/, 'kartica ne smije odrezati padajući izbornik');
+  assert.match(styles, /\.form-card, \.result-card \{[^}]*overflow:\s*visible;/s, 'kartica ne smije odrezati padajući izbornik');
   assert.match(styles, /\.field-grid--postal \{[^}]*overflow:\s*visible/s, 'par poštanskih polja mora dopustiti prelijevanje listboxa');
   assert.match(styles, /\.autocomplete__option \{[^}]*white-space:\s*normal/s, 'duži prijedlozi moraju se prelamati umjesto odrezati');
 });
