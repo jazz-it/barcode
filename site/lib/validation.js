@@ -1,6 +1,6 @@
-import { PAYMENT_MODELS, validateReference } from './payment-models.js';
-import { HUB3A_CURRENCIES } from '../data/currencies.js';
-import { PURPOSE_CODES } from '../data/purpose-codes.js';
+import { PAYMENT_MODELS, validateReference } from './payment-models.js?v=2.4.14';
+import { HUB3A_CURRENCIES } from '../data/currencies.js?v=2.4.14';
+import { PURPOSE_CODES } from '../data/purpose-codes.js?v=2.4.14';
 
 export { PAYMENT_MODELS, validateReference };
 

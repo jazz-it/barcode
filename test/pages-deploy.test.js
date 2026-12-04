@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile, access } from 'node:fs/promises';
+import { readFile, access, readdir } from 'node:fs/promises';
 import { constants } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { dirname, resolve } from 'node:path';
@@ -11,13 +11,15 @@ import { buildPostalCityOptions as buildStaticPostalCityOptions, buildPostalOffi
 
 const read = (path) => readFile(new URL(path, import.meta.url), 'utf8');
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
+const packageJson = JSON.parse(await read('../package.json'));
+const stripCacheVersion = (source) => source.replace(/\?v=\d+\.\d+\.\d+/g, '');
 
 test('statička objava koristi iste validacijske module kao React izvor', async () => {
-  assert.equal(await read('../site/lib/validation.js'), await read('../src/lib/validation.js'));
-  assert.equal(await read('../site/lib/payment-models.js'), await read('../src/lib/payment-models.js'));
-  assert.equal(await read('../site/data/currencies.js'), await read('../src/data/currencies.js'));
-  assert.equal(await read('../site/data/purpose-codes.js'), await read('../src/data/purpose-codes.js'));
-  assert.equal(await read('../site/lib/autocomplete.js'), await read('../src/lib/autocomplete.js'));
+  assert.equal(stripCacheVersion(await read('../site/lib/validation.js')), await read('../src/lib/validation.js'));
+  assert.equal(stripCacheVersion(await read('../site/lib/payment-models.js')), await read('../src/lib/payment-models.js'));
+  assert.equal(stripCacheVersion(await read('../site/data/currencies.js')), await read('../src/data/currencies.js'));
+  assert.equal(stripCacheVersion(await read('../site/data/purpose-codes.js')), await read('../src/data/purpose-codes.js'));
+  assert.equal(stripCacheVersion(await read('../site/lib/autocomplete.js')), await read('../src/lib/autocomplete.js'));
 });
 
 
@@ -51,13 +53,52 @@ test('statički autocomplete izvozi i koristi zasebne popise poštanskih ureda i
 
 test('GitHub Pages objava koristi relativne putanje i lokalne resurse', async () => {
   const html = await read('../site/index.html');
-  assert.match(html, /href="\.\/styles\.css"/);
-  assert.match(html, /src="\.\/app\.js"/);
-  assert.equal((html.match(/<script type="module" src="\.\/app\.js"/g) ?? []).length, 1, 'statička aplikacija mora imati samo jednu ulaznu skriptu');
-  assert.match(html, /src="\.\/js\/pdf417\.js"/);
+  const version = packageJson.version.replaceAll('.', '\\.');
+  assert.match(html, new RegExp(`href=\"\\.\\/styles\\.css\\?v=${version}\"`));
+  assert.match(html, new RegExp(`src=\"\\.\\/app\\.js\\?v=${version}\"`));
+  assert.equal((html.match(new RegExp(`<script type=\"module\" src=\"\\.\\/app\\.js\\?v=${version}\"`, 'g')) ?? []).length, 1, 'statička aplikacija mora imati samo jednu ulaznu skriptu');
+  assert.match(html, new RegExp(`src=\"\\.\\/js\\/pdf417\\.js\\?v=${version}\"`));
   assert.doesNotMatch(html, /(?:src|href)="\/(?!\/)/);
   for (const asset of ['../site/index.html', '../site/app.js', '../site/styles.css', '../site/data.js', '../site/js/pdf417.js', '../site/js/bcmath.js', '../site/js/libbcmath.js', '../site/lib/autocomplete.js', '../site/favicon.svg', '../site/.nojekyll']) {
     await access(new URL(asset, import.meta.url), constants.R_OK);
+  }
+});
+
+test('svi statički resursi i ES moduli imaju cache-busting verziju iz package.json', async () => {
+  const expectedVersion = packageJson.version;
+
+  for (const htmlPath of ['../index.html', '../site/index.html']) {
+    const html = await read(htmlPath);
+    const references = [...html.matchAll(/\b(?:src|href)=["'](\.\/[^"']+)["']/g)].map((match) => match[1]);
+    const cacheable = references.filter((reference) => /\.(?:css|js|svg)(?:\?|$)/i.test(reference));
+    assert.ok(cacheable.length > 0, `${htmlPath} mora sadržavati lokalne resurse`);
+    for (const reference of cacheable) {
+      const url = new URL(reference, 'https://example.test/project/');
+      assert.equal(url.searchParams.get('v'), expectedVersion, `${htmlPath}: ${reference} mora imati cache verziju ${expectedVersion}`);
+    }
+  }
+
+  async function collectJsFiles(directory) {
+    const entries = await readdir(directory, { withFileTypes: true });
+    const files = [];
+    for (const entry of entries) {
+      const absolute = resolve(directory, entry.name);
+      if (entry.isDirectory()) files.push(...await collectJsFiles(absolute));
+      else if (entry.isFile() && entry.name.endsWith('.js')) files.push(absolute);
+    }
+    return files;
+  }
+
+  const moduleFiles = await collectJsFiles(resolve(ROOT, 'site'));
+  for (const moduleFile of moduleFiles) {
+    const source = await readFile(moduleFile, 'utf8');
+    const imports = [...source.matchAll(/(?:from\s+|import\s*\(\s*)["'](\.\.?\/[^"']+\.js(?:\?[^"']*)?)["']/g)].map((match) => match[1]);
+    for (const importPath of imports) {
+      const url = new URL(importPath, 'https://example.test/module/');
+      assert.equal(url.searchParams.get('v'), expectedVersion, `${moduleFile}: ${importPath} mora imati cache verziju ${expectedVersion}`);
+      const diskPath = resolve(dirname(moduleFile), importPath.split('?')[0]);
+      await access(diskPath, constants.R_OK);
+    }
   }
 });
 
@@ -126,10 +167,10 @@ test('sve relativne ES module putanje statičke objave postoje', async () => {
   for (const relativeFile of ['site/app.js', 'site/autocomplete.js']) {
     const absoluteFile = resolve(ROOT, relativeFile);
     const source = await readFile(absoluteFile, 'utf8');
-    const importPaths = [...source.matchAll(/from\s+['\"](\.\.?\/[^'\"]+)['\"]/g)].map((match) => match[1]);
+    const importPaths = [...source.matchAll(/(?:from\s+|import\s*\(\s*)['\"](\.\.?\/[^'\"]+)['\"]/g)].map((match) => match[1]);
     assert.ok(importPaths.length > 0, `${relativeFile} treba imati očekivane lokalne module`);
     for (const importPath of importPaths) {
-      await access(resolve(dirname(absoluteFile), importPath), constants.R_OK);
+      await access(resolve(dirname(absoluteFile), importPath.split('?')[0]), constants.R_OK);
     }
   }
 });

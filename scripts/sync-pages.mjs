@@ -1,4 +1,4 @@
-import { copyFile, mkdir, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import banks from '../src/data/banks.json' with { type: 'json' };
@@ -8,6 +8,8 @@ import dataMeta from '../src/data/data-meta.json' with { type: 'json' };
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const site = resolve(root, 'site');
+const packageJson = JSON.parse(await readFile(resolve(root, 'package.json'), 'utf8'));
+const assetVersion = packageJson.version;
 const copy = async (source, target) => {
   await mkdir(dirname(target), { recursive: true });
   await copyFile(source, target);
@@ -36,4 +38,47 @@ const moduleText = [
   ''
 ].join('\n');
 await writeFile(resolve(site, 'data.js'), moduleText, 'utf8');
-console.log('Statička objava sinkronizirana u direktorij site/.');
+
+// Svaka objava koristi verziju paketa kao cache-busting oznaku. Time mobilni
+// preglednici dobivaju novi URL za CSS, JavaScript i ostale lokalne resurse,
+// čak i kada se naziv datoteke nije promijenio.
+async function listFilesRecursively(directory) {
+  const entries = await readdir(directory, { withFileTypes: true });
+  const files = [];
+  for (const entry of entries) {
+    const absolute = resolve(directory, entry.name);
+    if (entry.isDirectory()) files.push(...await listFilesRecursively(absolute));
+    else if (entry.isFile()) files.push(absolute);
+  }
+  return files;
+}
+
+async function versionHtmlAssets(path) {
+  let html = await readFile(path, 'utf8');
+  html = html.replace(
+    /(\b(?:src|href)\s*=\s*["'])(\.\/[^"']+)(["'])/g,
+    (match, prefix, assetPath, suffix) => {
+      const cleanPath = assetPath.split('?')[0];
+      if (!/\.(?:css|js|svg)$/i.test(cleanPath)) return match;
+      return `${prefix}${cleanPath}?v=${assetVersion}${suffix}`;
+    }
+  );
+  await writeFile(path, html, 'utf8');
+}
+
+async function versionModuleImports(path) {
+  let source = await readFile(path, 'utf8');
+  source = source.replace(
+    /(from\s*["']|import\s*["']|import\s*\(\s*["'])(\.{1,2}\/[^"']+?\.js)(?:\?[^"']*)?(["'])/g,
+    (match, prefix, modulePath, suffix) => `${prefix}${modulePath}?v=${assetVersion}${suffix}`
+  );
+  await writeFile(path, source, 'utf8');
+}
+
+await versionHtmlAssets(resolve(root, 'index.html'));
+await versionHtmlAssets(resolve(site, 'index.html'));
+for (const file of await listFilesRecursively(site)) {
+  if (file.endsWith('.js')) await versionModuleImports(file);
+}
+
+console.log(`Statička objava sinkronizirana u direktorij site/ (cache verzija ${assetVersion}).`);
