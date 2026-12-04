@@ -7,7 +7,7 @@ if (typeof module !== 'undefined' && typeof module.exports !== 'undefined')
  * Ported from PHP - PDF417 class, version 1.0.005, from TCPDF library (http://www.tcpdf.org/)
  */
 var PDF417 = {
-	ROWHEIGHT: 4,
+	ROWHEIGHT: 3, // HUB3A zahtijeva omjer visine crtice i modula 3:1.
 	QUIETH: 2,
 	QUIETV: 2,
 
@@ -432,7 +432,7 @@ var PDF417 = {
 	 * @param ecl (int) error correction level (0-8); default -1 = automatic correction level
 	 * @param devicePixelRatio (int) determine how much extra pixel density should be added to allow for a sharper image; default window.devicePixelRatio if available
 	 */
-	draw: function(code, canvas, aspectratio, ecl, devicePixelRatio) {
+	draw: function(code, canvas, aspectratio, ecl, devicePixelRatio, fixedColumns) {
 		ecl = ecl || -1;
 		aspectratio = aspectratio || 2;
 		this.barcode_array = {};
@@ -470,6 +470,10 @@ var PDF417 = {
 		} else if (cols > 30) {
 			cols = 30;
 		}
+        // HUB3A PDF417 zapis propisuje devet podatkovnih stupaca.
+        if (Number.isInteger(fixedColumns) && fixedColumns >= 1 && fixedColumns <= 30) {
+            cols = fixedColumns;
+        }
 		var rows = Math.ceil(nce / cols);
 		var size = (cols * rows);
 		// adjust rows

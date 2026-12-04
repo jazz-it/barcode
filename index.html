@@ -1,1 +1,107 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"/><link rel="icon" href="./favicon.ico"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#000000"/><meta name="description" content="Web site created using create-react-app"/><link rel="apple-touch-icon" href="./logo192.png"/><link rel="manifest" href="./manifest.json"/><script src="./js/libbcmath.js" type="text/javascript"></script><script src="./js/bcmath.js" type="text/javascript"></script><script src="./js/pdf417.js" type="text/javascript"></script><title>Barkod generator</title><script defer="defer" src="./static/js/main.d3e9fb28.js"></script><link href="./static/css/main.bdf74fad.css" rel="stylesheet"></head><body><noscript>You need to enable JavaScript to run this app.</noscript><div id="root"></div></body></html>
+<!doctype html>
+<html lang="hr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f7fb" />
+    <meta name="description" content="Generator HUB3A PDF417 barkoda za plaćanja u eurima u Republici Hrvatskoj." />
+    <meta name="color-scheme" content="light" />
+    <title>HUB3A – generator 2D barkoda</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="page-header">
+        <div class="brand-mark" aria-hidden="true"><span>PDF</span><span>417</span></div>
+        <div>
+          <p class="eyebrow">HUB3A · PLAĆANJE U EURIMA</p>
+          <h1>Generator 2D barkoda</h1>
+          <p class="page-intro">Izradite PDF417 zapis za hrvatsku HUB3A uplatnicu. Podatci se obrađuju lokalno u pregledniku.</p>
+        </div>
+      </header>
+
+      <nav class="stepper" aria-label="Koraci obrasca">
+        <button type="button" class="stepper__item is-current" data-step-nav="0" aria-current="step">
+          <span class="stepper__number">1</span><span class="stepper__text"><strong>Platitelj</strong><small>Podaci osobe koja plaća</small></span>
+        </button>
+        <button type="button" class="stepper__item" data-step-nav="1" disabled>
+          <span class="stepper__number">2</span><span class="stepper__text"><strong>Primatelj</strong><small>Podaci primatelja i IBAN</small></span>
+        </button>
+        <button type="button" class="stepper__item" data-step-nav="2" disabled>
+          <span class="stepper__number">3</span><span class="stepper__text"><strong>Plaćanje</strong><small>Iznos i poziv na broj</small></span>
+        </button>
+      </nav>
+
+      <form class="form-card" id="payment-form" novalidate>
+        <section class="step-panel" data-step-panel="0" aria-labelledby="payer-title">
+          <div class="section-heading"><div><p class="eyebrow">KORAK 1 OD 3</p><h2 id="payer-title" tabindex="-1">Podatci o platitelju</h2></div><span class="section-icon" aria-hidden="true">01</span></div>
+          <div class="field-grid">
+            <div class="field"><label for="payerName">Ime i prezime / naziv</label><input id="payerName" name="payerName" autocomplete="section-payer name" aria-describedby="payerName-error" maxlength="30" placeholder="Ime, prezime ili naziv tvrtke" required /><small class="field__error" id="payerName-error" data-error-for="payerName" role="alert"></small></div>
+            <div class="field"><label for="payerAddress">Adresa</label><input id="payerAddress" name="payerAddress" autocomplete="section-payer street-address" aria-describedby="payerAddress-error" maxlength="27" placeholder="Ulica i kućni broj" required /><small class="field__error" id="payerAddress-error" data-error-for="payerAddress" role="alert"></small></div>
+          </div>
+          <div class="field-grid field-grid--postal">
+            <div class="field"><label for="payerPostalCode">Poštanski broj</label><input id="payerPostalCode" name="payerPostalCode" inputmode="numeric" autocomplete="section-payer postal-code" aria-describedby="payer-postal-hint payerPostalCode-error" list="postal-codes" maxlength="5" pattern="[0-9]{5}" placeholder="npr. 10000" required /><small class="field__error" id="payerPostalCode-error" data-error-for="payerPostalCode" role="alert"></small></div>
+            <div class="field"><label for="payerCity">Mjesto / grad</label><input id="payerCity" name="payerCity" autocomplete="section-payer address-level2" aria-describedby="payer-postal-hint payerCity-error" list="cities" maxlength="25" placeholder="npr. Zagreb" required /><small class="field__error" id="payerCity-error" data-error-for="payerCity" role="alert"></small></div>
+            <small class="postal-pair__hint" id="payer-postal-hint">Odabirom poznatog poštanskog broja popunjava se mjesto. Ako mjesto ima više brojeva, odaberite odgovarajući poštanski broj.</small>
+          </div>
+          <div class="form-actions form-actions--right"><button type="button" class="button button--primary" data-next>Nastavi <span aria-hidden="true">→</span></button></div>
+        </section>
+
+        <section class="step-panel is-hidden" data-step-panel="1" aria-labelledby="recipient-title">
+          <div class="section-heading"><div><p class="eyebrow">KORAK 2 OD 3</p><h2 id="recipient-title" tabindex="-1">Podatci o primatelju</h2></div><span class="section-icon" aria-hidden="true">02</span></div>
+          <div class="field-grid">
+            <div class="field"><label for="recipientName">Ime i prezime / naziv</label><input id="recipientName" name="recipientName" autocomplete="section-recipient name" aria-describedby="recipientName-error" maxlength="25" placeholder="Ime, prezime ili naziv primatelja" required /><small class="field__error" id="recipientName-error" data-error-for="recipientName" role="alert"></small></div>
+            <div class="field"><label for="recipientAddress">Adresa</label><input id="recipientAddress" name="recipientAddress" autocomplete="section-recipient street-address" aria-describedby="recipientAddress-error" maxlength="25" placeholder="Ulica i kućni broj" required /><small class="field__error" id="recipientAddress-error" data-error-for="recipientAddress" role="alert"></small></div>
+          </div>
+          <div class="field-grid field-grid--postal">
+            <div class="field"><label for="recipientPostalCode">Poštanski broj</label><input id="recipientPostalCode" name="recipientPostalCode" inputmode="numeric" autocomplete="section-recipient postal-code" aria-describedby="recipient-postal-hint recipientPostalCode-error" list="postal-codes" maxlength="5" pattern="[0-9]{5}" placeholder="npr. 21000" required /><small class="field__error" id="recipientPostalCode-error" data-error-for="recipientPostalCode" role="alert"></small></div>
+            <div class="field"><label for="recipientCity">Mjesto / grad</label><input id="recipientCity" name="recipientCity" autocomplete="section-recipient address-level2" aria-describedby="recipient-postal-hint recipientCity-error" list="cities" maxlength="25" placeholder="npr. Split" required /><small class="field__error" id="recipientCity-error" data-error-for="recipientCity" role="alert"></small></div>
+            <small class="postal-pair__hint" id="recipient-postal-hint">Odabirom poznatog poštanskog broja popunjava se mjesto. Ako mjesto ima više brojeva, odaberite odgovarajući poštanski broj.</small>
+          </div>
+          <div class="field field--iban">
+            <label for="iban">IBAN primatelja</label>
+            <input id="iban" name="iban" autocomplete="off" inputmode="text" aria-describedby="iban-hint iban-error" maxlength="26" placeholder="HR00 0000 0000 0000 0000 0" spellcheck="false" required />
+            <small class="field__hint" id="iban-hint">Hrvatski IBAN ima 21 znak. Razmaci se mogu upisati radi čitljivosti.</small>
+            <small class="field__error" id="iban-error" data-error-for="iban" role="alert"></small>
+            <p class="bank-match is-hidden" id="bank-match" role="status" aria-live="polite" aria-atomic="true"><span class="status-dot"></span>Prepoznata banka: <strong id="bank-name"></strong> <span class="bank-code" id="bank-code"></span></p>
+            <p class="field__hint is-hidden" id="bank-unknown" role="status" aria-live="polite">Vodeći broj iz IBAN-a nije pronađen u lokalnom šifrarniku.</p>
+          </div>
+          <div class="form-actions"><button type="button" class="button button--quiet" data-back>← Natrag</button><button type="button" class="button button--primary" data-next>Nastavi <span aria-hidden="true">→</span></button></div>
+        </section>
+
+        <section class="step-panel is-hidden" data-step-panel="2" aria-labelledby="payment-title">
+          <div class="section-heading"><div><p class="eyebrow">KORAK 3 OD 3</p><h2 id="payment-title" tabindex="-1">Podatci o plaćanju</h2></div><span class="section-icon" aria-hidden="true">03</span></div>
+          <div class="field-grid field-grid--payment">
+            <div class="field"><label for="amount">Iznos</label><input id="amount" name="amount" inputmode="decimal" maxlength="18" placeholder="npr. 125,50" autocomplete="off" aria-describedby="amount-error" required /><small class="field__error" id="amount-error" data-error-for="amount" role="alert"></small></div>
+            <div class="field field--readonly"><label id="currency-label" for="currency">Valuta</label><input id="currency" name="currency" value="EUR" readonly aria-describedby="currency-hint" /><small class="field__hint" id="currency-hint">Fiksna valuta HUB3A obrasca.</small></div>
+            <div class="field"><label for="purposeCode">Šifra namjene</label><input id="purposeCode" name="purposeCode" list="purpose-code-list" value="COST" maxlength="4" placeholder="npr. COST" autocomplete="off" aria-describedby="purposeCode-hint purposeCode-error" /><small class="field__hint" id="purposeCode-hint">Ako polje ostavite praznim, koristi se zadana šifra COST.</small><small class="field__error" id="purposeCode-error" data-error-for="purposeCode" role="alert"></small></div>
+            <div class="field"><label for="model">Model poziva na broj</label><input id="model" name="model" list="model-list" value="HR00" maxlength="4" placeholder="HR00" autocomplete="off" aria-describedby="model-hint model-error" required /><small class="field__hint" id="model-hint">Odaberite model iz službenog pregleda HUB/FINA.</small><small class="field__error" id="model-error" data-error-for="model" role="alert"></small></div>
+            <div class="field"><label for="reference">Poziv na broj</label><input id="reference" name="reference" inputmode="text" maxlength="22" placeholder="npr. 12345-67890-1" autocomplete="off" aria-describedby="reference-hint reference-error" /><small class="field__hint" id="reference-hint">Ako poziv ima više dijelova, odvojite ih crticom (-).</small><small class="field__error" id="reference-error" data-error-for="reference" role="alert"></small></div>
+          </div>
+          <div class="field"><label for="description">Opis plaćanja</label><input id="description" name="description" maxlength="35" placeholder="Svrha ili opis plaćanja" autocomplete="off" aria-describedby="description-error" required /><small class="field__error" id="description-error" data-error-for="description" role="alert"></small></div>
+          <div class="form-actions"><button type="button" class="button button--quiet" data-back>← Natrag</button><button type="submit" class="button button--primary">Generiraj PDF417 <span aria-hidden="true">→</span></button></div>
+        </section>
+      </form>
+
+      <datalist id="postal-codes"></datalist><datalist id="cities"></datalist><datalist id="purpose-code-list"></datalist><datalist id="model-list"></datalist>
+      <p class="global-error is-hidden" id="global-error" role="alert"></p>
+
+      <section class="result-card is-hidden" id="result-card" aria-labelledby="result-title">
+        <div class="result-header"><div><p class="eyebrow">ZAPIS JE GENERIRAN</p><h2 id="result-title" tabindex="-1">PDF417 barkod</h2></div><span class="result-status"><span class="status-dot"></span>Spremno</span></div>
+        <p class="result-intro">Barkod je generiran prema HUB3A strukturi. Prije korištenja provjerite da se podatci podudaraju s instrukcijama primatelja.</p>
+        <div class="barcode-frame"><canvas id="barcode-canvas" class="barcode-canvas" aria-label="Generirani PDF417 barkod"></canvas></div>
+        <div class="result-actions"><button type="button" class="button button--primary" id="download-png">Preuzmi PNG</button><button type="button" class="button button--secondary" id="copy-record">Kopiraj HUB3A zapis</button><button type="button" class="button button--quiet" id="print">Ispis</button></div>
+        <div class="raw-data-toggle"><button type="button" class="text-button" id="toggle-raw" aria-expanded="false">Prikaži sirovi HUB3A zapis</button><pre class="raw-data is-hidden" id="raw-data"></pre></div>
+        <p class="result-footnote">U generiranom zapisu valuta je EUR, a iznos je zapisan u centima. Barkod ne potvrđuje postojanje računa ni identitet primatelja.</p>
+      </section>
+
+      <footer class="page-footer"><span>HUB3A · PDF417 · EUR</span><span>Podatci ostaju u ovom pregledniku.</span><button type="button" class="text-button" id="reset">Očisti obrazac</button></footer>
+      <p class="data-notice" id="data-notice"></p>
+    </main>
+    <script src="./js/libbcmath.js"></script>
+    <script src="./js/bcmath.js"></script>
+    <script src="./js/pdf417.js"></script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
