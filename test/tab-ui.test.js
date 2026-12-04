@@ -75,15 +75,17 @@ test('kartica spaja gornji lijevi ili desni kut s odgovarajućim aktivnim tabom'
   assert.match(pagesApp, /formElement\.classList\.add\(`form-card--step-\$\{currentStep\}`\)/);
 });
 
-test('stepper na manjim mobilnim zaslonima slaže broj iznad naziva i daje tekstu puni prostor', async () => {
+test('mobilni stepper zadržava broj i naziv u jednom retku te svim tabovima daje jednaku širinu', async () => {
   const css = await styles();
-  const compact = css.slice(css.indexOf('@media (max-width: 480px)'), css.indexOf('@media (max-width: 350px)'));
+  const compact = css.slice(css.indexOf('@media (max-width: 480px)'), css.indexOf('/*\n * The active first/third tab'));
   const narrow = css.slice(css.indexOf('@media (max-width: 350px)'), css.indexOf('/*\n * The active first/third tab'));
 
-  assert.match(compact, /grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/);
-  assert.match(compact, /\.stepper__item\s*\{[^}]*flex-direction:\s*column[^}]*align-items:\s*center[^}]*min-height:\s*64px[^}]*padding:\s*8px 8px 10px/s);
-  assert.match(compact, /\.stepper__number\s*\{[^}]*flex:\s*0 0 22px/s);
-  assert.match(compact, /\.stepper__text\s*\{[^}]*width:\s*100%[^}]*text-align:\s*center/s);
+  assert.match(compact, /\.stepper\s*\{[^}]*display:\s*flex[^}]*flex-flow:\s*row nowrap[^}]*width:\s*100%[^}]*min-width:\s*0/s);
+  assert.match(compact, /\.stepper__item\s*\{[^}]*flex:\s*1 1 0[^}]*width:\s*0[^}]*min-width:\s*0[^}]*flex-direction:\s*row[^}]*min-height:\s*52px/s);
+  assert.match(compact, /\.stepper__number\s*\{[^}]*flex:\s*0 0 24px/s);
+  assert.match(compact, /\.stepper__text\s*\{[^}]*flex:\s*0 1 auto[^}]*min-width:\s*0/s);
   assert.match(compact, /\.stepper__text strong\s*\{[^}]*white-space:\s*nowrap/s);
-  assert.match(narrow, /\.stepper__item\s*\{[^}]*min-height:\s*60px[^}]*padding:\s*7px 5px 8px/s);
+  assert.doesNotMatch(compact, /flex-direction:\s*column/);
+  assert.match(narrow, /\.stepper__item\s*\{[^}]*min-height:\s*48px[^}]*padding:\s*6px 2px 7px/s);
+  assert.match(narrow, /\.stepper__number\s*\{[^}]*flex-basis:\s*21px/s);
 });
