@@ -50,16 +50,23 @@ test('viewport ostavlja pinch-to-zoom dostupnim i prilagođava layout mobilnoj t
 });
 
 
-test('mobilni round-out tab koristi manje lukove kako clip-path ne bi vizualno suzio aktivni tab', async () => {
+test('mobilni round-out smanjuje samo donje lukove i čuva desktopno zaobljenje gornjih kutova', async () => {
   const css = await read('../src/styles.css');
-  const desktopBefore = css.match(/\.stepper__item\.is-current::before\s*\{[^}]*--tab-girth:\s*10px/s);
-  const desktopAfter = css.match(/\.stepper__item\.is-current::after\s*\{[^}]*--tab-girth:\s*9px/s);
-  assert.ok(desktopBefore, 'desktop zadržava postojeći vanjski luk od 10 px');
-  assert.ok(desktopAfter, 'desktop zadržava postojeći unutarnji luk od 9 px');
+  const shapeStart = css.indexOf('@supports (clip-path: shape(');
+  const shapeEnd = css.indexOf('@media (prefers-reduced-motion', shapeStart);
+  const shape = css.slice(shapeStart, shapeEnd);
 
-  const mobileOverride = css.slice(css.lastIndexOf('/*\n * Na mobitelu je svaki tab'));
+  assert.match(shape, /--tab-top-girth:\s*10px/);
+  assert.match(shape, /--tab-bottom-girth:\s*10px/);
+  assert.match(shape, /--tab-top-girth:\s*9px/);
+  assert.match(shape, /--tab-bottom-girth:\s*9px/);
+  assert.match(shape, /vline to var\(--tab-top-girth\)/);
+  assert.match(shape, /curve to calc\(var\(--tab-top-girth\) \* 2\) 0/);
+  assert.match(shape, /vline to calc\(100% - var\(--tab-bottom-girth\)\)/);
+
+  const mobileOverride = css.slice(css.lastIndexOf('/*\n * Na mobitelu smanjuju se samo donji lukovi'));
   assert.match(mobileOverride, /@media\s*\(max-width:\s*480px\)[\s\S]*@supports\s*\(clip-path:\s*shape\(/);
-  assert.match(mobileOverride, /::before\s*\{\s*--tab-girth:\s*clamp\(3px,\s*1vw,\s*4px\)/);
-  assert.match(mobileOverride, /::after\s*\{\s*--tab-girth:\s*clamp\(2px,\s*0\.75vw,\s*3px\)/);
-  assert.match(mobileOverride, /20\/18 px|umjetno sužen/);
+  assert.match(mobileOverride, /::before\s*\{\s*--tab-bottom-girth:\s*clamp\(3px,\s*1vw,\s*4px\)/);
+  assert.match(mobileOverride, /::after\s*\{\s*--tab-bottom-girth:\s*clamp\(2px,\s*0\.75vw,\s*3px\)/);
+  assert.doesNotMatch(mobileOverride, /--tab-top-girth\s*:/, 'mobilna pravila ne smiju smanjiti gornje lukove');
 });

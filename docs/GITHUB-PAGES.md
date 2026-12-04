@@ -60,6 +60,6 @@ Statička objava koristi relativne putanje (`./styles.css`, `./app.js`, `./js/..
 
 ## Verzijsko osvježavanje predmemorije preglednika
 
-Skripta `npm run pages:sync` automatski dodaje `?v=<verzija-paketa>` svim lokalnim CSS, JavaScript i SVG resursima u ulaznim HTML datotekama te svim lokalnim ES-module uvozima statičke inačice. Vrijednost se čita iz `version` polja u `package.json`. Zato svako novo izdanje mora povećati verziju paketa (npr. `2.4.14` → `2.4.15`); nakon `pages:sync` preglednik dobiva nove URL-ove i ne koristi starije predmemorirane datoteke istih naziva.
+Skripta `npm run pages:sync` automatski dodaje `?v=<verzija-paketa>` svim lokalnim CSS, JavaScript i SVG resursima u ulaznim HTML datotekama te svim lokalnim ES-module uvozima statičke inačice. Vrijednost se čita iz `version` polja u `package.json`. Zato svako novo izdanje mora povećati verziju paketa (npr. `2.4.15` → `2.4.16`); nakon `pages:sync` preglednik dobiva nove URL-ove i ne koristi starije predmemorirane datoteke istih naziva.
 
 React/Vite produkcijska izgradnja dodatno koristi Viteove hashirane nazive izlaznih CSS i JavaScript datoteka. Klasične lokalne biblioteke iz `public/js/` i favicon u korijenskom HTML-u također dobivaju verzijski upitni parametar.

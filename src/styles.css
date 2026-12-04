@@ -717,26 +717,29 @@ section { min-width: 0; }
     pointer-events: none;
     clip-path: shape(
       from bottom left,
-      curve to var(--tab-girth) calc(100% - var(--tab-girth)) with var(--tab-girth) 100%,
-      vline to var(--tab-girth),
-      curve to calc(var(--tab-girth) * 2) 0 with var(--tab-girth) 0,
-      hline to calc(100% - calc(var(--tab-girth) * 2)),
-      curve to calc(100% - var(--tab-girth)) var(--tab-girth) with calc(100% - var(--tab-girth)) 0,
-      vline to calc(100% - var(--tab-girth)),
-      curve to 100% 100% with calc(100% - var(--tab-girth)) 100%
+      /* Donji lukovi: spoj s karticom; gornji lukovi: klasično zaobljenje vrha taba. */
+      curve to var(--tab-bottom-girth) calc(100% - var(--tab-bottom-girth)) with var(--tab-bottom-girth) 100%,
+      vline to var(--tab-top-girth),
+      curve to calc(var(--tab-top-girth) * 2) 0 with var(--tab-top-girth) 0,
+      hline to calc(100% - calc(var(--tab-top-girth) * 2)),
+      curve to calc(100% - var(--tab-top-girth)) var(--tab-top-girth) with calc(100% - var(--tab-top-girth)) 0,
+      vline to calc(100% - var(--tab-bottom-girth)),
+      curve to 100% 100% with calc(100% - var(--tab-bottom-girth)) 100%
     );
     content: "";
   }
 
   .stepper__item.is-current::before {
-    --tab-girth: 10px;
+    --tab-top-girth: 10px;
+    --tab-bottom-girth: 10px;
     z-index: -2;
     inset: -1px -1px -1px;
     background: var(--card-border);
   }
 
   .stepper__item.is-current::after {
-    --tab-girth: 9px;
+    --tab-top-girth: 9px;
+    --tab-bottom-girth: 9px;
     z-index: -1;
     inset: 0 0 -2px;
     background: var(--surface);
@@ -749,15 +752,14 @@ section { min-width: 0; }
 }
 
 /*
- * Na mobitelu je svaki tab znatno uži nego na desktopu. Girth od 10/9 px
- * uvlači gornji rub za 20/18 px sa svake strane, pa aktivni tab izgleda
- * umjetno sužen. Manji, proporcionalno odmjereni lukovi čuvaju isti round-out
- * efekt, ali ostavljaju dovoljno prostora za oznaku i naziv koraka.
+ * Na mobitelu smanjuju se samo donji lukovi koji spajaju tab s karticom.
+ * Gornji lukovi ostaju 10/9 px kao na desktopu, kako bi gornji kutovi
+ * zadržali jasno zaobljenje i na vrlo uskim zaslonima.
  */
 @media (max-width: 480px) {
   @supports (clip-path: shape(from bottom left, line to 100% 100%)) {
-    .stepper__item.is-current::before { --tab-girth: clamp(3px, 1vw, 4px); }
-    .stepper__item.is-current::after { --tab-girth: clamp(2px, 0.75vw, 3px); }
+    .stepper__item.is-current::before { --tab-bottom-girth: clamp(3px, 1vw, 4px); }
+    .stepper__item.is-current::after { --tab-bottom-girth: clamp(2px, 0.75vw, 3px); }
   }
 }
 
