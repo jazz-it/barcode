@@ -609,15 +609,76 @@ section { min-width: 0; }
 @media (max-width: 390px) {
   .app-shell { padding-right: 11px; padding-left: 11px; }
   .stepper { gap: 4px; }
-  .stepper__item { gap: 4px; padding: 8px 6px; }
+  .stepper__item { padding-right: 5px; padding-left: 5px; }
   .stepper__item.is-current { border-radius: 10px 10px 0 0; }
-  .stepper__number { width: 23px; height: 23px; flex-basis: 23px; }
-  .stepper__text strong { font-size: .69rem; }
   .form-card, .result-card { padding: 15px 12px; }
   .section-icon { width: 36px; height: 36px; flex-basis: 36px; }
   .button { padding: 9px 9px; font-size: .84rem; }
   .page-footer { align-items: flex-start; }
   .page-footer .text-button { flex-basis: 100%; text-align: left; }
+}
+
+/*
+ * Na uskim mobilnim zaslonima stepper prelazi u okomiti raspored:
+ * broj je iznad naziva koraka, pa tekst više ne dijeli ograničenu širinu
+ * s kružnom oznakom. Sva tri taba ostaju jednake širine i visine.
+ */
+@media (max-width: 480px) {
+  .stepper {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .stepper__item {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 100%;
+    min-width: 0;
+    min-height: 64px;
+    padding: 8px 8px 10px;
+    text-align: center;
+  }
+
+  .stepper__item.is-current {
+    border-radius: 10px 10px 0 0;
+  }
+
+  .stepper__number {
+    width: 22px;
+    height: 22px;
+    flex: 0 0 22px;
+    font-size: .7rem;
+  }
+
+  .stepper__text {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    text-align: center;
+  }
+
+  .stepper__text strong {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    font-size: clamp(.66rem, 2.9vw, .74rem);
+    line-height: 1.15;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 350px) {
+  .stepper { gap: 4px; }
+  .stepper__item { min-height: 60px; padding: 7px 5px 8px; gap: 4px; }
+  .stepper__number { width: 20px; height: 20px; flex-basis: 20px; }
+  .stepper__text strong { font-size: .65rem; }
 }
 
 

@@ -2,7 +2,7 @@
 
 Web-aplikacija za unos podataka platitelja, primatelja i plaćanja te generiranje PDF417 barkoda za hrvatski nalog za plaćanje HUB 3A.
 
-**Trenutačna verzija: 2.4.11.** Prvi korak s podacima o platitelju u cijelosti je neobvezan. Poštanski autocomplete koristi `brojPu` i `nazivPu` kao izričitu vezu između naselja i odredišnog ureda; naziv naselja nikada se ne koristi kao zamjenski naziv poštanskog ureda. Zasebni službeni popis poštanskih ureda primarni je izvor prijedloga poštanskog broja; eksplicitne veze `postalOffice` / `nazivPu` iz šifrarnika naselja služe kao dopuna za nedostajuće brojeve.
+**Trenutačna verzija: 2.4.12.** Prvi korak s podacima o platitelju u cijelosti je neobvezan. Poštanski autocomplete koristi `brojPu` i `nazivPu` kao izričitu vezu između naselja i odredišnog ureda; naziv naselja nikada se ne koristi kao zamjenski naziv poštanskog ureda. Zasebni službeni popis poštanskih ureda primarni je izvor prijedloga poštanskog broja; eksplicitne veze `postalOffice` / `nazivPu` iz šifrarnika naselja služe kao dopuna za nedostajuće brojeve.
 
 Projekt sadrži dvije inačice aplikacije:
 
@@ -455,7 +455,7 @@ Statička Pages inačica koristi standardne pregledničke tehnologije i lokalno 
 
 ---
 
-*Dokumentacija odgovara strukturi izdanja 2.4.10. Prije produkcijske uporabe provjerite aktualnost vanjskih specifikacija i osvježite primarni šifrarnik „Naselje i odredišni poštanski ured”. Dopunski imenik fizičkih ureda nije obvezan.*
+*Dokumentacija odgovara strukturi izdanja 2.4.12. Prije produkcijske uporabe provjerite aktualnost vanjskih specifikacija i osvježite primarni šifrarnik „Naselje i odredišni poštanski ured”. Dopunski imenik fizičkih ureda nije obvezan.*
 
 
 ## Izdanje 2.4.9 – popravci testova instalacije
@@ -480,3 +480,11 @@ Statička Pages inačica koristi standardne pregledničke tehnologije i lokalno 
 - React inačica označava obrazac klasom `form-card--step-N` prema aktivnom koraku; statička inačica tu klasu ažurira pri svakoj navigaciji. Time se ne oslanja na `:has()` selektor za povezivanje taba i obrasca.
 - Na mobilnim zaslonima povećan je vodoravni unutarnji razmak stepper tabova na 8 px, odnosno 6 px na zaslonima do 390 px. Brojevi, visina tabova i veličina tipografije nisu mijenjani.
 - Izmjene su jednake u React/Vite i GitHub Pages inačici.
+
+
+## Izdanje 2.4.12 – responzivni mobilni stepper
+
+- Na zaslonima širine do 480 px koraci se prikazuju okomito: broj koraka nalazi se iznad naziva. Time naziv više ne dijeli ograničenu vodoravnu širinu s kružnom oznakom.
+- Sva tri taba zadržavaju jednake širine, centriran sadržaj, vidljive bočne obrube i najmanje 64 px visine; na zaslonima do 350 px visina je 60 px.
+- Vodoravni raspored ostaje nepromijenjen na širim mobilnim zaslonima, tabletima i stolnim računalima.
+- Izmjena je jednaka u React/Vite i GitHub Pages inačici; zaobljeni aktivni tab i njegovo spajanje s karticom ostaju sačuvani.
