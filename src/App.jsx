@@ -1,8 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import banks from './data/banks.json';
 import postalPlaces from './data/postal-places.json';
+import postalOffices from './data/postal-offices.json';
 import { PURPOSE_CODES as purposeCodes } from './data/purpose-codes.js';
-import { buildPostalCityOptions, buildPostalOfficeOptions, filterAutocompleteOptions } from './lib/autocomplete.js';
+import { buildPostalCityOptions, buildPostalOfficeOptions, filterAutocompleteOptions, filterPostalOfficeOptions } from './lib/autocomplete.js';
 import {
   buildHub3ARecord,
   getBankRecognition,
@@ -31,11 +32,12 @@ const INITIAL_FORM = {
   description: ''
 };
 
-const postalOfficeOptions = buildPostalOfficeOptions(postalPlaces);
-const postalCityOptions = buildPostalCityOptions(postalPlaces);
+const postalOfficeOptions = buildPostalOfficeOptions(postalPlaces, postalOffices);
+const postalCityOptions = buildPostalCityOptions(postalPlaces, postalOffices);
+const postalValidationPlaces = [...postalPlaces, ...postalOffices];
 
 const STEPS = [
-  { title: 'Platitelj', detail: 'Podaci osobe koja plaća' },
+  { title: 'Platitelj', detail: 'Neobvezni podaci' },
   { title: 'Primatelj', detail: 'Podaci primatelja i IBAN' },
   { title: 'Plaćanje', detail: 'Iznos i poziv na broj' }
 ];
@@ -85,6 +87,7 @@ function AutocompleteField({
   getOptionLabel,
   getOptionSearchText,
   getOptionExactText,
+  filterOptions = filterAutocompleteOptions,
   onChange,
   onSelect,
   error,
@@ -96,8 +99,8 @@ function AutocompleteField({
   const [activeIndex, setActiveIndex] = useState(-1);
   const listboxId = `${id}-listbox`;
   const optionsToShow = useMemo(
-    () => filterAutocompleteOptions(options, value, getOptionSearchText, limit, getOptionExactText),
-    [options, value, getOptionSearchText, getOptionExactText, limit]
+    () => filterOptions(options, value, getOptionSearchText, limit, getOptionExactText),
+    [options, value, getOptionSearchText, getOptionExactText, filterOptions, limit]
   );
 
   const selectOption = (option) => {
@@ -175,6 +178,7 @@ function AutocompleteField({
 }
 
 function PostalPair({ prefix, postalCode, city, errors, onChange, onSelectPlace }) {
+  const required = prefix === 'recipient';
   const postalDescription = [`${prefix}-postal-hint`, errors[`${prefix}PostalCode`] ? `${prefix}-postal-error` : null].filter(Boolean).join(' ');
   const cityDescription = [`${prefix}-postal-hint`, errors[`${prefix}City`] ? `${prefix}-city-error` : null].filter(Boolean).join(' ');
   const citySearchText = (place) => `${place.city} ${place.postalCode}`;
@@ -185,11 +189,13 @@ function PostalPair({ prefix, postalCode, city, errors, onChange, onSelectPlace 
         id={`${prefix}-postal-code`}
         label="Poštanski broj"
         name={`${prefix}PostalCode`}
+        required={required}
         value={postalCode}
         options={postalOfficeOptions}
         getOptionSearchText={(place) => place.postalCode}
         getOptionExactText={(place) => place.postalCode}
-        getOptionLabel={(place) => `${place.postalCode} — ${place.city}`}
+        filterOptions={(available, query, _getSearchText, max) => filterPostalOfficeOptions(available, query, max)}
+        getOptionLabel={(place) => `${place.postalCode} — ${place.postalOffice}`}
         onChange={(value) => onChange(`${prefix}PostalCode`, value)}
         onSelect={(place) => onSelectPlace(prefix, place)}
         error={errors[`${prefix}PostalCode`]}
@@ -204,6 +210,7 @@ function PostalPair({ prefix, postalCode, city, errors, onChange, onSelectPlace 
         id={`${prefix}-city`}
         label="Mjesto / grad"
         name={`${prefix}City`}
+        required={required}
         value={city}
         options={postalCityOptions}
         getOptionSearchText={citySearchText}
@@ -359,7 +366,7 @@ function App() {
   }, [barcodeData]);
 
   const moveNext = () => {
-    const stepErrors = step === 0 ? validateStepOne(form, postalPlaces) : validateStepTwo(form, postalPlaces);
+    const stepErrors = step === 0 ? validateStepOne(form, postalValidationPlaces) : validateStepTwo(form, postalValidationPlaces);
     setErrors(stepErrors);
     if (Object.keys(stepErrors).length) {
       focusFirstError(stepErrors);
@@ -379,7 +386,7 @@ function App() {
       moveNext();
       return;
     }
-    const allErrors = validateAll(form, { postalPlaces });
+    const allErrors = validateAll(form, { postalPlaces: postalValidationPlaces });
     setErrors(allErrors);
     if (Object.keys(allErrors).length) {
       focusFirstError(allErrors);
@@ -389,7 +396,7 @@ function App() {
     }
 
     try {
-      const record = buildHub3ARecord(form, { postalPlaces });
+      const record = buildHub3ARecord(form, { postalPlaces: postalValidationPlaces });
       setBarcodeData(record);
       setBarcodeError('');
       setCopied(false);
@@ -472,7 +479,11 @@ function App() {
         {step === 0 && (
           <section aria-labelledby="payer-title">
             <div className="section-heading">
-              <div><p className="eyebrow">KORAK 1 OD 3</p><h2 id="payer-title" tabIndex={-1} ref={(node) => { headingRefs.current[0] = node; }}>Podaci o platitelju</h2></div>
+              <div>
+              <p className="eyebrow">KORAK 1 OD 3</p>
+              <h2 id="payer-title" tabIndex={-1} ref={(node) => { headingRefs.current[0] = node; }}>Podaci o platitelju</h2>
+              <p className="step-intro">Sva polja u ovom koraku su neobvezna. Možete nastaviti bez unosa.</p>
+            </div>
               <span className="section-icon" aria-hidden="true">01</span>
             </div>
             <div className="field-grid">
@@ -493,8 +504,8 @@ function App() {
               <span className="section-icon" aria-hidden="true">02</span>
             </div>
             <div className="field-grid">
-              <Field id="recipientName" label="Ime i prezime / naziv" autoComplete="section-recipient name" maxLength={25} placeholder="Ime, prezime ili naziv primatelja" value={form.recipientName} onChange={(e) => updateForm('recipientName', e.target.value)} error={errors.recipientName} />
-              <Field id="recipientAddress" label="Adresa" autoComplete="section-recipient street-address" maxLength={25} placeholder="Ulica i kućni broj" value={form.recipientAddress} onChange={(e) => updateForm('recipientAddress', e.target.value)} error={errors.recipientAddress} />
+              <Field id="recipientName" label="Ime i prezime / naziv" required autoComplete="section-recipient name" maxLength={25} placeholder="Ime, prezime ili naziv primatelja" value={form.recipientName} onChange={(e) => updateForm('recipientName', e.target.value)} error={errors.recipientName} />
+              <Field id="recipientAddress" label="Adresa" required autoComplete="section-recipient street-address" maxLength={25} placeholder="Ulica i kućni broj" value={form.recipientAddress} onChange={(e) => updateForm('recipientAddress', e.target.value)} error={errors.recipientAddress} />
             </div>
             <PostalPair prefix="recipient" postalCode={form.recipientPostalCode} city={form.recipientCity} errors={errors} onChange={updatePostalField} onSelectPlace={selectPostalPlace} />
 
@@ -502,6 +513,7 @@ function App() {
               <Field
                 id="iban"
                 label="IBAN primatelja"
+                required
                 value={form.iban}
                 onChange={(e) => updateForm('iban', e.target.value.toUpperCase())}
                 error={errors.iban}
@@ -538,7 +550,7 @@ function App() {
               <span className="section-icon" aria-hidden="true">03</span>
             </div>
             <div className="field-grid field-grid--payment">
-              <Field id="amount" label="Iznos" value={form.amount} onChange={(e) => updateForm('amount', e.target.value)} error={errors.amount} inputMode="decimal" maxLength={18} placeholder="npr. 125,50" autoComplete="off" />
+              <Field id="amount" label="Iznos" required value={form.amount} onChange={(e) => updateForm('amount', e.target.value)} error={errors.amount} inputMode="decimal" maxLength={18} placeholder="npr. 125,50" autoComplete="off" />
               <div className="field field--readonly">
                 <label id="currency-label" htmlFor="currency">Valuta</label>
                 <input id="currency" name="currency" value="EUR" readOnly aria-describedby="currency-hint" />
@@ -562,6 +574,7 @@ function App() {
               <AutocompleteField
                 id="model"
                 label="Model poziva na broj"
+                required
                 value={form.model}
                 options={PAYMENT_MODELS}
                 getOptionSearchText={(item) => `${item.code} ${item.label}`}
@@ -577,6 +590,7 @@ function App() {
               <Field
                 id="reference"
                 label="Poziv na broj"
+                required={form.model !== 'HR99'}
                 value={form.reference}
                 onChange={(e) => updateForm('reference', e.target.value.replace(/\s/g, ''))}
                 error={errors.reference}

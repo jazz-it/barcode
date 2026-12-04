@@ -1,0 +1,302 @@
+[
+  {
+    "postalCode": "10000",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb"
+  },
+  {
+    "postalCode": "10010",
+    "postalOffice": "Zagreb-Sloboština",
+    "city": "Zagreb-Sloboština"
+  },
+  {
+    "postalCode": "10020",
+    "postalOffice": "Zagreb-Novi Zagreb",
+    "city": "Zagreb-Novi Zagreb"
+  },
+  {
+    "postalCode": "10040",
+    "postalOffice": "Zagreb-Dubrava",
+    "city": "Zagreb-Dubrava"
+  },
+  {
+    "postalCode": "10090",
+    "postalOffice": "Zagreb-Susedgrad",
+    "city": "Zagreb-Susedgrad"
+  },
+  {
+    "postalCode": "10110",
+    "postalOffice": "Zagreb-Črnomerec",
+    "city": "Zagreb-Črnomerec"
+  },
+  {
+    "postalCode": "10250",
+    "postalOffice": "Lučko",
+    "city": "Lučko"
+  },
+  {
+    "postalCode": "10255",
+    "postalOffice": "Gornji Stupnik",
+    "city": "Gornji Stupnik"
+  },
+  {
+    "postalCode": "10360",
+    "postalOffice": "Sesvete",
+    "city": "Sesvete"
+  },
+  {
+    "postalCode": "10410",
+    "postalOffice": "Velika Gorica",
+    "city": "Velika Gorica"
+  },
+  {
+    "postalCode": "10430",
+    "postalOffice": "Samobor",
+    "city": "Samobor"
+  },
+  {
+    "postalCode": "10450",
+    "postalOffice": "Jastrebarsko",
+    "city": "Jastrebarsko"
+  },
+  {
+    "postalCode": "10470",
+    "postalOffice": "Brdovec",
+    "city": "Brdovec"
+  },
+  {
+    "postalCode": "20000",
+    "postalOffice": "Dubrovnik",
+    "city": "Dubrovnik"
+  },
+  {
+    "postalCode": "20207",
+    "postalOffice": "Mlini",
+    "city": "Mlini"
+  },
+  {
+    "postalCode": "21000",
+    "postalOffice": "Split",
+    "city": "Split"
+  },
+  {
+    "postalCode": "21210",
+    "postalOffice": "Solin",
+    "city": "Solin"
+  },
+  {
+    "postalCode": "21220",
+    "postalOffice": "Trogir",
+    "city": "Trogir"
+  },
+  {
+    "postalCode": "21300",
+    "postalOffice": "Makarska",
+    "city": "Makarska"
+  },
+  {
+    "postalCode": "21310",
+    "postalOffice": "Omiš",
+    "city": "Omiš"
+  },
+  {
+    "postalCode": "21400",
+    "postalOffice": "Supetar",
+    "city": "Supetar"
+  },
+  {
+    "postalCode": "22000",
+    "postalOffice": "Šibenik",
+    "city": "Šibenik"
+  },
+  {
+    "postalCode": "22202",
+    "postalOffice": "Primošten",
+    "city": "Primošten"
+  },
+  {
+    "postalCode": "23000",
+    "postalOffice": "Zadar",
+    "city": "Zadar"
+  },
+  {
+    "postalCode": "23210",
+    "postalOffice": "Biograd na Moru",
+    "city": "Biograd na Moru"
+  },
+  {
+    "postalCode": "23250",
+    "postalOffice": "Pag",
+    "city": "Pag"
+  },
+  {
+    "postalCode": "23420",
+    "postalOffice": "Benkovac",
+    "city": "Benkovac"
+  },
+  {
+    "postalCode": "31000",
+    "postalOffice": "Osijek",
+    "city": "Osijek"
+  },
+  {
+    "postalCode": "31220",
+    "postalOffice": "Višnjevac",
+    "city": "Višnjevac"
+  },
+  {
+    "postalCode": "31300",
+    "postalOffice": "Beli Manastir",
+    "city": "Beli Manastir"
+  },
+  {
+    "postalCode": "31400",
+    "postalOffice": "Đakovo",
+    "city": "Đakovo"
+  },
+  {
+    "postalCode": "31500",
+    "postalOffice": "Našice",
+    "city": "Našice"
+  },
+  {
+    "postalCode": "32000",
+    "postalOffice": "Vukovar",
+    "city": "Vukovar"
+  },
+  {
+    "postalCode": "32100",
+    "postalOffice": "Vinkovci",
+    "city": "Vinkovci"
+  },
+  {
+    "postalCode": "33000",
+    "postalOffice": "Virovitica",
+    "city": "Virovitica"
+  },
+  {
+    "postalCode": "34000",
+    "postalOffice": "Požega",
+    "city": "Požega"
+  },
+  {
+    "postalCode": "35000",
+    "postalOffice": "Slavonski Brod",
+    "city": "Slavonski Brod"
+  },
+  {
+    "postalCode": "40000",
+    "postalOffice": "Čakovec",
+    "city": "Čakovec"
+  },
+  {
+    "postalCode": "40323",
+    "postalOffice": "Prelog",
+    "city": "Prelog"
+  },
+  {
+    "postalCode": "42000",
+    "postalOffice": "Varaždin",
+    "city": "Varaždin"
+  },
+  {
+    "postalCode": "42220",
+    "postalOffice": "Novi Marof",
+    "city": "Novi Marof"
+  },
+  {
+    "postalCode": "43000",
+    "postalOffice": "Bjelovar",
+    "city": "Bjelovar"
+  },
+  {
+    "postalCode": "44000",
+    "postalOffice": "Sisak",
+    "city": "Sisak"
+  },
+  {
+    "postalCode": "45000",
+    "postalOffice": "Novska",
+    "city": "Novska"
+  },
+  {
+    "postalCode": "47000",
+    "postalOffice": "Karlovac",
+    "city": "Karlovac"
+  },
+  {
+    "postalCode": "48000",
+    "postalOffice": "Koprivnica",
+    "city": "Koprivnica"
+  },
+  {
+    "postalCode": "49000",
+    "postalOffice": "Krapina",
+    "city": "Krapina"
+  },
+  {
+    "postalCode": "51000",
+    "postalOffice": "Rijeka",
+    "city": "Rijeka"
+  },
+  {
+    "postalCode": "51260",
+    "postalOffice": "Crikvenica",
+    "city": "Crikvenica"
+  },
+  {
+    "postalCode": "51300",
+    "postalOffice": "Delnice",
+    "city": "Delnice"
+  },
+  {
+    "postalCode": "51410",
+    "postalOffice": "Opatija",
+    "city": "Opatija"
+  },
+  {
+    "postalCode": "51500",
+    "postalOffice": "Krk",
+    "city": "Krk"
+  },
+  {
+    "postalCode": "52000",
+    "postalOffice": "Pazin",
+    "city": "Pazin"
+  },
+  {
+    "postalCode": "52100",
+    "postalOffice": "Pula",
+    "city": "Pula"
+  },
+  {
+    "postalCode": "52210",
+    "postalOffice": "Rovinj",
+    "city": "Rovinj"
+  },
+  {
+    "postalCode": "52341",
+    "postalOffice": "Žminj",
+    "city": "Žminj"
+  },
+  {
+    "postalCode": "53000",
+    "postalOffice": "Gospić",
+    "city": "Gospić"
+  },
+  {
+    "postalCode": "53220",
+    "postalOffice": "Otočac",
+    "city": "Otočac"
+  },
+  {
+    "postalCode": "53270",
+    "postalOffice": "Senj",
+    "city": "Senj"
+  },
+  {
+    "postalCode": "53291",
+    "postalOffice": "Novalja",
+    "city": "Novalja"
+  }
+]

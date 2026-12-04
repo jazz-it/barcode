@@ -23,6 +23,8 @@ Zapis sadržava 14 redaka odvojenih znakom LF (`\n`):
 
 Na kraju zapisa dodaje se završni LF. Kodna stranica teksta je UTF-8. Polja se ne dopunjuju do maksimalne duljine; iznos je iznimka i popunjava se vodećim nulama. Nije dopušteno automatski kratiti tekst jer bi se time mogla promijeniti svrha naloga.
 
+**Podaci o platitelju (retci 4–6) neobvezni su.** Mogu ostati potpuno prazni. Ako je unesen samo dio podataka, provjerava se ispravnost unesenih vrijednosti; poštanski broj i mjesto mogu biti oba prazna, a ako se unese samo jedno od njih, provjerava se samostalno. Ako su uneseni oba, provjerava se njihova međusobna usklađenost kada je kombinacija poznata u lokalnom šifrarniku. Podaci primatelja i plaćanja ostaju obvezni prema pravilima aplikacije.
+
 ## Hrvatski IBAN i bankovni vodeći broj
 
 Prema konstrukciji koju propisuje HNB, hrvatski IBAN ima 21 znak: `HR`, dvije kontrolne znamenke, sedmeroznamenkasti vodeći broj institucije i deset znamenaka računa. Aplikacija provjerava strukturu i kontrolne znamenke algoritmom MOD 97-10. Nakon uspješne provjere iz znakova 5–11 izdvaja VBDI i traži banku u lokalnom `banks.json`.
@@ -80,4 +82,4 @@ Provjera kontrolne znamenke dokazuje samo da su znamenke matematički sukladne a
 
 ## Valuta HUB 3A
 
-Za HUB 3A obrazac prihvaća se isključivo nacionalna valuta `EUR`. Aplikacija zato prikazuje autocomplete s jedinom dopuštenom vrijednošću `EUR` i validira je prije serijalizacije. Unos drugih ISO 4217 oznaka, uključujući USD i povijesni HRK, odbija se. Izvor: HPB, *Uputa za popunjavanje naloga HUB 3 i HUB 3A u eurima*, odjeljak „Valuta plaćanja i iznos“: https://www.hpb.hr/UserDocsImages/poslovni-korisnici/2023/Uputa%20za%20popunjavanje%20naloga%20HUB3_Hub3a_euro.pdf.
+Za HUB 3A obrazac prihvaća se isključivo nacionalna valuta `EUR`. Aplikacija zato prikazuje nepromjenjivo polje `EUR` i validira ga prije serijalizacije. Unos drugih ISO 4217 oznaka, uključujući USD i povijesni HRK, odbija se. Izvor: HPB, *Uputa za popunjavanje naloga HUB 3 i HUB 3A u eurima*, odjeljak „Valuta plaćanja i iznos“: https://www.hpb.hr/UserDocsImages/poslovni-korisnici/2023/Uputa%20za%20popunjavanje%20naloga%20HUB3_Hub3a_euro.pdf.

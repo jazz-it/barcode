@@ -4,6 +4,7 @@ import {
   buildPostalCityOptions,
   buildPostalOfficeOptions,
   filterAutocompleteOptions,
+  filterPostalOfficeOptions,
   filterPostalPlaces
 } from '../src/lib/autocomplete.js';
 
@@ -24,10 +25,10 @@ test('poštanski broj prikazuje jedan odredišni ured, a ne sva pripadajuća nas
   assert.equal(options.length, 3, 'svaki poštanski broj smije se pojaviti samo jednom');
 
   const mlini = filterPostalPlaces(places, '20207', 'postalCode');
-  assert.deepEqual(mlini.map((item) => `${item.postalCode} — ${item.city}`), ['20207 — Mlini']);
+  assert.deepEqual(mlini.map((item) => `${item.postalCode} — ${item.postalOffice}`), ['20207 — Mlini']);
 
   const zagreb = filterPostalPlaces(places, '10000', 'postalCode');
-  assert.deepEqual(zagreb.map((item) => `${item.postalCode} — ${item.city}`), ['10000 — Zagreb']);
+  assert.deepEqual(zagreb.map((item) => `${item.postalCode} — ${item.postalOffice}`), ['10000 — Zagreb']);
 });
 
 test('pretraga po nazivu naselja prikazuje točno naselje i pripadajući broj na prvom mjestu', () => {
@@ -56,7 +57,7 @@ test('svaki poštanski broj ostaje jedan prijedlog i ako ulazni XML ima više va
   ];
   const matches = filterPostalPlaces(data, '10000', 'postalCode');
   assert.equal(matches.length, 1);
-  assert.equal(matches[0].city, 'Zagreb');
+  assert.equal(matches[0].postalOffice, 'Zagreb');
 });
 
 test('stari zapisi bez naziva ureda ostaju kompatibilni', () => {
@@ -67,21 +68,100 @@ test('stari zapisi bez naziva ureda ostaju kompatibilni', () => {
   assert.deepEqual(legacy.map((item) => `${item.postalCode} — ${item.city}`), ['10000 — Zagreb', '20207 — Mlini']);
 });
 
-test('polje mjesta nudi i naziv poštanskog ureda ako nije zasebno evidentiran kao naselje', () => {
+test('polje mjesta prikazuje naselja, a ne nazive poštanskih ureda koji nisu naselja', () => {
   const data = [
     { postalCode: '10000', city: 'Zagreb-Donji Grad', postalOffice: 'Zagreb' },
     { postalCode: '10000', city: 'Zagreb-Gornji Grad', postalOffice: 'Zagreb' }
   ];
   const cityOptions = buildPostalCityOptions(data);
-  assert.ok(cityOptions.some((item) => item.city === 'Zagreb' && item.postalCode === '10000'));
   assert.ok(cityOptions.some((item) => item.city === 'Zagreb-Donji Grad' && item.postalCode === '10000'));
-  const matches = filterPostalPlaces(data, 'Zagreb', 'city');
-  assert.equal(matches[0].city, 'Zagreb');
-  assert.equal(matches[0].postalCode, '10000');
+  assert.ok(cityOptions.some((item) => item.city === 'Zagreb-Gornji Grad' && item.postalCode === '10000'));
+  assert.equal(cityOptions.some((item) => item.city === 'Zagreb' && item.postalCode === '10000'), false);
 });
 
  test('generičko filtriranje rangira potpuno podudaranje prije djelomičnog', () => {
   const values = ['Mlini Gornji', 'Mlini', 'Mlini Donji'];
   const filtered = filterAutocompleteOptions(values, 'Mlini', (value) => value, 8);
   assert.equal(filtered[0], 'Mlini');
+});
+
+
+test('zasebni šifrarnik poštanskih ureda ima prednost pred naseljima', () => {
+  const settlements = [
+    { postalCode: '10000', city: 'Zagreb-Donji Grad' },
+    { postalCode: '10000', city: 'Zagreb-Gornji Grad' },
+    { postalCode: '20207', city: 'Plat' },
+    { postalCode: '20207', city: 'Srebreno' }
+  ];
+  const offices = [
+    { postalCode: '10000', postalOffice: 'Zagreb', city: 'Zagreb' },
+    { postalCode: '20207', postalOffice: 'Mlini', city: 'Mlini' }
+  ];
+  const options = buildPostalOfficeOptions(settlements, offices);
+  assert.deepEqual(options.map((office) => `${office.postalCode} — ${office.postalOffice}`), [
+    '10000 — Zagreb',
+    '20207 — Mlini'
+  ]);
+  assert.equal(filterPostalOfficeOptions(options, '10000')[0].postalOffice, 'Zagreb');
+  assert.equal(filterPostalOfficeOptions(options, '20207')[0].postalOffice, 'Mlini');
+  assert.equal(filterPostalOfficeOptions(options, '2027')[0].postalCode, '20207');
+});
+
+test('polje mjesta zadržava stvarna naselja, a može ponuditi i sjedište ureda', () => {
+  const settlements = [
+    { postalCode: '20207', city: 'Plat', postalOffice: 'Mlini' },
+    { postalCode: '20207', city: 'Srebreno', postalOffice: 'Mlini' },
+    { postalCode: '10000', city: 'Zagreb-Donji Grad', postalOffice: 'Zagreb' }
+  ];
+  const offices = [
+    { postalCode: '10000', postalOffice: 'Zagreb', city: 'Zagreb' },
+    { postalCode: '20207', postalOffice: 'Mlini', city: 'Mlini' }
+  ];
+  const cities = buildPostalCityOptions(settlements, offices);
+  assert.ok(cities.some((item) => item.city === 'Zagreb' && item.postalCode === '10000'));
+  assert.ok(cities.some((item) => item.city === 'Zagreb-Donji Grad' && item.postalCode === '10000'));
+  assert.ok(cities.some((item) => item.city === 'Mlini' && item.postalCode === '20207'));
+});
+
+
+test('djelomični popis poštanskih ureda ne skriva urede izvedive iz potpunog šifrarnika naselja', () => {
+  const fullSettlementMap = [
+    { postalCode: '20207', city: 'Mlini', postalOffice: 'Mlini' },
+    { postalCode: '20207', city: 'Plat', postalOffice: 'Mlini' },
+    { postalCode: '20207', city: 'Srebreno', postalOffice: 'Mlini' },
+    { postalCode: '10000', city: 'Zagreb-Donji Grad', postalOffice: 'Zagreb' },
+    { postalCode: '10000', city: 'Zagreb-Gornji Grad', postalOffice: 'Zagreb' },
+    { postalCode: '42220', city: 'Novi Marof', postalOffice: 'Novi Marof' }
+  ];
+  // Simulira aktualno stanje u kojem zasebni popis poštanskih ureda sadrži
+  // samo početnih 60 stavki, ali je potpuni šifrarnik naselja već uvezen.
+  const partialOfficeDirectory = [
+    // Ovaj ured nije nužno prisutan u skupu naselja; popis je namjerno samo dopunski.
+    { postalCode: '10010', postalOffice: 'Zagreb-Sloboština', city: 'Zagreb' }
+  ];
+
+  const options = buildPostalOfficeOptions(fullSettlementMap, partialOfficeDirectory);
+  assert.deepEqual(options.map((office) => `${office.postalCode} — ${office.postalOffice}`), [
+    '10000 — Zagreb',
+    '10010 — Zagreb-Sloboština',
+    '20207 — Mlini',
+    '42220 — Novi Marof'
+  ]);
+  assert.equal(filterPostalOfficeOptions(options, '2027')[0].postalCode, '20207');
+  assert.equal(filterPostalOfficeOptions(options, '20207')[0].postalOffice, 'Mlini');
+  assert.equal(filterPostalOfficeOptions(options, '10000')[0].postalOffice, 'Zagreb');
+});
+
+test('točno podudaranje broja ima prednost pred djelomičnim i približnim rezultatima', () => {
+  const options = [
+    { postalCode: '12027', postalOffice: 'Primjer A', city: 'Primjer A' },
+    { postalCode: '20207', postalOffice: 'Mlini', city: 'Mlini' },
+    { postalCode: '20270', postalOffice: 'Primjer B', city: 'Primjer B' },
+    { postalCode: '10000', postalOffice: 'Zagreb', city: 'Zagreb' }
+  ];
+  const shortQueryMatches = filterPostalOfficeOptions(options, '2027');
+  assert.equal(shortQueryMatches[0].postalCode, '20207', 'jedan izostavljeni znak 0 treba rangirati prije običnog prefiksa');
+  assert.ok(shortQueryMatches.some((office) => office.postalCode === '20270'), 'obično prefiksno podudaranje i dalje mora ostati dostupno');
+  assert.equal(filterPostalOfficeOptions(options, '20207')[0].postalCode, '20207');
+  assert.equal(filterPostalOfficeOptions(options, '10000')[0].postalCode, '10000');
 });

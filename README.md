@@ -2,7 +2,7 @@
 
 Web-aplikacija za unos podataka platitelja, primatelja i plaćanja te generiranje PDF417 barkoda za hrvatski nalog za plaćanje HUB 3A.
 
-**Trenutačna verzija: 2.4.3.** Poštanski šifrarnik čuva naselje (`naselje`), broj odredišnog ureda (`brojPu`) i naziv ureda (`nazivPu`). Autocomplete poštanskog broja prikazuje jedinstvene poštanske urede, a autocomplete mjesta zasebno prikazuje naselja.
+**Trenutačna verzija: 2.4.5.** Prvi korak s podacima o platitelju u cijelosti je neobvezan. Poštanski autocomplete spaja šifrarnik naselja (`naselje`, `brojPu`, `nazivPu`) i zasebni popis poštanskih ureda; nepotpun dopunski popis ureda ne smije sakriti brojeve koji se mogu izvesti iz potpunog šifrarnika naselja.
 
 Projekt sadrži dvije inačice aplikacije:
 
@@ -32,7 +32,7 @@ Uobičajeni rad aplikacije odvija se lokalno u pregledniku. Uneseni podaci ne š
 
 ## Mogućnosti
 
-- Trokoračni obrazac za unos podataka platitelja, primatelja i plaćanja.
+- Trokoračni obrazac u kojem su sva polja platitelja neobvezna, dok su podaci primatelja i plaćanja obvezni prema pravilima obrasca.
 - Responzivno sučelje za mobilne uređaje, tablete i stolna računala, s kompaktnim zaglavljem, ograničenjem horizontalnog prelijevanja i prilagodbom mobilnoj tipkovnici.
 - Lokalni prijedlozi za poštanske brojeve, mjesta, šifre namjene i modele poziva na broj.
 - Povezivanje poštanskog broja i mjesta te provjera poznatih kombinacija iz ugrađenog šifrarnika.
@@ -49,11 +49,11 @@ Uobičajeni rad aplikacije odvija se lokalno u pregledniku. Uneseni podaci ne š
 
 Obrazac je podijeljen u tri koraka:
 
-1. **Platitelj** – ime i prezime ili naziv, adresa, poštanski broj i mjesto.
+1. **Platitelj** – neobvezni ime i prezime ili naziv, adresa, poštanski broj i mjesto. Korak se može preskočiti bez unosa ijednog podatka. Ako se pojedino polje ipak ispuni, njegova se duljina, format i međusobna usklađenost unesenih poštanskih podataka provjeravaju.
 2. **Primatelj** – ime i prezime ili naziv, adresa, poštanski broj i mjesto te IBAN primatelja.
 3. **Plaćanje** – iznos, valuta, šifra namjene, model i poziv na broj te opis plaćanja.
 
-Polja poštanskog broja i mjesta nude odvojene lokalne prijedloge. Unos `10000` prikazuje `10000 — Zagreb`, a unos `20207` prikazuje `20207 — Mlini`; time se sprječava da više naselja istog odredišnog ureda zauzme cijeli popis prijedloga. U polju mjesta unos `Mlini` prikazuje `Mlini — 20207`, pri čemu točno podudaranje ima prednost. Odabirom jednoznačnog poznatog poštanskog broja automatski se popunjava pripadajući naziv odredišnog ureda. Ako mjesto ima više evidentiranih poštanskih brojeva, aplikacija ne odabire proizvoljno jedan, nego traži da korisnik odabere odgovarajući broj.
+Polja poštanskog broja i mjesta nude odvojene lokalne prijedloge. Unos `10000` prikazuje `10000 — Zagreb`, a unos `20207` prikazuje `20207 — Mlini`; time se sprječava da više naselja istog odredišnog ureda zauzme cijeli popis prijedloga. Pretraga tolerira i jedan slučajno izostavljen znak nule: upit `2027` rangira `20207 — Mlini` ispred običnih prefiksnih rezultata, ali ih ne uklanja. U polju mjesta unos `Mlini` prikazuje `Mlini — 20207`, pri čemu točno podudaranje ima prednost. Autocomplete poštanskog broja ne ovisi o tome je li zasebni imenik ureda potpun: glavni se uredi izvode iz svih zapisa potpunog šifrarnika naselja, a dopunski se imenik samo spaja s njima. Odabirom jednoznačnog poznatog poštanskog broja automatski se popunjava pripadajući naziv odredišnog ureda. Ako mjesto ima više evidentiranih poštanskih brojeva, aplikacija ne odabire proizvoljno jedan, nego traži da korisnik odabere odgovarajući broj.
 
 Nakon unosa IBAN-a aplikacija provjerava njegovu strukturu i kontrolne znamenke. Kada je IBAN valjan i vodeći broj postoji u lokalnom šifrarniku, prikazuje prepoznatu banku i njezin VBDI.
 
@@ -67,7 +67,7 @@ Validacija se provodi u pregledniku prije generiranja zapisa. Osnovna logika nal
 
 ### Platitelj i primatelj
 
-Tekstualna polja provjeravaju se prema ograničenjima HUB3A formata, dopuštenim znakovima i duljinama. U aplikaciji su definirana sljedeća ograničenja:
+Tekstualna polja primatelja provjeravaju se prema ograničenjima HUB3A formata, dopuštenim znakovima i duljinama. Sva polja platitelja neobvezna su: mogu ostati prazna, ali ako korisnik unese vrijednost, ona se provjerava prema istim pravilima duljine i dopuštenih znakova. Poštanski broj i mjesto platitelja također mogu ostati oba prazna; ako se unese samo jedan podatak, provjerava se samostalno, a ako se unesu oba, provjerava se njihova poznata međusobna veza. U aplikaciji su definirana sljedeća ograničenja:
 
 | Podatak | Najveća duljina |
 |---|---:|
@@ -190,34 +190,47 @@ Za stvarni barkod aplikacija zahtijeva potpun i valjan IBAN te sve ostale obvezn
 
 ### Poštanski brojevi i mjesta
 
-U isporučenom paketu `src/data/postal-places.json` sadrži početni skup od **60 parova poštanski broj–mjesto**. To nije potpuna baza svih hrvatskih naselja ni svih odredišnih poštanskih ureda. Aplikacija zato omogućuje i ručni unos petoznamenkastog poštanskog broja i mjesta koje trenutačno nije u lokalnom skupu. Poznata kombinacija koja se ne podudara sa šifrarnikom odbija se kada su oba podatka prepoznata; nepoznata kombinacija ne blokira unos jer baza nije potpuna.
+Projekt koristi dva odvojena skupa podataka Hrvatske pošte:
 
-Hrvatska pošta objavljuje podatke o naseljima i odredišnim poštanskim uredima u XML/XLSX obliku. Za osvježavanje lokalne baze najprije instalirajte razvojne ovisnosti, a zatim pokrenite skriptu:
+- `src/data/postal-places.json` – zapisi naselja i pripadajućeg odredišnog ureda. Svaki zapis povezuje `naselje`, `brojPu` i `nazivPu` (u aplikaciji `city`, `postalCode` i `postalOffice`).
+- `src/data/postal-offices.json` – zaseban imenik poštanskih ureda s njihovim brojevima i lokacijama. Taj je skup dopunski i može sadržavati više poslovnica s istim poštanskim brojem.
+
+Autocomplete polja **Poštanski broj** najprije izvodi jedinstvene odredišne urede iz svih zapisa naselja, grupiranih po `brojPu`, i bira najčešći naziv `nazivPu`. Zasebni imenik poštanskih ureda zatim potvrđuje ili dopunjava te rezultate, ali nikad ne zamjenjuje cijeli šifrarnik naselja. To je važno jer djelomično uvezen popis ureda ne smije sakriti ostale poštanske brojeve iz potpunog skupa naselja. Primjerice, `10000` prikazuje `10000 — Zagreb`, a `20207` prikazuje `20207 — Mlini`, umjesto popisa okolnih sela. Ako se u brojčanom upitu slučajno izostavi nula, aplikacija može ponuditi i jednoznamenkasto približno podudaranje, primjerice `2027` → `20207`, niže rangirano od točnog ili početnog podudaranja.
+
+Autocomplete polja **Mjesto / grad** zasebno pretražuje stvarna naselja. Unos `Mlini` zato prikazuje `Mlini — 20207`; takav je prikaz ispravan za polje mjesta, dok polje poštanskog broja prikazuje odredišni ured. Točno podudaranje naziva mjesta ima prednost pred duljim djelomičnim podudaranjima. Odabir poštanskog broja automatski popunjava pripadajući naziv odredišnog ureda, a ručni unos mjesta koje još nije u lokalnom skupu ostaje dopušten.
+
+Početni ZIP sadrži mali demonstracijski skup (60 zapisa u svakom JSON-u), a ne potpunu bazu Hrvatske pošte. Za potpunu lokalnu bazu instalirajte razvojne ovisnosti i pokrenite uvoz oba službena XML-a:
 
 ```bash
-npm install
+npm install --include=dev
 npm run postal:refresh
 npm run pages:sync
+npm test
 ```
 
-Skripta preuzima službeni XML iz Hrvatske pošte. U XML-u se poštanski broj odredišnog ureda nalazi u elementu `brojPu`, naziv poštanskog ureda u `nazivPu`, a stvarno naselje u `naselje`. Parser čuva sva tri podatka (`postalCode`, `postalOffice`, `city`), jer više naselja može biti vezano uz isti poštanski ured. Zato se autocomplete poštanskog broja grupira po samom `brojPu` i prikazuje jedan naziv odredišnog ureda (primjerice `10000 — Zagreb` ili `20207 — Mlini`), bez ponavljanja svih naselja koja taj ured opslužuje. Autocomplete mjesta zasebno pretražuje `naselje`: unos `Mlini` zato prikazuje `Mlini — 20207`. Točno podudaranje naziva mjesta ima prednost pred djelomičnim podudaranjima. Ako automatski dohvat nije dostupan, najprije preuzmite XML u direktorij projekta, a zatim ga predajte skripti:
+Skripta preuzima:
+
+- `https://www.posta.hr/mjestaRh.aspx?vrsta=xml` – naselja i odredišne urede;
+- `https://www.posta.hr/postanskiurediRh_rv.aspx?vrsta=xml` – zaseban imenik poštanskih ureda.
+
+Ako automatski dohvat nije dostupan, preuzmite obje datoteke u direktorij projekta i predajte ih skripti ovim redoslijedom:
 
 ```bash
 curl -fL 'https://www.posta.hr/mjestaRh.aspx?vrsta=xml' -o ./mjestaRh.xml
-test -s ./mjestaRh.xml
-npm run postal:refresh -- ./mjestaRh.xml
+curl -fL 'https://www.posta.hr/postanskiurediRh_rv.aspx?vrsta=xml' -o ./postanskiUredi.xml
+test -s ./mjestaRh.xml && test -s ./postanskiUredi.xml
+npm run postal:refresh -- ./mjestaRh.xml ./postanskiUredi.xml
 npm run pages:sync
+npm test
 ```
 
-Ako ste datoteku spremili drugdje, navedite njezinu stvarnu putanju, primjerice:
+Ako ste datoteke spremili drugdje, navedite njihove stvarne putanje:
 
 ```bash
-npm run postal:refresh -- "$HOME/Downloads/mjestaRh.xml"
+npm run postal:refresh -- "$HOME/Downloads/mjestaRh.xml" "$HOME/Downloads/postanskiUredi.xml"
 ```
 
-Skripta provjerava minimalan očekivani broj zapisa i različitih poštanskih brojeva te neće zamijeniti postojeću bazu ako je rezultat očito nepotpun. Ako navedena lokalna datoteka ne postoji, ispisuje njezinu razriješenu putanju i naredbu za preuzimanje. Nakon uvoza pregledajte broj zapisa i reprezentativne kombinacije manjih naselja prije objave. **U okruženju izrade ovog paketa nije bilo moguće dohvatiti cijeli XML zbog DNS ograničenja**, pa ugrađenih 60 zapisa i dalje nije potpuna baza. Parserovi testovi sada uključuju stvarna polja `brojPu`, `nazivPu` i `naselje` iz službenog XML-a. Potpuni izvorni XML nije bio dostupan za izravnu end-to-end provjeru u ovom okruženju.
-
-Izvor: [Hrvatska pošta – preuzimanje podataka o poštanskim uredima](https://www.posta.hr/preuzimanje-podataka-o-postanskim-uredima-6543/6543).
+Skripta provjerava minimalan očekivani broj zapisa i poštanskih brojeva za oba izvora te postojeće datoteke zamjenjuje tek nakon uspješne provjere oba XML-a. Metapodatci o statusu, datumu uvoza i izvoru pohranjuju se u `src/data/data-meta.json`. Potpuni XML-ovi nisu bili dostupni u okruženju izrade ovog paketa zbog mrežnog ograničenja; zato isporučeni ZIP i dalje sadrži početne, nepotpune skupove. Službeni izvori i poveznice nalaze se u [docs/IZVORI.md](docs/IZVORI.md).
 
 ### Banke i VBDI
 
@@ -229,7 +242,7 @@ Izvor: [Hrvatska pošta – preuzimanje podataka o poštanskim uredima](https://
 
 ### Valuta
 
-`src/data/currencies.js` sadrži jedinu dopuštenu valutu za ovaj HUB 3A obrazac: `EUR`.
+`src/data/currencies.js` sadrži jedinu dopuštenu valutu za ovaj HUB 3A obrazac: `EUR`. Polje je prikazano kao nepromjenjiv tekstualni unos, a ne kao autocomplete.
 
 ## Objava na GitHub Pages
 
@@ -250,7 +263,7 @@ REPO_DIR="$HOME/www/react-sandbox/barcode"
 `install.sh` sada obavlja cijeli postupak izdanja:
 
 1. Provjerava Git radno stablo i udaljene grane, zatim dohvaća `origin` i prelazi na `main`.
-2. Uspoređuje lokalni poštanski šifrarnik s onim na `main`. Ako `main` sadrži potpuniji ili noviji skup, zadržava taj skup umjesto da ga prepiše početnim podacima iz novog ZIP-a.
+2. Uspoređuje oba lokalna poštanska skupa s onima na `main`. Ako `main` sadrži potpuniji ili noviji skup naselja ili ureda, zadržava ga umjesto da ga prepiše početnim podacima iz novog ZIP-a. Ako je skup naselja potpun, a dopunski imenik ureda nije, skripta može nastaviti jer se odredišni uredi izvode iz zapisa naselja.
 3. Za nepotpun šifrarnik traži izričitu potvrdu.
 4. Sinkronizira statičku verziju naredbom `npm run pages:sync`, pokreće `npm test` i `npm run build`; ako Vite nedostaje, nudi instalaciju razvojnih ovisnosti.
 5. Sinkronizira razvojni projekt na `main` te zasebno traži potvrdu za commit i `git push origin main`.
@@ -320,7 +333,8 @@ src/
   styles.css               responzivni stilovi i stilovi ispisa
   data/
     banks.json             lokalno mapiranje VBDI-ja u banke
-    postal-places.json     početni skup poštanskih brojeva i mjesta
+    postal-places.json     naselja i pripadajući odredišni uredi
+    postal-offices.json    dopunski imenik poštanskih ureda
     data-meta.json         izvori, datumi i status lokalnih podataka
     purpose-codes.js       šifrarnik šifri namjene
     currencies.js          dopuštena valuta HUB 3A obrasca
@@ -419,4 +433,4 @@ Statička Pages inačica koristi standardne pregledničke tehnologije i lokalno 
 
 ---
 
-*Dokumentacija odgovara strukturi izdanja 2.4.3. Prije produkcijske uporabe provjerite aktualnost vanjskih specifikacija i osvježite lokalne šifrarnike prema službenim izvorima.*
+*Dokumentacija odgovara strukturi izdanja 2.4.5. Prije produkcijske uporabe provjerite aktualnost vanjskih specifikacija i osvježite oba lokalna poštanska skupa prema službenim izvorima.*

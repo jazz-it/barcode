@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { extractPostalPlaces, normalizeXmlKey } from '../scripts/postal-data-parser.js';
+import { extractPostalOffices, extractPostalPlaces, normalizeXmlKey } from '../scripts/postal-data-parser.js';
 
 test('normalizira nazive XML polja s hrvatskim dijakriticima', () => {
   assert.equal(normalizeXmlKey('Poštanski broj'), 'postanskibroj');
@@ -57,4 +57,40 @@ test('iz službenih polja brojPu, nazivPu i naselje odvaja ured od naselja', () 
   assert.ok(places.some((item) => item.postalCode === '20207' && item.city === 'Plat' && item.postalOffice === 'Mlini'));
   assert.ok(places.some((item) => item.postalCode === '20207' && item.city === 'Srebreno' && item.postalOffice === 'Mlini'));
   assert.ok(places.some((item) => item.postalCode === '10000' && item.city === 'Zagreb-Donji Grad' && item.postalOffice === 'Zagreb'));
+});
+
+
+test('iz zasebnog XML popisa izdvaja poštanske urede, lokalitet i adresu', () => {
+  const parsed = {
+    postanskiUrediRH: {
+      postanskiUred: [
+        { brojPu: '10000', nazivPu: 'ZAGREB', mjesto: 'ZAGREB', adresa: 'BRANIMIROVA 4' },
+        { brojPu: '20207', nazivPu: 'MLINI', mjesto: 'MLINI', adresa: 'ŠETALIŠTE DR. FRANJA TUĐMANA 1' }
+      ]
+    }
+  };
+  const offices = extractPostalOffices(parsed);
+  assert.equal(offices.length, 2);
+  assert.deepEqual(offices[0], {
+    postalCode: '10000', postalOffice: 'Zagreb', city: 'Zagreb', address: 'BRANIMIROVA 4'
+  });
+  assert.deepEqual(offices[1], {
+    postalCode: '20207', postalOffice: 'Mlini', city: 'Mlini', address: 'ŠETALIŠTE DR. FRANJA TUĐMANA 1'
+  });
+});
+
+test('zasebni imenik ureda prepoznaje i kraće nazive polja', () => {
+  const parsed = {
+    DataSet: {
+      Table: [
+        { PBR: '42220', Naziv: 'NOVI MAROF', Mjesto: 'NOVI MAROF', Adresa: 'GLAVNA 1' }
+      ]
+    }
+  };
+  assert.deepEqual(extractPostalOffices(parsed), [{
+    postalCode: '42220',
+    postalOffice: 'Novi Marof',
+    city: 'Novi Marof',
+    address: 'GLAVNA 1'
+  }]);
 });

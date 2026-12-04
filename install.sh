@@ -19,7 +19,7 @@ Upotreba:
 
 Skripta izvodi cijeli postupak izdanja:
   1. provjerava Git repozitorij i sinkronizira lokalnu granu main s origin/main;
-  2. čuva potpuniji poštanski šifrarnik ako ga main već ima;
+  2. čuva potpunije šifrarnike naselja i poštanskih ureda ako ih main već ima;
   3. sinkronizira statičku verziju, pokreće testove i Vite produkcijsku izgradnju;
   4. prenosi razvojni projekt na main te interaktivno traži potvrdu za commit i push;
   5. prenosi samo site/ u korijen grane gh-pages te zasebno traži potvrdu za commit i push;
@@ -82,10 +82,12 @@ done
 for required_file in \
   "$SCRIPT_DIR/package.json" \
   "$SCRIPT_DIR/src/data/postal-places.json" \
+  "$SCRIPT_DIR/src/data/postal-offices.json" \
   "$SCRIPT_DIR/src/data/data-meta.json" \
   "$SCRIPT_DIR/scripts/sync-pages.mjs" \
   "$SCRIPT_DIR/site/index.html" \
-  "$SCRIPT_DIR/site/app.js"; do
+  "$SCRIPT_DIR/site/app.js" \
+  "$SCRIPT_DIR/site/autocomplete.js"; do
   if [[ ! -f "$required_file" ]]; then
     echo "Pogreška: nedostaje obvezna datoteka: $required_file" >&2
     exit 1
@@ -216,54 +218,90 @@ fi
 git -C "$REPO_ROOT" pull --ff-only origin main
 fail_if_dirty
 
-read_postal_info() {
-  node --input-type=commonjs - "$1" <<'NODE'
+read_dataset_info() {
+  node --input-type=commonjs - "$1" "$2" "$3" <<'NODE'
 const fs = require('node:fs');
 const path = require('node:path');
-const root = process.argv[2];
-let places = [];
+const [root, fileName, metaKey] = process.argv.slice(2);
+let records = [];
 let meta = {};
-try { places = JSON.parse(fs.readFileSync(path.join(root, 'src/data/postal-places.json'), 'utf8')); } catch {}
+try { records = JSON.parse(fs.readFileSync(path.join(root, 'src/data', fileName), 'utf8')); } catch {}
 try { meta = JSON.parse(fs.readFileSync(path.join(root, 'src/data/data-meta.json'), 'utf8')); } catch {}
-const postal = meta.postalPlaces || {};
-console.log(`${Array.isArray(places) ? places.length : 0}\t${postal.status || 'unknown'}\t${postal.importedAt || ''}`);
+const dataset = meta[metaKey] || {};
+console.log(`${Array.isArray(records) ? records.length : 0}\t${dataset.status || 'unknown'}\t${dataset.importedAt || ''}`);
 NODE
 }
 
-IFS=$'\t' read -r SOURCE_POSTAL_COUNT SOURCE_POSTAL_STATUS SOURCE_POSTAL_DATE <<< "$(read_postal_info "$SCRIPT_DIR")"
-IFS=$'\t' read -r MAIN_POSTAL_COUNT MAIN_POSTAL_STATUS MAIN_POSTAL_DATE <<< "$(read_postal_info "$REPO_ROOT")"
-SOURCE_POSTAL_COUNT="${SOURCE_POSTAL_COUNT:-0}"
-MAIN_POSTAL_COUNT="${MAIN_POSTAL_COUNT:-0}"
+preserve_full_dataset_from_main() {
+  local file_name="$1"
+  local meta_key="$2"
+  local label="$3"
+  local minimum="$4"
+  local source_count source_status source_date main_count main_status main_date use_main=0
 
-# Ne dopusti da se novi ZIP s početnih 60 stavki slučajno prepiše preko baze
-# koju je korisnik ranije uspješno uvezao i spremio na main.
-USE_MAIN_POSTAL=0
-if [[ "$MAIN_POSTAL_STATUS" == "full" ]]; then
-  if [[ "$SOURCE_POSTAL_STATUS" != "full" ]] \
-    || ((MAIN_POSTAL_COUNT > SOURCE_POSTAL_COUNT)) \
-    || { ((MAIN_POSTAL_COUNT == SOURCE_POSTAL_COUNT)) && [[ "$MAIN_POSTAL_DATE" > "$SOURCE_POSTAL_DATE" ]]; }; then
-    USE_MAIN_POSTAL=1
+  IFS=$'\t' read -r source_count source_status source_date <<< "$(read_dataset_info "$SCRIPT_DIR" "$file_name" "$meta_key")"
+  IFS=$'\t' read -r main_count main_status main_date <<< "$(read_dataset_info "$REPO_ROOT" "$file_name" "$meta_key")"
+  source_count="${source_count:-0}"
+  main_count="${main_count:-0}"
+
+  # Zadrži potvrđeni i potpuniji izvor s main; status alone nije dovoljan ako
+  # datoteka ima premalo zapisa ili je metapodatak pogrešno označen.
+  if [[ "$main_status" == "full" ]] && ((main_count >= minimum)); then
+    if [[ "$source_status" != "full" ]] \
+      || ((main_count > source_count)) \
+      || { ((main_count == source_count)) && [[ "$main_date" > "$source_date" ]]; }; then
+      use_main=1
+    fi
   fi
-elif [[ "$SOURCE_POSTAL_STATUS" != "full" ]] && ((MAIN_POSTAL_COUNT > SOURCE_POSTAL_COUNT)); then
-  USE_MAIN_POSTAL=1
-fi
 
-if ((USE_MAIN_POSTAL == 1)); then
-  echo "Pronađen je potpuniji ili noviji poštanski šifrarnik na main: $MAIN_POSTAL_COUNT zapisa (status: $MAIN_POSTAL_STATUS)."
-  echo "Zadržavam taj šifrarnik umjesto da ga prepišem podacima iz paketa ($SOURCE_POSTAL_COUNT zapisa, status: $SOURCE_POSTAL_STATUS)."
-  cp -f "$REPO_ROOT/src/data/postal-places.json" "$SCRIPT_DIR/src/data/postal-places.json"
-  cp -f "$REPO_ROOT/src/data/data-meta.json" "$SCRIPT_DIR/src/data/data-meta.json"
-  IFS=$'\t' read -r SOURCE_POSTAL_COUNT SOURCE_POSTAL_STATUS SOURCE_POSTAL_DATE <<< "$(read_postal_info "$SCRIPT_DIR")"
-fi
+  if ((use_main == 1)); then
+    echo "Pronađen je potpuniji ili noviji šifrarnik '$label' na main: $main_count zapisa."
+    cp -f "$REPO_ROOT/src/data/$file_name" "$SCRIPT_DIR/src/data/$file_name"
+    # Prenosi se samo metapodatak konkretnog skupa, ne cijeli data-meta.json.
+    node --input-type=commonjs - "$SCRIPT_DIR/src/data/data-meta.json" "$REPO_ROOT/src/data/data-meta.json" "$meta_key" <<'NODE'
+const fs = require('node:fs');
+const [targetPath, sourcePath, key] = process.argv.slice(2);
+const target = JSON.parse(fs.readFileSync(targetPath, 'utf8'));
+const source = JSON.parse(fs.readFileSync(sourcePath, 'utf8'));
+target[key] = source[key];
+fs.writeFileSync(targetPath, `${JSON.stringify(target, null, 2)}\n`);
+NODE
+  fi
+}
 
-# Provjera cjelovitosti lokalnog šifrarnika nakon očuvanja bolje dostupne baze.
+# Oba skupa podataka imaju različitu namjenu i moraju se čuvati neovisno.
+preserve_full_dataset_from_main "postal-places.json" "postalPlaces" "naselja" 1000
+preserve_full_dataset_from_main "postal-offices.json" "postalOffices" "poštanski uredi" 500
+
+IFS=$'\t' read -r SOURCE_PLACES_COUNT SOURCE_PLACES_STATUS _ <<< "$(read_dataset_info "$SCRIPT_DIR" "postal-places.json" "postalPlaces")"
+IFS=$'\t' read -r SOURCE_OFFICES_COUNT SOURCE_OFFICES_STATUS _ <<< "$(read_dataset_info "$SCRIPT_DIR" "postal-offices.json" "postalOffices")"
+SOURCE_PLACES_COUNT="${SOURCE_PLACES_COUNT:-0}"
+SOURCE_OFFICES_COUNT="${SOURCE_OFFICES_COUNT:-0}"
+
+# Provjera cjelovitosti obaju lokalnih šifrarnika prije objave.
 echo
-printf 'Lokalni poštanski šifrarnik: %s zapisa (status: %s)\n' "$SOURCE_POSTAL_COUNT" "$SOURCE_POSTAL_STATUS"
-if [[ ! "$SOURCE_POSTAL_COUNT" =~ ^[0-9]+$ ]] || ((SOURCE_POSTAL_COUNT < 1000)) || [[ "$SOURCE_POSTAL_STATUS" != "full" ]]; then
-  echo "UPOZORENJE: lokalni poštanski šifrarnik nije potvrđen kao potpun." >&2
-  echo "Za potpunu bazu pokrenite 'npm run postal:refresh'." >&2
+printf 'Šifrarnik naselja:         %s zapisa (status: %s)\n' "$SOURCE_PLACES_COUNT" "$SOURCE_PLACES_STATUS"
+printf 'Šifrarnik poštanskih ureda: %s zapisa (status: %s)\n' "$SOURCE_OFFICES_COUNT" "$SOURCE_OFFICES_STATUS"
+POSTAL_DATA_INCOMPLETE=0
+if [[ ! "$SOURCE_PLACES_COUNT" =~ ^[0-9]+$ ]] || ((SOURCE_PLACES_COUNT < 1000)) || [[ "$SOURCE_PLACES_STATUS" != "full" ]]; then
+  echo "UPOZORENJE: šifrarnik naselja nije potvrđen kao potpun. Pokrenite 'npm run postal:refresh'." >&2
+  POSTAL_DATA_INCOMPLETE=1
+fi
+if [[ ! "$SOURCE_OFFICES_COUNT" =~ ^[0-9]+$ ]] || ((SOURCE_OFFICES_COUNT < 500)) || [[ "$SOURCE_OFFICES_STATUS" != "full" ]]; then
+  if [[ "$SOURCE_PLACES_STATUS" == "full" ]] && ((SOURCE_PLACES_COUNT >= 1000)); then
+    echo "Napomena: dopunski popis poštanskih ureda nije potpun ($SOURCE_OFFICES_COUNT zapisa)." >&2
+    echo "Potpun šifrarnik naselja već sadrži broj i naziv odredišnog ureda (brojPu/nazivPu)," >&2
+    echo "pa će autocomplete poštanskih brojeva i dalje koristiti sve te urede." >&2
+    echo "Za dodatne podatke o uredima možete naknadno pokrenuti 'npm run postal:refresh'." >&2
+  else
+    echo "UPOZORENJE: samostalni šifrarnik poštanskih ureda nije potvrđen kao potpun." >&2
+    echo "Preporučuje se uvoz oba službena XML skupa Hrvatske pošte naredbom 'npm run postal:refresh'." >&2
+    POSTAL_DATA_INCOMPLETE=1
+  fi
+fi
+if ((POSTAL_DATA_INCOMPLETE == 1)); then
   if ((ALLOW_INCOMPLETE_POSTAL == 0)); then
-    if ! confirm "Želite li ipak nastaviti s nepotpunim šifrarnikom?"; then
+    if ! confirm "Želite li ipak nastaviti s nepotpunim šifrarnicima?"; then
       echo "Objava je otkazana." >&2
       exit 1
     fi

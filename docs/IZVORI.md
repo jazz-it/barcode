@@ -24,15 +24,16 @@ Izvori provjereni 4. prosinca 2026. Tehnička pravila aplikacije primarno se osl
 
 ## Poštanski brojevi i naselja
 
-- **Hrvatska pošta**, *Preuzimanje podataka o poštanskim uredima*. [Službena stranica i poveznice na Excel/XML](https://www.posta.hr/preuzimanje-podataka-o-postanskim-uredima-6543/6543)
+- **Hrvatska pošta**, *Preuzimanje podataka o poštanskim uredima*. [Službena stranica i poveznice na Excel/XML](https://www.posta.hr/preuzimanje-podataka-o-postanskim-uredima-6543/6543). Stranica objavljuje odvojene skupove „Naselje i odredišni poštanski ured” te „Poštanski ured”.
 - **data.gov.hr**, skup podataka *Naselje i odredišni poštanski ured*, izdavač Hrvatska pošta. [Skup podataka](https://data.gov.hr/ckan/hr/dataset/naselje-i-odredisni-postanski-ured)
   - Registar je pri provjeri navodio da je skup zadnji put izmijenjen 20. srpnja 2026.; licencija i učestalost osvježavanja nisu navedene.
+- **Hrvatska pošta**, samostalni XML imenik „Poštanski ured”: `https://www.posta.hr/postanskiurediRh_rv.aspx?vrsta=xml`.
 - **Hrvatska pošta**, javna tražilica mjesta s pripadajućim poštanskim brojem. [Tražilica](https://www.posta.hr/pretrazivanje-mjesta-s-pripadajucim-postanskim-brojem)
   - Pri ranijoj provjeri prikazivala je 6.787 rezultata. To je referentni opseg tražilice, ne broj zapisa u ZIP-u.
 
-**Format uvoza:** XML Hrvatske pošte sadrži `brojPu` (poštanski broj odredišnog ureda), `nazivPu` (naziv odredišnog ureda) i `naselje` (naziv stvarnog naselja). Parser čuva sva tri podatka u `postalCode`, `postalOffice` i `city`. Za polje poštanskog broja podaci se grupiraju po `postalCode`, tako da svaki broj daje jedan prijedlog odredišnog ureda; polje mjesta pretražuje stvarna naselja i dodatno nazive ureda radi praktičnih unosa poput „Zagreb”.
+**Format uvoza:** prvi XML sadrži `brojPu` (poštanski broj odredišnog ureda), `nazivPu` (naziv odredišnog ureda) i `naselje` (naziv stvarnog naselja). Parser ih čuva kao `postalCode`, `postalOffice` i `city`. Drugi XML sadrži samostalni imenik poštanskih ureda. Autocomplete poštanskog broja izvodi glavne urede iz svih zapisa naselja, grupira ih po `postalCode` i dopunjava podatcima zasebnog imenika. Time djelomični imenik ureda ne može sakriti poštanske brojeve iz potpunog šifrarnika naselja. Polje mjesta zasebno pretražuje naselja i može ponuditi sjedište ureda ako je objavljeno u zasebnom imeniku.
 
-**Status lokalnog podatka u isporučenom paketu:** `src/data/postal-places.json` i dalje sadrži početni skup od 60 čestih parova mjesto/poštanski broj. Aktualni potpuni XML nije bilo moguće dohvatiti iz okruženja izrade zbog nedostupnog DNS/mrežnog pristupa. Parserovi testovi uključuju stvarne nazive polja `brojPu` i `naselje`, ali potpuni XML nije bio dostupan za izravnu end-to-end provjeru. `npm run postal:refresh` podržava automatsko preuzimanje ili uvoz lokalne datoteke. Aplikacija omogućuje ručni unos mjesta koje trenutačno nije u lokalnom šifrarniku; to ne čini početni skup potpunim.
+**Status lokalnih podataka u isporučenom paketu:** `src/data/postal-places.json` i `src/data/postal-offices.json` sadrže početne skupove od 60 zapisa; nisu potpuna baza Hrvatske pošte. Aktualne XML datoteke nije bilo moguće dohvatiti iz okruženja izrade zbog DNS/mrežnog ograničenja. Parserovi testovi uključuju poznatu strukturu XML-a naselja (`brojPu`, `nazivPu`, `naselje`) i reprezentativnu strukturu zasebnog imenika ureda, ali taj drugi XML nije bio dostupan za izravnu end-to-end provjeru. `npm run postal:refresh` preuzima oba XML-a ili prihvaća dvije lokalne datoteke. Aplikacija i dalje dopušta ručni unos mjesta izvan lokalnog skupa.
 
 ## Verzije korištenih alata
 

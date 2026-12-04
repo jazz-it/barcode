@@ -51,3 +51,21 @@ Na temelju snimke zaslona s mobilnog uređaja provedene su sljedeće dorade:
 - Nije postavljen `maximum-scale=1` ni `user-scalable=no`; korisniku ostaje dostupno ručno povećavanje sadržaja.
 
 Automatski testovi provjeravaju podudarnost React i statičkog CSS-a, boju pozadine u obje teme, ograničenja širine, skraćeno zaglavlje i minimalnu veličinu fonta polja. Testovi ne zamjenjuju vizualnu provjeru na fizičkom uređaju.
+
+
+## Dorada poštanskog autocompletea i neobveznog platitelja – izdanje 2.4.4
+
+- Sva polja prvog koraka (platitelj) neobvezna su. Ako korisnik ne unese ništa, može prijeći na korak primatelja. Unesene vrijednosti i dalje se provjeravaju; drugi i treći korak ostaju obvezni.
+- Poštanski autocomplete više ne bira samo neprazan zasebni imenik ureda. Najprije grupira sve zapise naselja prema `brojPu` i `nazivPu`, a zatim ih dopunjuje službenim imenikom ureda. Djelomični popis ureda zato ne skriva brojeve koji postoje u potpunom popisu naselja.
+- Brojčani upit `2027` može pronaći `20207` ako je izostavljena jedna nula; točno i početno podudaranje i dalje imaju viši prioritet od općeg djelomičnog podudaranja.
+- `install.sh` zahtijeva oba JSON šifrarnika, čuva potpuniji skup s `main` te ne blokira objavu samo zato što je zasebni imenik ureda nepotpun ako je šifrarnik naselja potvrđeno potpun.
+- Integracijski test instalacijske skripte sada uvijek stvara deterministički početni paket s jednim zapisom, neovisno o punini podataka u stvarnom radnom projektu.
+
+
+## Dorada neobveznog platitelja i poštanskog autocompletea – izdanje 2.4.5
+
+- Prvi korak eksplicitno je neobvezan: sva četiri polja platitelja mogu ostati prazna; unesene vrijednosti i dalje se provjeravaju. Obvezna polja primatelja i plaćanja ostaju nepromijenjena. Test pokriva i HTML/React oznake obveznosti i validacijsku funkciju.
+- Autocomplete poštanskog broja izvodi jedan prijedlog po odredišnom uredu iz svih zapisa šifrarnika naselja (`brojPu` + `nazivPu`). Zasebni imenik ureda je dopunski izvor; ako sadrži samo početni skup, ne smije sakriti ostale urede iz potpunog šifrarnika naselja.
+- Brojčani upit s jednom izostavljenom nulom, primjerice `2027`, rangira `20207 — Mlini` ispred običnih prefiksnih rezultata, a točno podudaranje `10000` prikazuje `10000 — Zagreb`.
+- `install.sh` čuva potpuniji šifrarnik naselja koji već postoji na `main`. Nepotpun dopunski imenik poštanskih ureda sam za sebe ne blokira objavu kada potpuni šifrarnik naselja sadrži podatke `brojPu` i `nazivPu`.
+- Integracijski testovi pokrivaju prijenos baze s `main`, djelomičan imenik ureda, sinkronizaciju `site/` i objavu na `gh-pages`.

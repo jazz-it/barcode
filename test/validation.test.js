@@ -193,3 +193,27 @@ test('poznaje i naziv odredišnog poštanskog ureda kao valjanu oznaku mjesta', 
   assert.equal(validatePostalPair('10000', 'Zagreb', known), '');
   assert.match(validatePostalPair('20207', 'Zagreb', known), /ne odgovaraju poznatoj kombinaciji/);
 });
+
+
+test('sva polja platitelja su neobvezna', () => {
+  const form = {
+    ...VALID_FORM,
+    payerName: '',
+    payerAddress: '',
+    payerPostalCode: '',
+    payerCity: ''
+  };
+  assert.deepEqual(validateStepOne(form, postalPlaces), {});
+  const record = buildHub3ARecord(form);
+  const lines = record.trimEnd().split('\n');
+  assert.equal(lines[3], '');
+  assert.equal(lines[4], '');
+  assert.equal(lines[5], '');
+});
+
+test('neobvezni podaci platitelja provjeravaju se samo ako su uneseni', () => {
+  assert.deepEqual(validateStepOne({ ...VALID_FORM, payerName: '', payerAddress: '' }, postalPlaces), {});
+  assert.deepEqual(validateStepOne({ ...VALID_FORM, payerPostalCode: '10000', payerCity: '' }, postalPlaces), {});
+  assert.deepEqual(validateStepOne({ ...VALID_FORM, payerPostalCode: '', payerCity: 'Zagreb' }, postalPlaces), {});
+  assert.match(validateStepOne({ ...VALID_FORM, payerPostalCode: '1000', payerCity: '' }, postalPlaces).payerPostalCode, /5 znamenaka/);
+});

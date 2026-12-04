@@ -3,6 +3,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import banks from '../src/data/banks.json' with { type: 'json' };
 import postalPlaces from '../src/data/postal-places.json' with { type: 'json' };
+import postalOffices from '../src/data/postal-offices.json' with { type: 'json' };
 import dataMeta from '../src/data/data-meta.json' with { type: 'json' };
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -28,7 +29,7 @@ for (const file of [
   await copy(resolve(root, file[0]), resolve(root, file[1]));
 }
 
-const moduleData = { postalPlaces, banks, meta: dataMeta };
+const moduleData = { postalPlaces, postalOffices, banks, meta: dataMeta };
 const moduleText = [
   '// Automatski generirano iz src/data/*.json; nemojte ručno uređivati.',
   ...Object.entries(moduleData).map(([name, value]) => `export const ${name} = ${JSON.stringify(value)};`),

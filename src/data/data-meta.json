@@ -25,5 +25,11 @@
     "source": "Hrvatska poštanska banka – Uputa za popunjavanje naloga HUB 3/HUB 3A u eurima",
     "sourceUrl": "https://www.hpb.hr/UserDocsImages/poslovni-korisnici/2023/Uputa%20za%20popunjavanje%20naloga%20HUB3_Hub3a_euro.pdf",
     "note": "HUB 3A u ovom generatoru dopušta samo nacionalnu valutu EUR; opći ISO 4217 popis nije dopušteni skup vrijednosti za ovo polje."
+  },
+  "postalOffices": {
+    "status": "seed",
+    "source": "Hrvatska pošta – Poštanski ured",
+    "sourceUrl": "https://www.posta.hr/postanskiurediRh_rv.aspx?vrsta=xml",
+    "note": "U paketu je početni skup ureda. Za potpun popis pokrenite npm run postal:refresh; službeni popis ureda zaseban je izvor od popisa naselja."
   }
 }

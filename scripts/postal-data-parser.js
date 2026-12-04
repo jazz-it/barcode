@@ -134,3 +134,99 @@ export function extractPostalPlaces(parsed) {
     a.postalCode.localeCompare(b.postalCode) || a.city.localeCompare(b.city, 'hr')
   ));
 }
+
+const OFFICE_NAME_KEY = /^(naziv|nazivpu|nazivpostanskogureda|postanskiured|postoffice|postaloffice|officeName)$/i;
+const OFFICE_CITY_KEY = /^(mjesto|mjestopu|grad|city|town|locality|sjedište|sjediste)$/i;
+const OFFICE_ADDRESS_KEY = /^(adresa|adresapu|address|ulica)$/i;
+const COMBINED_OFFICE_KEY = /^(postanskiuredinadresa|postanskiuredadresa|officeandaddress)$/i;
+
+/**
+ * Izdvaja samostalni službeni popis „Poštanski ured” Hrvatske pošte.
+ * Ovaj izvor koristimo za autocomplete po poštanskom broju; ne izvodimo
+ * nazive ureda iz većeg skupa naselja jer jedno područje ima mnogo naselja.
+ *
+ * Podržava uobičajenu strukturu brojPu/nazivPu/mjesto/adresa te kombinirano
+ * polje „poštanski ured i adresa” ako ga izvoz vrati u tom obliku.
+ */
+export function extractPostalOffices(parsed) {
+  const output = [];
+
+  const visit = (node) => {
+    if (Array.isArray(node)) {
+      node.forEach(visit);
+      return;
+    }
+    if (!node || typeof node !== 'object') return;
+
+    const entries = Object.entries(node).filter(([key]) => !key.startsWith('@_'));
+    const candidates = entries.map(([key, value]) => ({ key, normalizedKey: normalizeXmlKey(key), value }));
+    const valuesFor = (pattern) => candidates
+      .filter(({ normalizedKey }) => pattern.test(normalizedKey))
+      .flatMap(({ value }) => scalarValues(value));
+
+    const codes = valuesFor(POSTAL_KEY)
+      .map(extractFiveDigitCode)
+      .filter(Boolean);
+    const officeNames = valuesFor(OFFICE_NAME_KEY)
+      .map(cleanPlaceName)
+      .filter(Boolean);
+    const cities = valuesFor(OFFICE_CITY_KEY)
+      .map(cleanPlaceName)
+      .filter(Boolean);
+    const addresses = valuesFor(OFFICE_ADDRESS_KEY)
+      .filter(Boolean);
+    const combined = valuesFor(COMBINED_OFFICE_KEY);
+
+    if (combined.length) {
+      for (const value of combined) {
+        const code = extractFiveDigitCode(value);
+        const name = cleanPlaceName(String(value).replace(/(?:^|\D)\d{5}(?:\D|$)/, ' '));
+        if (code && name) {
+          output.push({
+            postalCode: code,
+            postalOffice: name,
+            city: cities[0] || name,
+            ...(addresses[0] ? { address: addresses[0] } : {})
+          });
+        }
+      }
+    }
+
+    if (codes.length && officeNames.length) {
+      for (const postalCode of codes) {
+        for (const postalOffice of officeNames) {
+          output.push({
+            postalCode,
+            postalOffice,
+            city: cities[0] || postalOffice,
+            ...(addresses[0] ? { address: addresses[0] } : {})
+          });
+        }
+      }
+    }
+
+    for (const [, value] of entries) {
+      if (value && typeof value === 'object') visit(value);
+    }
+  };
+
+  visit(parsed);
+
+  const unique = new Map();
+  for (const office of output) {
+    if (!/^\d{5}$/.test(office.postalCode) || !office.postalOffice) continue;
+    const key = `${office.postalCode}|${normalizeXmlKey(office.postalOffice)}`;
+    if (!unique.has(key)) {
+      unique.set(key, {
+        ...office,
+        postalOffice: office.postalOffice.normalize('NFC'),
+        city: office.city.normalize('NFC')
+      });
+    }
+  }
+
+  return [...unique.values()].sort((a, b) => (
+    a.postalCode.localeCompare(b.postalCode)
+    || a.postalOffice.localeCompare(b.postalOffice, 'hr')
+  ));
+}

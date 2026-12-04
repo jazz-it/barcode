@@ -7,7 +7,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { HUB3A_CURRENCIES as STATIC_CURRENCIES, validateStepThree as validateStaticStepThree } from '../site/lib/validation.js';
 import { PURPOSE_CODES as publishedPurposeCodes } from '../site/data/purpose-codes.js';
-import { buildPostalCityOptions as buildStaticPostalCityOptions, buildPostalOfficeOptions as buildStaticPostalOfficeOptions } from '../site/autocomplete.js';
+import { buildPostalCityOptions as buildStaticPostalCityOptions, buildPostalOfficeOptions as buildStaticPostalOfficeOptions, filterPostalOfficeOptions as filterStaticPostalOfficeOptions } from '../site/autocomplete.js';
 
 const read = (path) => readFile(new URL(path, import.meta.url), 'utf8');
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
@@ -28,18 +28,25 @@ test('statički autocomplete izvozi i koristi zasebne popise poštanskih ureda i
     { postalCode: '20207', city: 'Srebreno', postalOffice: 'Mlini' },
     { postalCode: '10000', city: 'Zagreb-Donji Grad', postalOffice: 'Zagreb' }
   ];
-  const offices = buildStaticPostalOfficeOptions(sample);
-  const cities = buildStaticPostalCityOptions(sample);
-  assert.deepEqual(offices.map((item) => `${item.postalCode} — ${item.city}`), [
+  const officialOffices = [
+    { postalCode: '20207', postalOffice: 'Mlini', city: 'Mlini' },
+    { postalCode: '10000', postalOffice: 'Zagreb', city: 'Zagreb' }
+  ];
+  const offices = buildStaticPostalOfficeOptions(sample, officialOffices);
+  const cities = buildStaticPostalCityOptions(sample, officialOffices);
+  assert.deepEqual(offices.map((item) => `${item.postalCode} — ${item.postalOffice}`), [
     '10000 — Zagreb',
     '20207 — Mlini'
   ]);
+  assert.equal(filterStaticPostalOfficeOptions(offices, '2027')[0].postalCode, '20207');
   assert.ok(cities.some((item) => item.city === 'Mlini' && item.postalCode === '20207'));
   const app = await read('../site/app.js');
-  assert.match(app, /buildPostalOfficeOptions\(postalPlaces\)/);
-  assert.match(app, /buildPostalCityOptions\(postalPlaces\)/);
-  assert.match(app, /place\) => place\.postalCode, 8, \(place\) => place\.postalCode/);
-  assert.match(app, /place\) => `\$\{place\.city\} \$\{place\.postalCode\}`, 8, \(place\) => place\.city/);
+  assert.match(app, /buildPostalOfficeOptions\(postalPlaces, postalOffices\)/);
+  assert.match(app, /buildPostalCityOptions\(postalPlaces, postalOffices\)/);
+  assert.match(app, /filterPostalOfficeOptions\(postalOfficeOptions, query, 8\)/);
+  assert.match(app, /postalValidationPlaces = \[...postalPlaces, ...postalOffices\]/);
+  const dataModule = await read('../site/data.js');
+  assert.match(dataModule, /export const postalOffices =/);
 });
 
 test('GitHub Pages objava koristi relativne putanje i lokalne resurse', async () => {
@@ -84,6 +91,21 @@ test('statički obrazac ne izlaže poznate probleme i povezuje polja s porukama'
   assert.match(html, /class="step-panel" data-step-panel="0"/, 'prvi korak mora biti vidljiv pri učitavanju');
   assert.match(html, /class="step-panel is-hidden" data-step-panel="1"/);
   assert.match(html, /class="step-panel is-hidden" data-step-panel="2"/);
+  const payerStep = html.match(/<section class="step-panel" data-step-panel="0"[\s\S]*?<\/section>/)?.[0] ?? '';
+  const recipientStep = html.match(/<section class="step-panel is-hidden" data-step-panel="1"[\s\S]*?<\/section>/)?.[0] ?? '';
+  assert.ok(payerStep, 'HTML mora sadržavati prvi korak');
+  assert.doesNotMatch(payerStep, /\brequired\b/i, 'nijedno polje platitelja ne smije imati HTML required');
+  assert.match(recipientStep, /\brequired\b/i, 'obvezna polja primatelja moraju ostati required');
+  const reactApp = await read('../src/App.jsx');
+  const reactPayerStep = reactApp.match(/step === 0 && \([\s\S]*?\n\s*\)}/)?.[0] ?? '';
+  const reactRecipientStep = reactApp.match(/step === 1 && \([\s\S]*?\n\s*\)}/)?.[0] ?? '';
+  const reactPaymentStep = reactApp.match(/step === 2 && \([\s\S]*?\n\s*\)}/)?.[0] ?? '';
+  assert.ok(reactPayerStep, 'React aplikacija mora sadržavati prvi korak');
+  assert.ok(reactRecipientStep, 'React aplikacija mora sadržavati drugi korak');
+  assert.ok(reactPaymentStep, 'React aplikacija mora sadržavati treći korak');
+  assert.doesNotMatch(reactPayerStep, /\brequired\s*(?:=|\})/, 'React polja platitelja ne smiju biti obvezna');
+  assert.match(reactRecipientStep, /\brequired\b/, 'React polja primatelja moraju semantički biti obvezna');
+  assert.match(reactPaymentStep, /\brequired\b/, 'obvezna React polja plaćanja moraju semantički biti obvezna');
   assert.match(app, /panels\.forEach\(\(panel, index\) => panel\.classList\.toggle\('is-hidden', index !== currentStep\)\)/, 'prikazan smije biti samo aktivni korak');
   assert.match(html, /id="global-error"[^>]*class="global-error is-hidden"|class="global-error is-hidden"[^>]*id="global-error"/);
   assert.match(html, /class="raw-data is-hidden"/);

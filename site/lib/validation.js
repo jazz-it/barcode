@@ -153,6 +153,21 @@ export function validatePostalPair(postalCode, city, knownPlaces = []) {
 }
 
 
+function validateOptionalPostalPair(postalCode, city, knownPlaces = []) {
+  const code = String(postalCode ?? '').trim();
+  const place = String(city ?? '').trim();
+  if (!code && !place) return '';
+
+  // Podaci o platitelju nisu obvezni. Kada se unese samo jedna strana adrese,
+  // provjerava se samo ona; kada su unesene obje, provjerava se i njihova veza.
+  if (code && place) return validatePostalPair(code, place, knownPlaces);
+  if (code && !/^\d{5}$/.test(code)) {
+    return 'Poštanski broj platitelja mora imati 5 znamenaka.';
+  }
+  if (place) return validateHubText(place, 27, 'Mjesto platitelja');
+  return '';
+}
+
 export function validateStepOne(form, knownPlaces = []) {
   const errors = {};
   const payer = [
@@ -160,10 +175,10 @@ export function validateStepOne(form, knownPlaces = []) {
     ['payerAddress', 27, 'Adresa platitelja']
   ];
   for (const [key, limit, label] of payer) {
-    const error = validateHubText(form[key], limit, label);
+    const error = validateHubText(form[key], limit, label, { required: false });
     if (error) errors[key] = error;
   }
-  const postalError = validatePostalPair(form.payerPostalCode, form.payerCity, knownPlaces);
+  const postalError = validateOptionalPostalPair(form.payerPostalCode, form.payerCity, knownPlaces);
   if (postalError) errors.payerPostalCode = postalError;
   return errors;
 }
@@ -221,6 +236,12 @@ export function validateAll(form, { postalPlaces = [] } = {}) {
   };
 }
 
+function formatPostalLine(postalCode, city) {
+  return [String(postalCode ?? '').trim(), normalizeText(city)]
+    .filter(Boolean)
+    .join(' ');
+}
+
 export function buildHub3ARecord(form, options = {}) {
   const errors = validateAll(form, options);
   if (Object.keys(errors).length) {
@@ -241,7 +262,7 @@ export function buildHub3ARecord(form, options = {}) {
     amount.cents,
     normalizeText(form.payerName),
     normalizeText(form.payerAddress),
-    `${String(form.payerPostalCode).trim()} ${normalizeText(form.payerCity)}`,
+    formatPostalLine(form.payerPostalCode, form.payerCity),
     normalizeText(form.recipientName),
     normalizeText(form.recipientAddress),
     `${String(form.recipientPostalCode).trim()} ${normalizeText(form.recipientCity)}`,

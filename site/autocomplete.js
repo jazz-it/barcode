@@ -1,7 +1,8 @@
 import {
   buildPostalCityOptions,
   buildPostalOfficeOptions,
-  filterAutocompleteOptions
+  filterAutocompleteOptions,
+  filterPostalOfficeOptions
 } from './lib/autocomplete.js';
 
 /**
@@ -112,4 +113,4 @@ export function attachAutocomplete(input, {
   return { close, render };
 }
 
-export { buildPostalCityOptions, buildPostalOfficeOptions, filterAutocompleteOptions };
+export { buildPostalCityOptions, buildPostalOfficeOptions, filterAutocompleteOptions, filterPostalOfficeOptions };
