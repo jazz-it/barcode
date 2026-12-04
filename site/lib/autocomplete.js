@@ -1,4 +1,4 @@
-import { normalizeSearch } from './validation.js?v=2.4.14';
+import { normalizeSearch } from './validation.js?v=2.4.15';
 
 /**
  * Filtrira lokalni šifrarnik. Točno podudaranje ima prednost pred početnim,

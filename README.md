@@ -2,7 +2,7 @@
 
 Web-aplikacija za unos podataka platitelja, primatelja i plaćanja te generiranje PDF417 barkoda za hrvatski nalog za plaćanje HUB 3A.
 
-**Trenutačna verzija: 2.4.14.** Prvi korak s podacima o platitelju u cijelosti je neobvezan. Poštanski autocomplete koristi `brojPu` i `nazivPu` kao izričitu vezu između naselja i odredišnog ureda; naziv naselja nikada se ne koristi kao zamjenski naziv poštanskog ureda. Zasebni službeni popis poštanskih ureda primarni je izvor prijedloga poštanskog broja; eksplicitne veze `postalOffice` / `nazivPu` iz šifrarnika naselja služe kao dopuna za nedostajuće brojeve.
+**Trenutačna verzija: 2.4.15.** Prvi korak s podacima o platitelju u cijelosti je neobvezan. Poštanski autocomplete koristi `brojPu` i `nazivPu` kao izričitu vezu između naselja i odredišnog ureda; naziv naselja nikada se ne koristi kao zamjenski naziv poštanskog ureda. Zasebni službeni popis poštanskih ureda primarni je izvor prijedloga poštanskog broja; eksplicitne veze `postalOffice` / `nazivPu` iz šifrarnika naselja služe kao dopuna za nedostajuće brojeve.
 
 Projekt sadrži dvije inačice aplikacije:
 
@@ -455,7 +455,7 @@ Statička Pages inačica koristi standardne pregledničke tehnologije i lokalno 
 
 ---
 
-*Dokumentacija odgovara strukturi izdanja 2.4.14. Prije produkcijske uporabe provjerite aktualnost vanjskih specifikacija i osvježite primarni šifrarnik „Naselje i odredišni poštanski ured”. Dopunski imenik fizičkih ureda nije obvezan.*
+*Dokumentacija odgovara strukturi izdanja 2.4.15. Prije produkcijske uporabe provjerite aktualnost vanjskih specifikacija i osvježite primarni šifrarnik „Naselje i odredišni poštanski ured”. Dopunski imenik fizičkih ureda nije obvezan.*
 
 
 ## Izdanje 2.4.9 – popravci testova instalacije
@@ -490,12 +490,14 @@ Statička Pages inačica koristi standardne pregledničke tehnologije i lokalno 
 - Izmjena je jednaka u React/Vite i GitHub Pages inačici; zaobljeni aktivni tab i njegovo spajanje s karticom ostaju sačuvani.
 
 
-## Izdanje 2.4.14 – jednak i vodoravan mobilni stepper
+## Izdanje 2.4.15 – jednak i vodoravan mobilni stepper
 
 - Na zaslonima do 480 px broj koraka i naziv ponovno se prikazuju jedan pokraj drugoga, kao na desktopu.
 - Mobilni stepper koristi fleksibilni raspored s tri jednaka stupca (`flex: 1 1 0`), pa širina aktivnog taba više ne ovisi o njegovu sadržaju ili stanju.
-- Aktivni tab zadržava isti CSS `shape()` round-out oblik, rubove i spajanje s karticom kao desktop inačica; za preglednike bez podrške ostaje zaobljeni fallback.
+- Aktivni tab zadržava CSS `shape()` round-out oblik i spajanje s karticom; za preglednike bez podrške ostaje zaobljeni fallback.
 - Na vrlo uskim zaslonima smanjuju se samo unutarnji razmaci i oznaka broja, bez slaganja broja iznad naziva.
+- Za mobilne širine smanjen je `tab-girth` pseudoelemenata aktivnog taba s desktopnih 10/9 px na prilagodljivih 3–4/2–3 px. Time se smanjuje uvlačenje gornjeg ruba, pa aktivni tab više ne izgleda uže od ostalih.
+- Desktop vrijednosti oblika i postojeći desktop raspored ostaju nepromijenjeni.
 - Izmjena je jednaka u React/Vite i GitHub Pages inačici.
 
 ### Predmemorija preglednika i objava novih verzija

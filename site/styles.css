@@ -748,6 +748,19 @@ section { min-width: 0; }
   }
 }
 
+/*
+ * Na mobitelu je svaki tab znatno uži nego na desktopu. Girth od 10/9 px
+ * uvlači gornji rub za 20/18 px sa svake strane, pa aktivni tab izgleda
+ * umjetno sužen. Manji, proporcionalno odmjereni lukovi čuvaju isti round-out
+ * efekt, ali ostavljaju dovoljno prostora za oznaku i naziv koraka.
+ */
+@media (max-width: 480px) {
+  @supports (clip-path: shape(from bottom left, line to 100% 100%)) {
+    .stepper__item.is-current::before { --tab-girth: clamp(3px, 1vw, 4px); }
+    .stepper__item.is-current::after { --tab-girth: clamp(2px, 0.75vw, 3px); }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }

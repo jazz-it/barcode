@@ -48,3 +48,18 @@ test('viewport ostavlja pinch-to-zoom dostupnim i prilagođava layout mobilnoj t
     assert.doesNotMatch(html, /maximum-scale\s*=\s*1|user-scalable\s*=\s*no/i);
   }
 });
+
+
+test('mobilni round-out tab koristi manje lukove kako clip-path ne bi vizualno suzio aktivni tab', async () => {
+  const css = await read('../src/styles.css');
+  const desktopBefore = css.match(/\.stepper__item\.is-current::before\s*\{[^}]*--tab-girth:\s*10px/s);
+  const desktopAfter = css.match(/\.stepper__item\.is-current::after\s*\{[^}]*--tab-girth:\s*9px/s);
+  assert.ok(desktopBefore, 'desktop zadržava postojeći vanjski luk od 10 px');
+  assert.ok(desktopAfter, 'desktop zadržava postojeći unutarnji luk od 9 px');
+
+  const mobileOverride = css.slice(css.lastIndexOf('/*\n * Na mobitelu je svaki tab'));
+  assert.match(mobileOverride, /@media\s*\(max-width:\s*480px\)[\s\S]*@supports\s*\(clip-path:\s*shape\(/);
+  assert.match(mobileOverride, /::before\s*\{\s*--tab-girth:\s*clamp\(3px,\s*1vw,\s*4px\)/);
+  assert.match(mobileOverride, /::after\s*\{\s*--tab-girth:\s*clamp\(2px,\s*0\.75vw,\s*3px\)/);
+  assert.match(mobileOverride, /20\/18 px|umjetno sužen/);
+});
