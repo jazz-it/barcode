@@ -9,7 +9,10 @@ import {
 } from './lib/validation.js';
 import { banks, postalPlaces } from './data.js';
 import { PURPOSE_CODES as purposeCodes } from './data/purpose-codes.js';
-import { attachAutocomplete, filterAutocompleteOptions } from './autocomplete.js';
+import { attachAutocomplete, buildPostalCityOptions, buildPostalOfficeOptions, filterAutocompleteOptions } from './autocomplete.js';
+
+const postalOfficeOptions = buildPostalOfficeOptions(postalPlaces);
+const postalCityOptions = buildPostalCityOptions(postalPlaces);
 
 const formElement = document.querySelector('#payment-form');
 const panels = [...document.querySelectorAll('[data-step-panel]')];
@@ -88,7 +91,8 @@ function updatePostalCounterpart(input) {
     return;
   }
 
-  const matches = postalPlaces.filter((item) => normalizeSearch(isPostalCode ? item.postalCode : item.city) === query);
+  const lookupPlaces = isPostalCode ? postalOfficeOptions : postalCityOptions;
+  const matches = lookupPlaces.filter((item) => normalizeSearch(isPostalCode ? item.postalCode : item.city) === query);
   if (matches.length === 1) {
     const nextValue = isPostalCode ? matches[0].city : matches[0].postalCode;
     setValue(otherId, nextValue);
@@ -118,10 +122,10 @@ function initAutocompletes() {
 
     const optionsFor = (query) => {
       if (source === 'postal-code') {
-        return filterAutocompleteOptions(postalPlaces, query, (place) => `${place.postalCode} ${place.city}`, 8);
+        return filterAutocompleteOptions(postalOfficeOptions, query, (place) => place.postalCode, 8, (place) => place.postalCode);
       }
       if (source === 'city') {
-        return filterAutocompleteOptions(postalPlaces, query, (place) => `${place.city} ${place.postalCode}`, 8);
+        return filterAutocompleteOptions(postalCityOptions, query, (place) => `${place.city} ${place.postalCode}`, 8, (place) => place.city);
       }
       if (source === 'purpose-code') {
         return filterAutocompleteOptions(purposeCodes, query, (code) => code, 8);

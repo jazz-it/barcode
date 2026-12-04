@@ -36,3 +36,18 @@ Ranija Pages inačica imala je dva neovisna problema: stil `.is-hidden` nije bio
 Automatski testovi pokrivaju validaciju, zapis HUB3A, PDF417 kodiranje i 4× rezoluciju, parsiranje reprezentativne XML strukture, relativne putanje, uvjetnu vidljivost elemenata, pristupačne reference i zamjenu postojeće GitHub Pages objave uz očuvanje `.git`, `.github` i konfiguracijskih datoteka.
 
 Vizualna provjera Chromiumom nije mogla biti provedena jer je preglednik u ovom okruženju blokiran pravilima izvršnog okruženja. Struktura HTML-a, CSS-a i programska logika provjerene su automatiziranim testovima i statičkom analizom; stvarnu provjeru na Pixelu 8 ili emulaciji širine 412 px i desktopu treba obaviti u uobičajenom pregledniku.
+
+
+## Dodatna mobilna revizija – izdanje 2.4.3
+
+Na temelju snimke zaslona s mobilnog uređaja provedene su sljedeće dorade:
+
+- Pozadinska boja postavljena je i na korijenski element `html` i na `body`. Time se izbjegava prikaz zadane bijele pozadine dokumenta kada mobilni preglednik promijeni vidljivo područje zbog otvaranja tipkovnice.
+- U mobilnom prikazu širina tijela, glavnog spremnika i kartica ograničena je na širinu viewporta; horizontalno prelijevanje dokumenta spriječeno je pravilom `overflow-x: clip`.
+- Zaglavlje je na uskim zaslonima sažeto: dekorativni znak se skriva, kontrola teme ostaje u desnom stupcu, naslov je manji, a opis zauzima najviše jedan redak.
+- Gornji i unutarnji razmaci obrasca smanjeni su kako bi se aktivni korak prikazao ranije, uz zadržavanje čitljivosti i dodirnih površina.
+- Font polja za unos eksplicitno je 16 px na mobitelu. To izbjegava automatsko povećavanje fokusa u preglednicima koji povećavaju polja s manjim fontom.
+- Dodan je `interactive-widget=resizes-content` u viewport metapodatak za preglednike koji podržavaju prilagodbu layout viewporta mobilnoj tipkovnici.
+- Nije postavljen `maximum-scale=1` ni `user-scalable=no`; korisniku ostaje dostupno ručno povećavanje sadržaja.
+
+Automatski testovi provjeravaju podudarnost React i statičkog CSS-a, boju pozadine u obje teme, ograničenja širine, skraćeno zaglavlje i minimalnu veličinu fonta polja. Testovi ne zamjenjuju vizualnu provjeru na fizičkom uređaju.

@@ -7,6 +7,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { HUB3A_CURRENCIES as STATIC_CURRENCIES, validateStepThree as validateStaticStepThree } from '../site/lib/validation.js';
 import { PURPOSE_CODES as publishedPurposeCodes } from '../site/data/purpose-codes.js';
+import { buildPostalCityOptions as buildStaticPostalCityOptions, buildPostalOfficeOptions as buildStaticPostalOfficeOptions } from '../site/autocomplete.js';
 
 const read = (path) => readFile(new URL(path, import.meta.url), 'utf8');
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
@@ -17,6 +18,28 @@ test('statička objava koristi iste validacijske module kao React izvor', async 
   assert.equal(await read('../site/data/currencies.js'), await read('../src/data/currencies.js'));
   assert.equal(await read('../site/data/purpose-codes.js'), await read('../src/data/purpose-codes.js'));
   assert.equal(await read('../site/lib/autocomplete.js'), await read('../src/lib/autocomplete.js'));
+});
+
+
+test('statički autocomplete izvozi i koristi zasebne popise poštanskih ureda i naselja', async () => {
+  const sample = [
+    { postalCode: '20207', city: 'Mlini', postalOffice: 'Mlini' },
+    { postalCode: '20207', city: 'Plat', postalOffice: 'Mlini' },
+    { postalCode: '20207', city: 'Srebreno', postalOffice: 'Mlini' },
+    { postalCode: '10000', city: 'Zagreb-Donji Grad', postalOffice: 'Zagreb' }
+  ];
+  const offices = buildStaticPostalOfficeOptions(sample);
+  const cities = buildStaticPostalCityOptions(sample);
+  assert.deepEqual(offices.map((item) => `${item.postalCode} — ${item.city}`), [
+    '10000 — Zagreb',
+    '20207 — Mlini'
+  ]);
+  assert.ok(cities.some((item) => item.city === 'Mlini' && item.postalCode === '20207'));
+  const app = await read('../site/app.js');
+  assert.match(app, /buildPostalOfficeOptions\(postalPlaces\)/);
+  assert.match(app, /buildPostalCityOptions\(postalPlaces\)/);
+  assert.match(app, /place\) => place\.postalCode, 8, \(place\) => place\.postalCode/);
+  assert.match(app, /place\) => `\$\{place\.city\} \$\{place\.postalCode\}`, 8, \(place\) => place\.city/);
 });
 
 test('GitHub Pages objava koristi relativne putanje i lokalne resurse', async () => {
@@ -40,6 +63,10 @@ test('statička objava koristi EUR kao nepromjenjivu valutu i istu validaciju', 
   assert.doesNotMatch(html, /currency-list|<datalist[^>]*currency/i);
   assert.match(html, /id="currency"[^>]+readonly[^>]+aria-describedby="currency-hint"/i);
   assert.match(await read('../site/styles.css'), /\.result-actions \.button \{ min-height: 46px; \}/);
+  const styles = await read('../site/styles.css');
+  assert.match(styles, /\.form-card, \.result-card \{\s*overflow:\s*visible;/, 'kartica ne smije odrezati padajući izbornik');
+  assert.match(styles, /\.field-grid--postal \{[^}]*overflow:\s*visible/s, 'par poštanskih polja mora dopustiti prelijevanje listboxa');
+  assert.match(styles, /\.autocomplete__option \{[^}]*white-space:\s*normal/s, 'duži prijedlozi moraju se prelamati umjesto odrezati');
 });
 
 test('statički obrazac ne izlaže poznate probleme i povezuje polja s porukama', async () => {

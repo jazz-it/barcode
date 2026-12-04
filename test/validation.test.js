@@ -12,7 +12,8 @@ import {
   getBankRecognition,
   parseEuroAmount,
   validateCroatianIban,
-  validateReference
+  validateReference,
+  validatePostalPair
 } from '../src/lib/validation.js';
 
 const VALID_FORM = {
@@ -178,4 +179,17 @@ test('ručni unos manjeg mjesta koje još nije u lokalnom šifrarniku nije bloki
     payerCity: 'Oštrice'
   };
   assert.equal(validateStepOne(manuallyEntered, postalPlaces).payerPostalCode, undefined);
+});
+
+
+test('poznaje i naziv odredišnog poštanskog ureda kao valjanu oznaku mjesta', () => {
+  const known = [
+    { postalCode: '20207', city: 'Plat', postalOffice: 'Mlini' },
+    { postalCode: '20207', city: 'Srebreno', postalOffice: 'Mlini' },
+    { postalCode: '10000', city: 'Zagreb-Donji Grad', postalOffice: 'Zagreb' }
+  ];
+  assert.equal(validatePostalPair('20207', 'Mlini', known), '');
+  assert.equal(validatePostalPair('20207', 'Plat', known), '');
+  assert.equal(validatePostalPair('10000', 'Zagreb', known), '');
+  assert.match(validatePostalPair('20207', 'Zagreb', known), /ne odgovaraju poznatoj kombinaciji/);
 });

@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import banks from './data/banks.json';
 import postalPlaces from './data/postal-places.json';
 import { PURPOSE_CODES as purposeCodes } from './data/purpose-codes.js';
-import { filterAutocompleteOptions } from './lib/autocomplete.js';
+import { buildPostalCityOptions, buildPostalOfficeOptions, filterAutocompleteOptions } from './lib/autocomplete.js';
 import {
   buildHub3ARecord,
   getBankRecognition,
@@ -30,6 +30,9 @@ const INITIAL_FORM = {
   reference: '',
   description: ''
 };
+
+const postalOfficeOptions = buildPostalOfficeOptions(postalPlaces);
+const postalCityOptions = buildPostalCityOptions(postalPlaces);
 
 const STEPS = [
   { title: 'Platitelj', detail: 'Podaci osobe koja plaća' },
@@ -81,6 +84,7 @@ function AutocompleteField({
   options,
   getOptionLabel,
   getOptionSearchText,
+  getOptionExactText,
   onChange,
   onSelect,
   error,
@@ -92,8 +96,8 @@ function AutocompleteField({
   const [activeIndex, setActiveIndex] = useState(-1);
   const listboxId = `${id}-listbox`;
   const optionsToShow = useMemo(
-    () => filterAutocompleteOptions(options, value, getOptionSearchText, limit),
-    [options, value, getOptionSearchText, limit]
+    () => filterAutocompleteOptions(options, value, getOptionSearchText, limit, getOptionExactText),
+    [options, value, getOptionSearchText, getOptionExactText, limit]
   );
 
   const selectOption = (option) => {
@@ -173,7 +177,6 @@ function AutocompleteField({
 function PostalPair({ prefix, postalCode, city, errors, onChange, onSelectPlace }) {
   const postalDescription = [`${prefix}-postal-hint`, errors[`${prefix}PostalCode`] ? `${prefix}-postal-error` : null].filter(Boolean).join(' ');
   const cityDescription = [`${prefix}-postal-hint`, errors[`${prefix}City`] ? `${prefix}-city-error` : null].filter(Boolean).join(' ');
-  const postalSearchText = (place) => `${place.postalCode} ${place.city}`;
   const citySearchText = (place) => `${place.city} ${place.postalCode}`;
 
   return (
@@ -183,8 +186,9 @@ function PostalPair({ prefix, postalCode, city, errors, onChange, onSelectPlace 
         label="Poštanski broj"
         name={`${prefix}PostalCode`}
         value={postalCode}
-        options={postalPlaces}
-        getOptionSearchText={postalSearchText}
+        options={postalOfficeOptions}
+        getOptionSearchText={(place) => place.postalCode}
+        getOptionExactText={(place) => place.postalCode}
         getOptionLabel={(place) => `${place.postalCode} — ${place.city}`}
         onChange={(value) => onChange(`${prefix}PostalCode`, value)}
         onSelect={(place) => onSelectPlace(prefix, place)}
@@ -201,8 +205,9 @@ function PostalPair({ prefix, postalCode, city, errors, onChange, onSelectPlace 
         label="Mjesto / grad"
         name={`${prefix}City`}
         value={city}
-        options={postalPlaces}
+        options={postalCityOptions}
         getOptionSearchText={citySearchText}
+        getOptionExactText={(place) => place.city}
         getOptionLabel={(place) => `${place.city} — ${place.postalCode}`}
         onChange={(value) => onChange(`${prefix}City`, value)}
         onSelect={(place) => onSelectPlace(prefix, place)}
@@ -236,6 +241,7 @@ function App() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#101923' : '#f6f7fb');
     try { localStorage.setItem('hub3a-theme', theme); } catch { /* Tema radi i bez lokalne pohrane. */ }
   }, [theme]);
 
@@ -271,8 +277,9 @@ function App() {
     const prefix = key.startsWith('payer') ? 'payer' : 'recipient';
     const counterpartKey = isPostalCode ? `${prefix}City` : `${prefix}PostalCode`;
     const normalizedValue = normalizeSearch(value);
+    const lookupPlaces = isPostalCode ? postalOfficeOptions : postalCityOptions;
     const matches = value.trim()
-      ? postalPlaces.filter((item) => normalizeSearch(isPostalCode ? item.postalCode : item.city) === normalizedValue)
+      ? lookupPlaces.filter((item) => normalizeSearch(isPostalCode ? item.postalCode : item.city) === normalizedValue)
       : [];
     const updated = { [key]: value };
 

@@ -1,0 +1,418 @@
+#!/usr/bin/env bash
+# Potpuno izdanje projekta: provjere, sinkronizacija main/gh-pages i interaktivni commit/push.
+# Pokreće se iz raspakiranog paketa; argument je postojeći Git repozitorij.
+set -Eeuo pipefail
+
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
+ASSUME_YES=0
+ALLOW_INCOMPLETE_POSTAL=0
+TARGET_INPUT=""
+ORIGINAL_BRANCH=""
+REPO_ROOT=""
+
+usage() {
+  cat <<'HELP'
+Upotreba:
+  ./install.sh /putanja/do/git-repozitorija
+  ./install.sh --yes /putanja/do/git-repozitorija
+  ./install.sh --allow-incomplete-postal-data /putanja/do/git-repozitorija
+
+Skripta izvodi cijeli postupak izdanja:
+  1. provjerava Git repozitorij i sinkronizira lokalnu granu main s origin/main;
+  2. čuva potpuniji poštanski šifrarnik ako ga main već ima;
+  3. sinkronizira statičku verziju, pokreće testove i Vite produkcijsku izgradnju;
+  4. prenosi razvojni projekt na main te interaktivno traži potvrdu za commit i push;
+  5. prenosi samo site/ u korijen grane gh-pages te zasebno traži potvrdu za commit i push;
+  6. nakon uspjeha vraća repozitorij na početnu granu.
+
+Ciljni direktorij mora biti korijen Git repozitorija s udaljenim granama
+origin/main i origin/gh-pages. Radno stablo mora biti čisto. Skripta ne koristi
+reset, clean ni prisilni push.
+
+Opcije:
+  --yes                          automatski potvrđuje sve upite
+  --allow-incomplete-postal-data dopušta objavu nepotpunog lokalnog šifrarnika
+  -h, --help                     prikazuje ovu pomoć
+HELP
+}
+
+while (($#)); do
+  case "$1" in
+    --yes|-y)
+      ASSUME_YES=1
+      shift
+      ;;
+    --allow-incomplete-postal-data)
+      ALLOW_INCOMPLETE_POSTAL=1
+      shift
+      ;;
+    --help|-h)
+      usage
+      exit 0
+      ;;
+    --*)
+      echo "Nepoznata opcija: $1" >&2
+      usage >&2
+      exit 2
+      ;;
+    *)
+      if [[ -n "$TARGET_INPUT" ]]; then
+        echo "Navedeno je više ciljnih direktorija." >&2
+        usage >&2
+        exit 2
+      fi
+      TARGET_INPUT="$1"
+      shift
+      ;;
+  esac
+done
+
+if [[ -z "$TARGET_INPUT" ]]; then
+  usage >&2
+  exit 2
+fi
+
+for command_name in git rsync node npm; do
+  if ! command -v "$command_name" >/dev/null 2>&1; then
+    echo "Pogreška: naredba '$command_name' nije instalirana ili nije u PATH-u." >&2
+    exit 1
+  fi
+done
+
+for required_file in \
+  "$SCRIPT_DIR/package.json" \
+  "$SCRIPT_DIR/src/data/postal-places.json" \
+  "$SCRIPT_DIR/src/data/data-meta.json" \
+  "$SCRIPT_DIR/scripts/sync-pages.mjs" \
+  "$SCRIPT_DIR/site/index.html" \
+  "$SCRIPT_DIR/site/app.js"; do
+  if [[ ! -f "$required_file" ]]; then
+    echo "Pogreška: nedostaje obvezna datoteka: $required_file" >&2
+    exit 1
+  fi
+done
+
+if [[ ! -d "$TARGET_INPUT" ]]; then
+  echo "Pogreška: ciljni direktorij ne postoji: $TARGET_INPUT" >&2
+  exit 1
+fi
+
+TARGET_DIR="$(cd -- "$TARGET_INPUT" && pwd -P)"
+SOURCE_REAL="$SCRIPT_DIR"
+REPO_ROOT="$(git -C "$TARGET_DIR" rev-parse --show-toplevel 2>/dev/null || true)"
+if [[ -z "$REPO_ROOT" || "$REPO_ROOT" != "$TARGET_DIR" ]]; then
+  echo "Pogreška: navedeni cilj mora biti korijenski direktorij Git repozitorija." >&2
+  echo "Primljeno: $TARGET_DIR" >&2
+  echo "Pronađeno: ${REPO_ROOT:-nije Git repozitorij}" >&2
+  exit 1
+fi
+
+case "$REPO_ROOT/" in
+  "$SOURCE_REAL/"*)
+    echo "Pogreška: Git repozitorij ne smije biti unutar direktorija paketa." >&2
+    exit 1
+    ;;
+esac
+case "$SOURCE_REAL/" in
+  "$REPO_ROOT/"*)
+    echo "Pogreška: paket mora biti raspakiran izvan ciljnog Git repozitorija." >&2
+    exit 1
+    ;;
+esac
+
+if ! git -C "$REPO_ROOT" remote get-url origin >/dev/null 2>&1; then
+  echo "Pogreška: ciljni repozitorij nema udaljeno spremište 'origin'." >&2
+  exit 1
+fi
+
+ORIGINAL_BRANCH="$(git -C "$REPO_ROOT" branch --show-current)"
+if [[ -z "$ORIGINAL_BRANCH" ]]; then
+  echo "Pogreška: repozitorij je u detached HEAD stanju. Prije pokretanja odaberite granu." >&2
+  exit 1
+fi
+
+confirm() {
+  local prompt="$1"
+  local answer=""
+  if ((ASSUME_YES == 1)); then
+    printf '%s [automatski potvrđeno]\n' "$prompt"
+    return 0
+  fi
+  if [[ ! -t 0 ]]; then
+    echo "Potreban je interaktivni terminal. Za automatizirani rad koristite --yes." >&2
+    return 1
+  fi
+  read -r -p "$prompt [y/N] " answer || return 1
+  [[ "$answer" =~ ^([yY]|[yY][eE][sS]|[dD][aA])$ ]]
+}
+
+fail_if_dirty() {
+  local status
+  status="$(git -C "$REPO_ROOT" status --porcelain --untracked-files=all)"
+  if [[ -n "$status" ]]; then
+    echo "Pogreška: Git radno stablo nije čisto. Skripta neće prepisati postojeće promjene." >&2
+    printf '%s\n' "$status" >&2
+    echo "Najprije pohranite promjene (commit ili git stash), pa ponovite postupak." >&2
+    return 1
+  fi
+}
+
+# node_modules i dist lokalni su artefakti, a ne sadržaj objave. Posebno su
+# važni na gh-pages, gdje možda nema .gitignore. Putanja mora biti apsolutna:
+# relativni rezultat rev-parse --git-path ovisi o trenutačnom direktoriju skripte.
+ensure_local_build_excludes() {
+  local exclude_file
+  exclude_file="$(git -C "$REPO_ROOT" rev-parse --path-format=absolute --git-path info/exclude)"
+  if [[ "$exclude_file" != /* ]]; then
+    echo "Pogreška: nije moguće odrediti apsolutnu putanju Git exclude datoteke." >&2
+    return 1
+  fi
+  mkdir -p "$(dirname -- "$exclude_file")"
+  touch "$exclude_file"
+  for pattern in '/node_modules/' '/dist/'; do
+    if ! grep -Fqx -- "$pattern" "$exclude_file"; then
+      printf '%s\n' "$pattern" >> "$exclude_file"
+    fi
+  done
+}
+
+restore_original_branch() {
+  local current=""
+  current="$(git -C "$REPO_ROOT" branch --show-current 2>/dev/null || true)"
+  if [[ -n "$ORIGINAL_BRANCH" && -n "$current" && "$current" != "$ORIGINAL_BRANCH" ]]; then
+    if [[ -z "$(git -C "$REPO_ROOT" status --porcelain --untracked-files=all 2>/dev/null || true)" ]]; then
+      git -C "$REPO_ROOT" switch "$ORIGINAL_BRANCH" >/dev/null 2>&1 || {
+        echo "Upozorenje: automatski povratak na granu '$ORIGINAL_BRANCH' nije uspio." >&2
+      }
+    else
+      echo "Upozorenje: ostajem na grani '$current' jer postoje nepohranjene promjene." >&2
+    fi
+  fi
+}
+trap restore_original_branch EXIT
+
+# Osiguraj da lokalni buildovi ne stvaraju lažno prljavo radno stablo na gh-pages.
+ensure_local_build_excludes
+fail_if_dirty
+
+echo "Izvor paketa:    $SOURCE_REAL"
+echo "Git repozitorij: $REPO_ROOT"
+echo "Početna grana:   $ORIGINAL_BRANCH"
+echo
+
+# Prvo sinkroniziraj main kako bi se mogao sačuvati eventualno potpuniji šifrarnik
+# koji je korisnik već ranije uvezao i pohranio u razvojnom repozitoriju.
+echo "[1/6] Dohvat i sinkronizacija razvojne grane main..."
+git -C "$REPO_ROOT" fetch origin
+if ! git -C "$REPO_ROOT" show-ref --verify --quiet refs/remotes/origin/main; then
+  echo "Pogreška: udaljena grana origin/main ne postoji." >&2
+  exit 1
+fi
+if git -C "$REPO_ROOT" show-ref --verify --quiet refs/heads/main; then
+  git -C "$REPO_ROOT" switch main
+else
+  git -C "$REPO_ROOT" switch --track -c main origin/main
+fi
+git -C "$REPO_ROOT" pull --ff-only origin main
+fail_if_dirty
+
+read_postal_info() {
+  node --input-type=commonjs - "$1" <<'NODE'
+const fs = require('node:fs');
+const path = require('node:path');
+const root = process.argv[2];
+let places = [];
+let meta = {};
+try { places = JSON.parse(fs.readFileSync(path.join(root, 'src/data/postal-places.json'), 'utf8')); } catch {}
+try { meta = JSON.parse(fs.readFileSync(path.join(root, 'src/data/data-meta.json'), 'utf8')); } catch {}
+const postal = meta.postalPlaces || {};
+console.log(`${Array.isArray(places) ? places.length : 0}\t${postal.status || 'unknown'}\t${postal.importedAt || ''}`);
+NODE
+}
+
+IFS=$'\t' read -r SOURCE_POSTAL_COUNT SOURCE_POSTAL_STATUS SOURCE_POSTAL_DATE <<< "$(read_postal_info "$SCRIPT_DIR")"
+IFS=$'\t' read -r MAIN_POSTAL_COUNT MAIN_POSTAL_STATUS MAIN_POSTAL_DATE <<< "$(read_postal_info "$REPO_ROOT")"
+SOURCE_POSTAL_COUNT="${SOURCE_POSTAL_COUNT:-0}"
+MAIN_POSTAL_COUNT="${MAIN_POSTAL_COUNT:-0}"
+
+# Ne dopusti da se novi ZIP s početnih 60 stavki slučajno prepiše preko baze
+# koju je korisnik ranije uspješno uvezao i spremio na main.
+USE_MAIN_POSTAL=0
+if [[ "$MAIN_POSTAL_STATUS" == "full" ]]; then
+  if [[ "$SOURCE_POSTAL_STATUS" != "full" ]] \
+    || ((MAIN_POSTAL_COUNT > SOURCE_POSTAL_COUNT)) \
+    || { ((MAIN_POSTAL_COUNT == SOURCE_POSTAL_COUNT)) && [[ "$MAIN_POSTAL_DATE" > "$SOURCE_POSTAL_DATE" ]]; }; then
+    USE_MAIN_POSTAL=1
+  fi
+elif [[ "$SOURCE_POSTAL_STATUS" != "full" ]] && ((MAIN_POSTAL_COUNT > SOURCE_POSTAL_COUNT)); then
+  USE_MAIN_POSTAL=1
+fi
+
+if ((USE_MAIN_POSTAL == 1)); then
+  echo "Pronađen je potpuniji ili noviji poštanski šifrarnik na main: $MAIN_POSTAL_COUNT zapisa (status: $MAIN_POSTAL_STATUS)."
+  echo "Zadržavam taj šifrarnik umjesto da ga prepišem podacima iz paketa ($SOURCE_POSTAL_COUNT zapisa, status: $SOURCE_POSTAL_STATUS)."
+  cp -f "$REPO_ROOT/src/data/postal-places.json" "$SCRIPT_DIR/src/data/postal-places.json"
+  cp -f "$REPO_ROOT/src/data/data-meta.json" "$SCRIPT_DIR/src/data/data-meta.json"
+  IFS=$'\t' read -r SOURCE_POSTAL_COUNT SOURCE_POSTAL_STATUS SOURCE_POSTAL_DATE <<< "$(read_postal_info "$SCRIPT_DIR")"
+fi
+
+# Provjera cjelovitosti lokalnog šifrarnika nakon očuvanja bolje dostupne baze.
+echo
+printf 'Lokalni poštanski šifrarnik: %s zapisa (status: %s)\n' "$SOURCE_POSTAL_COUNT" "$SOURCE_POSTAL_STATUS"
+if [[ ! "$SOURCE_POSTAL_COUNT" =~ ^[0-9]+$ ]] || ((SOURCE_POSTAL_COUNT < 1000)) || [[ "$SOURCE_POSTAL_STATUS" != "full" ]]; then
+  echo "UPOZORENJE: lokalni poštanski šifrarnik nije potvrđen kao potpun." >&2
+  echo "Za potpunu bazu pokrenite 'npm run postal:refresh'." >&2
+  if ((ALLOW_INCOMPLETE_POSTAL == 0)); then
+    if ! confirm "Želite li ipak nastaviti s nepotpunim šifrarnikom?"; then
+      echo "Objava je otkazana." >&2
+      exit 1
+    fi
+  else
+    echo "Nastavljam zbog opcije --allow-incomplete-postal-data." >&2
+  fi
+fi
+
+# Ovisnosti se instaliraju samo u direktoriju paketa, ne u gh-pages.
+if [[ ! -x "$SCRIPT_DIR/node_modules/.bin/vite" ]]; then
+  echo
+  echo "Vite nije instaliran u direktoriju paketa: $SCRIPT_DIR"
+  if confirm "Pokrenuti 'npm install --include=dev' u direktoriju paketa?"; then
+    (cd "$SCRIPT_DIR" && npm install --include=dev)
+  else
+    echo "Instalirajte ovisnosti naredbom 'npm install --include=dev' i ponovite postupak." >&2
+    exit 1
+  fi
+fi
+
+# Sinkronizacija i provjere nad konačnim podacima izvode se prije commita.
+echo
+echo "[2/6] Sinkronizacija statičke verzije..."
+(cd "$SCRIPT_DIR" && npm run pages:sync)
+
+echo
+echo "[3/6] Testovi i Vite produkcijska izgradnja..."
+(cd "$SCRIPT_DIR" && npm test)
+(cd "$SCRIPT_DIR" && npm run build)
+
+# Prenesi razvojni projekt na main. Lokalni node_modules/dist i Git konfiguracija ostaju.
+echo
+echo "[4/6] Sinkronizacija razvojnog projekta na main..."
+fail_if_dirty
+rsync -a --delete \
+  --exclude='/.git' \
+  --exclude='/.github/' \
+  --exclude='/node_modules/' \
+  --exclude='/dist/' \
+  --exclude='/CNAME' \
+  --filter='P /.git' \
+  --filter='P /.github/' \
+  --filter='P /node_modules/' \
+  --filter='P /dist/' \
+  --filter='P /CNAME' \
+  "$SOURCE_REAL/" "$REPO_ROOT/"
+
+git -C "$REPO_ROOT" diff --check
+if [[ -n "$(git -C "$REPO_ROOT" status --porcelain --untracked-files=all)" ]]; then
+  echo
+echo "Promjene pripremljene za main:"
+  git -C "$REPO_ROOT" status --short
+  git -C "$REPO_ROOT" diff --stat
+  if ! confirm "Commitati ažurirani izvorni projekt na grani main?"; then
+    echo "Postupak je zaustavljen. Promjene su ostavljene u radnom stablu main grane." >&2
+    exit 1
+  fi
+  git -C "$REPO_ROOT" add -A
+  git -C "$REPO_ROOT" commit -m "Ažuriranje HUB3A generatora i poštanskog šifrarnika"
+else
+  echo "Grana main već sadrži identičan izvorni projekt; nema novih promjena za commit."
+fi
+
+MAIN_AHEAD="$(git -C "$REPO_ROOT" rev-list --count origin/main..main)"
+if ((MAIN_AHEAD > 0)); then
+  if ! confirm "Poslati $MAIN_AHEAD commit(ova) na origin/main (git push origin main)?"; then
+    echo "Push grane main nije potvrđen; objava gh-pages nije pokrenuta." >&2
+    exit 1
+  fi
+  git -C "$REPO_ROOT" push -u origin main
+else
+  echo "origin/main je već ažuran; nema commita za slanje."
+fi
+
+# Objavi isključivo statički sadržaj site/ u korijen gh-pages grane.
+echo
+echo "[5/6] Priprema GitHub Pages objave na gh-pages..."
+if ! git -C "$REPO_ROOT" show-ref --verify --quiet refs/remotes/origin/gh-pages; then
+  git -C "$REPO_ROOT" fetch origin gh-pages
+fi
+if ! git -C "$REPO_ROOT" show-ref --verify --quiet refs/remotes/origin/gh-pages; then
+  echo "Pogreška: udaljena grana origin/gh-pages ne postoji." >&2
+  exit 1
+fi
+if git -C "$REPO_ROOT" show-ref --verify --quiet refs/heads/gh-pages; then
+  git -C "$REPO_ROOT" switch gh-pages
+else
+  git -C "$REPO_ROOT" switch --track -c gh-pages origin/gh-pages
+fi
+git -C "$REPO_ROOT" pull --ff-only origin gh-pages
+fail_if_dirty
+
+rsync -a --delete \
+  --exclude='/.git' \
+  --exclude='/.github/' \
+  --exclude='/node_modules/' \
+  --exclude='/CNAME' \
+  --exclude='/README.md' \
+  --exclude='/LICENSE' \
+  --exclude='/.gitignore' \
+  --exclude='/.gitattributes' \
+  --exclude='/.gitmodules' \
+  --filter='P /.git' \
+  --filter='P /.github/' \
+  --filter='P /node_modules/' \
+  --filter='P /CNAME' \
+  --filter='P /README.md' \
+  --filter='P /LICENSE' \
+  --filter='P /.gitignore' \
+  --filter='P /.gitattributes' \
+  --filter='P /.gitmodules' \
+  "$SCRIPT_DIR/site/" "$REPO_ROOT/"
+
+test -f "$REPO_ROOT/index.html" || { echo "Pogreška: nakon sinkronizacije nema index.html u korijenu gh-pages." >&2; exit 1; }
+git -C "$REPO_ROOT" diff --check
+if [[ -n "$(git -C "$REPO_ROOT" status --porcelain --untracked-files=all)" ]]; then
+  echo
+echo "Promjene pripremljene za gh-pages:"
+  git -C "$REPO_ROOT" status --short
+  git -C "$REPO_ROOT" diff --stat
+  if ! confirm "Commitati statičku objavu na grani gh-pages?"; then
+    echo "Objava je ostavljena kao nepohranjena promjena na gh-pages." >&2
+    exit 1
+  fi
+  git -C "$REPO_ROOT" add -A
+  git -C "$REPO_ROOT" commit -m "Objava ažuriranog HUB3A generatora"
+else
+  echo "Sadržaj gh-pages već je ažuran; nema novih promjena za commit."
+fi
+
+PAGES_AHEAD="$(git -C "$REPO_ROOT" rev-list --count origin/gh-pages..gh-pages)"
+if ((PAGES_AHEAD > 0)); then
+  if ! confirm "Poslati $PAGES_AHEAD commit(ova) na origin/gh-pages (git push origin gh-pages)?"; then
+    echo "Push grane gh-pages nije potvrđen. Lokalni commit ostaje na grani gh-pages." >&2
+    exit 1
+  fi
+  git -C "$REPO_ROOT" push -u origin gh-pages
+else
+  echo "origin/gh-pages je već ažuran; nema commita za slanje."
+fi
+
+# Uspješan završetak: vrati korisnika na granu s koje je pokrenuo postupak.
+echo
+echo "[6/6] Završna provjera i povratak na početnu granu..."
+git -C "$REPO_ROOT" switch "$ORIGINAL_BRANCH"
+trap - EXIT
+
+echo
+echo "Objava je uspješno dovršena."
+echo "Razvojni projekt: origin/main"
+echo "GitHub Pages:     origin/gh-pages"
+echo "Trenutačna grana: $(git -C "$REPO_ROOT" branch --show-current)"

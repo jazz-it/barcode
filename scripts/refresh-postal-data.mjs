@@ -60,6 +60,7 @@ try {
   const parsed = parser.parse(xml);
   const places = extractPostalPlaces(parsed);
   const uniqueCodes = new Set(places.map((place) => place.postalCode));
+  const uniqueOffices = new Set(places.map((place) => `${place.postalCode}|${place.postalOffice}`));
 
   if (places.length < MIN_EXPECTED_RECORDS || uniqueCodes.size < 100) {
     const keys = new Set();
@@ -73,7 +74,7 @@ try {
     throw new Error(
       `Pronađeno je ${places.length} parova i ${uniqueCodes.size} poštanskih brojeva. ` +
       `Očekivana je cjelovita baza (najmanje ${MIN_EXPECTED_RECORDS} parova). ` +
-      'Službeni XML Hrvatske pošte koristi polja `brojPu` (poštanski broj) i `naselje` (naziv naselja). ' +
+      'Službeni XML Hrvatske pošte koristi `brojPu` (poštanski broj), `nazivPu` (naziv odredišnog ureda) i `naselje` (naselje). ' +
       `Datoteka nije zamijenjena. Ključevi XML-a: ${[...keys].slice(0, 60).join(', ')}`
     );
   }
@@ -87,9 +88,10 @@ try {
       importedAt,
       records: places.length,
       postalCodes: uniqueCodes.size,
-      source: 'Hrvatska pošta – Naselje i odredišni poštanski ured',
+      postalOffices: uniqueOffices.size,
+      source: 'Hrvatska pošta – Naselje i odredišni poštanski ured (naselje, brojPu, nazivPu)',
       sourceUrl: SOURCE_URL,
-      note: 'Lokalni šifrarnik generiran iz javno objavljenog XML izvora Hrvatske pošte.'
+      note: 'Svaki zapis sadrži naselje, poštanski broj odredišnog ureda i naziv tog ureda. Više naselja može pripadati istom uredu.'
     }
   };
 
@@ -101,7 +103,7 @@ try {
   await fs.rename(outputTemporary, OUTPUT);
   await fs.rename(metaTemporary, META);
 
-  console.log(`Ažuriranje dovršeno: ${places.length} parova naselje–poštanski broj, ${uniqueCodes.size} različitih poštanskih brojeva.`);
+  console.log(`Ažuriranje dovršeno: ${places.length} naselja, ${uniqueCodes.size} različitih poštanskih brojeva i ${uniqueOffices.size} odredišnih ureda.`);
   console.log('Sljedeći korak: npm run pages:sync, zatim ponovno instalirajte site/ u granu gh-pages.');
 } catch (error) {
   console.error(`Ažuriranje nije uspjelo: ${error.message}`);

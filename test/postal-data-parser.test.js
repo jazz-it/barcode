@@ -37,57 +37,24 @@ test('uklanja duplikate istog para, ali čuva različita naselja s istim poštan
   assert.equal(extractPostalPlaces(parsed).length, 2);
 });
 
-
-test('prepoznaje stvarne nazive polja iz XML-a Hrvatske pošte: brojPu i naselje', () => {
+test('iz službenih polja brojPu, nazivPu i naselje odvaja ured od naselja', () => {
   const parsed = {
     '?xml': { '@_version': '1.0', '@_encoding': 'utf-8' },
     mjestaRH: {
       totalCount: '6787',
       mjesto: [
-        {
-          '@_count': '1',
-          id: '74853',
-          brojPu: '47300',
-          redBroj: '1',
-          nazivPu: 'OGULIN',
-          naselje: 'SVETI PETAR',
-          zupanija: 'KARLOVAČKA'
-        },
-        {
-          '@_count': '2',
-          id: '74861',
-          brojPu: '47300',
-          redBroj: '2',
-          nazivPu: 'OGULIN',
-          naselje: 'SALOPEK SELO',
-          zupanija: 'KARLOVAČKA'
-        },
-        {
-          '@_count': '3',
-          id: '74870',
-          brojPu: '47300',
-          redBroj: '3',
-          nazivPu: 'OGULIN',
-          naselje: 'SABLJAK SELO',
-          zupanija: 'KARLOVAČKA'
-        },
-        {
-          '@_count': '4',
-          id: '74888',
-          brojPu: '53250',
-          redBroj: '4',
-          nazivPu: 'DONJI LAPAC',
-          naselje: 'BORIČEVAC',
-          zupanija: 'LIČKO-SENJSKA'
-        }
+        { '@_count': '1', id: '1', brojPu: '20207', redBroj: '1', nazivPu: 'MLINI', naselje: 'MLINI', zupanija: 'DUBROVAČKO-NERETVANSKA' },
+        { '@_count': '2', id: '2', brojPu: '20207', redBroj: '2', nazivPu: 'MLINI', naselje: 'PLAT', zupanija: 'DUBROVAČKO-NERETVANSKA' },
+        { '@_count': '3', id: '3', brojPu: '20207', redBroj: '3', nazivPu: 'MLINI', naselje: 'SREBRENO', zupanija: 'DUBROVAČKO-NERETVANSKA' },
+        { '@_count': '4', id: '4', brojPu: '10000', redBroj: '4', nazivPu: 'ZAGREB', naselje: 'ZAGREB-DONJI GRAD', zupanija: 'GRAD ZAGREB' }
       ]
     }
   };
 
   const places = extractPostalPlaces(parsed);
   assert.equal(places.length, 4);
-  assert.ok(places.some((item) => item.postalCode === '47300' && item.city === 'SVETI PETAR'));
-  assert.ok(places.some((item) => item.postalCode === '47300' && item.city === 'SALOPEK SELO'));
-  assert.ok(places.some((item) => item.postalCode === '47300' && item.city === 'SABLJAK SELO'));
-  assert.ok(places.some((item) => item.postalCode === '53250' && item.city === 'BORIČEVAC'));
+  assert.ok(places.some((item) => item.postalCode === '20207' && item.city === 'Mlini' && item.postalOffice === 'Mlini'));
+  assert.ok(places.some((item) => item.postalCode === '20207' && item.city === 'Plat' && item.postalOffice === 'Mlini'));
+  assert.ok(places.some((item) => item.postalCode === '20207' && item.city === 'Srebreno' && item.postalOffice === 'Mlini'));
+  assert.ok(places.some((item) => item.postalCode === '10000' && item.city === 'Zagreb-Donji Grad' && item.postalOffice === 'Zagreb'));
 });

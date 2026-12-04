@@ -30,7 +30,7 @@ Izvori provjereni 4. prosinca 2026. Tehnička pravila aplikacije primarno se osl
 - **Hrvatska pošta**, javna tražilica mjesta s pripadajućim poštanskim brojem. [Tražilica](https://www.posta.hr/pretrazivanje-mjesta-s-pripadajucim-postanskim-brojem)
   - Pri ranijoj provjeri prikazivala je 6.787 rezultata. To je referentni opseg tražilice, ne broj zapisa u ZIP-u.
 
-**Format uvoza:** XML Hrvatske pošte sadrži polje `brojPu` (poštanski broj odredišnog ureda) i polje `naselje` (naziv naselja). Parser ih normalizira u par `postalCode`–`city`. Službena tražilica Hrvatske pošte također koristi polja `brojpu` i `naselje` za pretraživanje i grupiranje podataka.
+**Format uvoza:** XML Hrvatske pošte sadrži `brojPu` (poštanski broj odredišnog ureda), `nazivPu` (naziv odredišnog ureda) i `naselje` (naziv stvarnog naselja). Parser čuva sva tri podatka u `postalCode`, `postalOffice` i `city`. Za polje poštanskog broja podaci se grupiraju po `postalCode`, tako da svaki broj daje jedan prijedlog odredišnog ureda; polje mjesta pretražuje stvarna naselja i dodatno nazive ureda radi praktičnih unosa poput „Zagreb”.
 
 **Status lokalnog podatka u isporučenom paketu:** `src/data/postal-places.json` i dalje sadrži početni skup od 60 čestih parova mjesto/poštanski broj. Aktualni potpuni XML nije bilo moguće dohvatiti iz okruženja izrade zbog nedostupnog DNS/mrežnog pristupa. Parserovi testovi uključuju stvarne nazive polja `brojPu` i `naselje`, ali potpuni XML nije bio dostupan za izravnu end-to-end provjeru. `npm run postal:refresh` podržava automatsko preuzimanje ili uvoz lokalne datoteke. Aplikacija omogućuje ručni unos mjesta koje trenutačno nije u lokalnom šifrarniku; to ne čini početni skup potpunim.
 

@@ -2,7 +2,7 @@
 
 Web-aplikacija za unos podataka platitelja, primatelja i plaćanja te generiranje PDF417 barkoda za hrvatski nalog za plaćanje HUB 3A.
 
-**Trenutačna verzija: 2.3.1.** U ovoj je verziji ispravljen uvoz službenog XML-a Hrvatske pošte: parser prepoznaje polja `brojPu` (poštanski broj) i `naselje` (naziv naselja).
+**Trenutačna verzija: 2.4.3.** Poštanski šifrarnik čuva naselje (`naselje`), broj odredišnog ureda (`brojPu`) i naziv ureda (`nazivPu`). Autocomplete poštanskog broja prikazuje jedinstvene poštanske urede, a autocomplete mjesta zasebno prikazuje naselja.
 
 Projekt sadrži dvije inačice aplikacije:
 
@@ -33,7 +33,7 @@ Uobičajeni rad aplikacije odvija se lokalno u pregledniku. Uneseni podaci ne š
 ## Mogućnosti
 
 - Trokoračni obrazac za unos podataka platitelja, primatelja i plaćanja.
-- Responzivno sučelje za mobilne uređaje, tablete i stolna računala.
+- Responzivno sučelje za mobilne uređaje, tablete i stolna računala, s kompaktnim zaglavljem, ograničenjem horizontalnog prelijevanja i prilagodbom mobilnoj tipkovnici.
 - Lokalni prijedlozi za poštanske brojeve, mjesta, šifre namjene i modele poziva na broj.
 - Povezivanje poštanskog broja i mjesta te provjera poznatih kombinacija iz ugrađenog šifrarnika.
 - Provjera hrvatskog IBAN-a algoritmom MOD 97-10.
@@ -53,7 +53,7 @@ Obrazac je podijeljen u tri koraka:
 2. **Primatelj** – ime i prezime ili naziv, adresa, poštanski broj i mjesto te IBAN primatelja.
 3. **Plaćanje** – iznos, valuta, šifra namjene, model i poziv na broj te opis plaćanja.
 
-Polja poštanskog broja i mjesta nude lokalne prijedloge. Odabirom jednoznačnog poznatog poštanskog broja automatski se popunjava pripadajuće mjesto. Ako mjesto ima više evidentiranih poštanskih brojeva, aplikacija ne odabire proizvoljno jedan, nego traži da korisnik odabere odgovarajući broj.
+Polja poštanskog broja i mjesta nude odvojene lokalne prijedloge. Unos `10000` prikazuje `10000 — Zagreb`, a unos `20207` prikazuje `20207 — Mlini`; time se sprječava da više naselja istog odredišnog ureda zauzme cijeli popis prijedloga. U polju mjesta unos `Mlini` prikazuje `Mlini — 20207`, pri čemu točno podudaranje ima prednost. Odabirom jednoznačnog poznatog poštanskog broja automatski se popunjava pripadajući naziv odredišnog ureda. Ako mjesto ima više evidentiranih poštanskih brojeva, aplikacija ne odabire proizvoljno jedan, nego traži da korisnik odabere odgovarajući broj.
 
 Nakon unosa IBAN-a aplikacija provjerava njegovu strukturu i kontrolne znamenke. Kada je IBAN valjan i vodeći broj postoji u lokalnom šifrarniku, prikazuje prepoznatu banku i njezin VBDI.
 
@@ -200,7 +200,7 @@ npm run postal:refresh
 npm run pages:sync
 ```
 
-Skripta preuzima službeni XML iz Hrvatske pošte. U XML-u se poštanski broj nalazi u elementu `brojPu`, a naziv naselja u elementu `naselje`; parser iz svakog zapisa izrađuje par `postalCode`–`city`. Ako automatski dohvat nije dostupan, najprije preuzmite XML u direktorij projekta, a zatim ga predajte skripti:
+Skripta preuzima službeni XML iz Hrvatske pošte. U XML-u se poštanski broj odredišnog ureda nalazi u elementu `brojPu`, naziv poštanskog ureda u `nazivPu`, a stvarno naselje u `naselje`. Parser čuva sva tri podatka (`postalCode`, `postalOffice`, `city`), jer više naselja može biti vezano uz isti poštanski ured. Zato se autocomplete poštanskog broja grupira po samom `brojPu` i prikazuje jedan naziv odredišnog ureda (primjerice `10000 — Zagreb` ili `20207 — Mlini`), bez ponavljanja svih naselja koja taj ured opslužuje. Autocomplete mjesta zasebno pretražuje `naselje`: unos `Mlini` zato prikazuje `Mlini — 20207`. Točno podudaranje naziva mjesta ima prednost pred djelomičnim podudaranjima. Ako automatski dohvat nije dostupan, najprije preuzmite XML u direktorij projekta, a zatim ga predajte skripti:
 
 ```bash
 curl -fL 'https://www.posta.hr/mjestaRh.aspx?vrsta=xml' -o ./mjestaRh.xml
@@ -215,7 +215,7 @@ Ako ste datoteku spremili drugdje, navedite njezinu stvarnu putanju, primjerice:
 npm run postal:refresh -- "$HOME/Downloads/mjestaRh.xml"
 ```
 
-Skripta provjerava minimalan očekivani broj zapisa i različitih poštanskih brojeva te neće zamijeniti postojeću bazu ako je rezultat očito nepotpun. Ako navedena lokalna datoteka ne postoji, ispisuje njezinu razriješenu putanju i naredbu za preuzimanje. Nakon uvoza pregledajte broj zapisa i reprezentativne kombinacije manjih naselja prije objave. **U okruženju izrade ovog paketa nije bilo moguće dohvatiti cijeli XML zbog DNS ograničenja**, pa ugrađenih 60 zapisa i dalje nije potpuna baza. Parserovi testovi sada uključuju stvarne nazive polja `brojPu` i `naselje` koje koristi službeni XML. Potpuni izvorni XML nije bio dostupan za izravnu end-to-end provjeru u ovom okruženju.
+Skripta provjerava minimalan očekivani broj zapisa i različitih poštanskih brojeva te neće zamijeniti postojeću bazu ako je rezultat očito nepotpun. Ako navedena lokalna datoteka ne postoji, ispisuje njezinu razriješenu putanju i naredbu za preuzimanje. Nakon uvoza pregledajte broj zapisa i reprezentativne kombinacije manjih naselja prije objave. **U okruženju izrade ovog paketa nije bilo moguće dohvatiti cijeli XML zbog DNS ograničenja**, pa ugrađenih 60 zapisa i dalje nije potpuna baza. Parserovi testovi sada uključuju stvarna polja `brojPu`, `nazivPu` i `naselje` iz službenog XML-a. Potpuni izvorni XML nije bio dostupan za izravnu end-to-end provjeru u ovom okruženju.
 
 Izvor: [Hrvatska pošta – preuzimanje podataka o poštanskim uredima](https://www.posta.hr/preuzimanje-podataka-o-postanskim-uredima-6543/6543).
 
@@ -233,100 +233,45 @@ Izvor: [Hrvatska pošta – preuzimanje podataka o poštanskim uredima](https://
 
 ## Objava na GitHub Pages
 
-### Kako je projekt organiziran za objavu
+### Grane `main` i `gh-pages`
 
-U ovom projektu treba razlikovati **izvornu granu projekta** (uobičajeno `main`) i **granu za objavu** (`gh-pages`). Ako GitHub u postavkama prikazuje poruku:
+Projekt koristi dvije grane istog Git repozitorija. `main` sadrži React izvorni kod, testove, skripte i dokumentaciju. `gh-pages` sadrži samo statičku aplikaciju iz direktorija `site/`. Ako GitHub prikazuje poruku *Your GitHub Pages site is currently being built from the gh-pages branch*, provjerite da je u **Settings → Pages → Build and deployment** odabrano `gh-pages` i `/(root)`. Nije potrebno spajati `main` u `gh-pages`.
 
-> Your GitHub Pages site is currently being built from the gh-pages branch.
+### Jedinstvena instalacijska skripta
 
-to znači da GitHub Pages objavljuje sadržaj odabrane mape grane `gh-pages`, a ne sadržaj grane `main`. Nije potrebno spajati cijelu granu `main` u `gh-pages`. Na `gh-pages` treba kopirati samo gotovu statičku aplikaciju iz direktorija `site/`.
+Raspakirajte paket izvan postojećeg Git repozitorija. Za raspored direktorija koji koristi ovaj projekt:
 
-Ako je u **Settings → Pages → Build and deployment** odabrano `gh-pages` i `/(root)`, na vrhu te grane moraju se nalaziti `index.html`, `app.js`, `styles.css` i ostali resursi statičke aplikacije. Skripta `install.sh` upravo to radi: sadržaj `site/` kopira u korijen ciljnog repozitorija/grane.
+```bash
+PKG_DIR="$HOME/www/react-sandbox/barcode-generator-hr"
+REPO_DIR="$HOME/www/react-sandbox/barcode"
+"$PKG_DIR/install.sh" "$REPO_DIR"
+```
 
-Ako je u postavkama umjesto `/(root)` odabrana mapa `/docs`, cilj instalacije treba biti direktorij `docs/` u radnom stablu grane `gh-pages`.
+`install.sh` sada obavlja cijeli postupak izdanja:
 
-### Preduvjeti
+1. Provjerava Git radno stablo i udaljene grane, zatim dohvaća `origin` i prelazi na `main`.
+2. Uspoređuje lokalni poštanski šifrarnik s onim na `main`. Ako `main` sadrži potpuniji ili noviji skup, zadržava taj skup umjesto da ga prepiše početnim podacima iz novog ZIP-a.
+3. Za nepotpun šifrarnik traži izričitu potvrdu.
+4. Sinkronizira statičku verziju naredbom `npm run pages:sync`, pokreće `npm test` i `npm run build`; ako Vite nedostaje, nudi instalaciju razvojnih ovisnosti.
+5. Sinkronizira razvojni projekt na `main` te zasebno traži potvrdu za commit i `git push origin main`.
+6. Prelazi na `gh-pages`, kopira samo sadržaj `site/` u korijen grane te zasebno traži potvrdu za commit i `git push origin gh-pages`.
+7. Nakon uspjeha vraća repozitorij na granu s koje je postupak pokrenut.
 
-- Lokalni Git repozitorij povezan s odgovarajućim GitHub repozitorijem.
-- Dostupna udaljena grana `origin/gh-pages`.
-- `bash`, `git` i `rsync`.
-- ZIP paketa raspakiran **izvan** ciljnog Git repozitorija.
-- Radno stablo bez nepohranjenih promjena prije promjene grane.
+Skripta zahtijeva `git`, `rsync`, `node` i `npm`, čisto Git radno stablo te udaljene grane `origin/main` i `origin/gh-pages`. Ne odbacuje nepohranjene promjene, ne koristi `git reset` ni prisilni push. Čuva `.git`, `.github`, `CNAME`, lokalni `node_modules` i `dist` pri sinkronizaciji razvojnog projekta; pri objavi statičke verzije čuva Git metapodatke, `.github`, `CNAME`, `README.md` i `LICENSE`.
 
-### Postupak za `gh-pages` i `/(root)`
+Za objavu se preporučuje uobičajeni interaktivni način. Opcija `--yes` automatski potvrđuje sve upite i namijenjena je automatiziranim postupcima. Ako je poštanski šifrarnik nepotpun, skripta to posebno prijavljuje i traži dodatnu potvrdu. Opcija `--allow-incomplete-postal-data` služi samo za svjesnu objavu nepotpunog skupa.
 
-U primjeru se pretpostavlja da je postojeći Git repozitorij u `~/projekti/barcode`, a ZIP je raspakiran u `~/Downloads/barcode-generator-hr`. Prilagodite putanje svojem računalu.
+### Ručni postupak (ako ne želite koristiti `install.sh`)
 
-1. Provjerite trenutno stanje repozitorija i pohranite eventualne promjene na `main` prije promjene grane:
+U direktoriju paketa pokrenite:
 
-   ```bash
-   cd ~/projekti/barcode
-   git status --short
-   ```
+```bash
+npm run pages:sync
+npm test
+npm run build
+```
 
-   Ako imate promjene koje želite zadržati na `main`, commitajte ih ili ih privremeno spremite pomoću `git stash`.
-
-2. Dohvatite udaljene grane i prijeđite na `gh-pages`:
-
-   ```bash
-   git fetch origin
-
-   if git show-ref --verify --quiet refs/heads/gh-pages; then
-     git switch gh-pages
-   else
-     git switch --track -c gh-pages origin/gh-pages
-   fi
-
-   git pull --ff-only origin gh-pages
-   ```
-
-   Ako `origin/gh-pages` ne postoji, zaustavite se i provjerite postavke GitHub Pagesa te popis udaljenih grana:
-
-   ```bash
-   git ls-remote --heads origin
-   ```
-
-3. Pokrenite instalacijsku skriptu iz direktorija u koji ste raspakirali ZIP:
-
-   ```bash
-   ~/Downloads/barcode-generator-hr/install.sh "$PWD"
-   ```
-
-   Skripta će prikazati ciljni direktorij i zatražiti potvrdu. Za preskakanje potvrde dodajte opciju `--yes`:
-
-   ```bash
-   ~/Downloads/barcode-generator-hr/install.sh --yes "$PWD"
-   ```
-
-4. Pregledajte promjene, provjerite da je `index.html` u korijenu grane te pošaljite objavu:
-
-   ```bash
-   git status --short
-   git diff --stat
-   git diff --check
-   test -f index.html && echo "index.html je u korijenu grane gh-pages"
-
-   git add -A
-   git commit -m "Objava HUB3A PDF417 generatora"
-   git push -u origin gh-pages
-   ```
-
-5. Na GitHubu otvorite **Settings → Pages** i provjerite da je izvor objave `Deploy from a branch`, grana `gh-pages`, mapa `/(root)`. Nakon uspješnog objavljivanja, GitHub Pages prikazuje adresu stranice u istom odjeljku.
-
-### Što radi `install.sh`
-
-Skripta kopira sadržaj `site/` u odabranu ciljnu mapu pomoću `rsync --delete`. Time zamjenjuje staru statičku objavu i uklanja njezine zastarjele datoteke. Čuva sljedeće stavke ciljnog direktorija:
-
-- `.git/` ili `.git` datoteku (uključujući Git worktree)
-- `.github/`
-- `.gitignore`, `.gitattributes` i `.gitmodules`
-- `CNAME`, `README.md` i `LICENSE`
-
-**Važno:** druge prilagođene datoteke u ciljnoj mapi mogu biti uklonjene zbog opcije `--delete`. Prije instalacije provjerite stanje repozitorija i pohranite sve što želite sačuvati. Paket mora biti raspakiran izvan ciljnog repozitorija. Skripta ne mijenja GitHub postavke, ne prebacuje granu, ne radi commit i ne izvršava `git push`.
-
-### Zašto se na `gh-pages` ne kopira cijeli `main`
-
-Grana `main` sadrži izvorni React projekt, testove, skripte i dokumentaciju. GitHub Pages u ovoj konfiguraciji treba samo datoteke koje preglednik mora učitati. Zato se na `gh-pages` postavlja sadržaj `site/`, a izvorni projekt ostaje na `main`.
+Zatim na `main` kopirajte razvojni projekt iz paketa uz očuvanje `.git`, instaliranih `node_modules` i eventualne `.github` konfiguracije. Na `gh-pages` kopirajte isključivo sadržaj `site/` u korijen grane. Nakon pregleda `git diff --check` i `git status --short` napravite commit i push odgovarajuće grane.
 
 ## Lokalni razvoj React inačice
 
@@ -410,7 +355,7 @@ docs/
   VALIDACIJA-PLACANJA.md   dodatna pravila modela i poziva na broj
   UX-UI-REVIZIJA.md        bilješke o UX/UI provjeri
 
-install.sh                instalacija statičke objave u postojeći Git repozitorij
+install.sh                provjere, sinkronizacija main/gh-pages, interaktivni commit/push
 package.json              skripte, ovisnosti i verzije alata
 README.md                 ova dokumentacija
 LICENSE                   licencija projekta / priložene biblioteke
@@ -474,4 +419,4 @@ Statička Pages inačica koristi standardne pregledničke tehnologije i lokalno 
 
 ---
 
-*Dokumentacija odgovara strukturi paketa `barcode-generator-hr-pages-postal-parser-fix.zip` (verzija 2.3.1). Prije produkcijske uporabe provjerite aktualnost vanjskih specifikacija i osvježite lokalne šifrarnike prema službenim izvorima.*
+*Dokumentacija odgovara strukturi izdanja 2.4.3. Prije produkcijske uporabe provjerite aktualnost vanjskih specifikacija i osvježite lokalne šifrarnike prema službenim izvorima.*

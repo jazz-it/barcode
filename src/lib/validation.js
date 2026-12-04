@@ -134,9 +134,15 @@ export function validatePostalPair(postalCode, city, knownPlaces = []) {
   // koje još nije u lokalno dostupnom skupu.
   if (knownPlaces.length) {
     const codeIsKnown = knownPlaces.some((item) => item.postalCode === code);
-    const cityIsKnown = knownPlaces.some((item) => normalizeSearch(item.city) === normalizeSearch(place));
+    const cityIsKnown = knownPlaces.some((item) => (
+      normalizeSearch(item.city) === normalizeSearch(place)
+      || normalizeSearch(item.postalOffice) === normalizeSearch(place)
+    ));
     const exactPairExists = knownPlaces.some((item) => (
-      item.postalCode === code && normalizeSearch(item.city) === normalizeSearch(place)
+      item.postalCode === code && (
+        normalizeSearch(item.city) === normalizeSearch(place)
+        || normalizeSearch(item.postalOffice) === normalizeSearch(place)
+      )
     ));
     if (codeIsKnown && cityIsKnown && !exactPairExists) {
       return 'Poštanski broj i mjesto ne odgovaraju poznatoj kombinaciji u lokalnom šifrarniku.';
