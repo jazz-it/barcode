@@ -6,7 +6,7 @@
     "postalCodes": 899,
     "source": "Hrvatska pošta – Naselje i odredišni poštanski ured",
     "sourceUrl": "https://www.posta.hr/mjestaRh.aspx?vrsta=xml",
-    "note": "Lokalni šifrarnik generiran iz javno objavljenog XML izvora Hrvatske pošte."
+    "note": "Svaki zapis povezuje naselje s pripadajućim odredišnim poštanskim uredom."
   },
   "banks": {
     "checkedAt": "2026-10-11",
@@ -27,9 +27,12 @@
     "note": "HUB 3A u ovom generatoru dopušta samo nacionalnu valutu EUR; opći ISO 4217 popis nije dopušteni skup vrijednosti za ovo polje."
   },
   "postalOffices": {
-    "status": "seed",
+    "status": "full",
+    "importedAt": "2026-12-04",
+    "records": 1018,
+    "postalCodes": 1018,
     "source": "Hrvatska pošta – Poštanski ured",
     "sourceUrl": "https://www.posta.hr/postanskiurediRh_rv.aspx?vrsta=xml",
-    "note": "U paketu je početni skup ureda. Za potpun popis pokrenite npm run postal:refresh; službeni popis ureda zaseban je izvor od popisa naselja."
+    "note": "Samostalni službeni popis poštanskih ureda koristi se za autocomplete po poštanskom broju."
   }
 }

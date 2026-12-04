@@ -2,301 +2,6109 @@
   {
     "postalCode": "10000",
     "postalOffice": "Zagreb",
-    "city": "Zagreb"
+    "city": "Zagreb",
+    "address": "Branimirova 4"
+  },
+  {
+    "postalCode": "10004",
+    "postalOffice": "Zagreb-Carina",
+    "city": "Velika Gorica",
+    "address": "Poštanska ulica 9"
   },
   {
     "postalCode": "10010",
     "postalOffice": "Zagreb-Sloboština",
-    "city": "Zagreb-Sloboština"
+    "city": "Zagreb",
+    "address": "V. Varićaka 13"
   },
   {
     "postalCode": "10020",
     "postalOffice": "Zagreb-Novi Zagreb",
-    "city": "Zagreb-Novi Zagreb"
+    "city": "Zagreb",
+    "address": "Siget 18 C"
   },
   {
     "postalCode": "10040",
     "postalOffice": "Zagreb-Dubrava",
-    "city": "Zagreb-Dubrava"
+    "city": "Zagreb",
+    "address": "Dubrava 53"
   },
   {
     "postalCode": "10090",
     "postalOffice": "Zagreb-Susedgrad",
-    "city": "Zagreb-Susedgrad"
+    "city": "Zagreb",
+    "address": "Ilica 508"
+  },
+  {
+    "postalCode": "10101",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "TC Importane Galleria, Trg Drage Iblera 10"
+  },
+  {
+    "postalCode": "10103",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "Basaričekova 11"
+  },
+  {
+    "postalCode": "10104",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "Hrgovići 55"
+  },
+  {
+    "postalCode": "10105",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "Britanski trg 12"
+  },
+  {
+    "postalCode": "10106",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "Ulica Nikole Tesle 8"
+  },
+  {
+    "postalCode": "10108",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "Kraljevićeva  28"
+  },
+  {
+    "postalCode": "10109",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "Prilaz Baruna Filipovića 20"
   },
   {
     "postalCode": "10110",
-    "postalOffice": "Zagreb-Črnomerec",
-    "city": "Zagreb-Črnomerec"
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "Ozaljska 152"
+  },
+  {
+    "postalCode": "10111",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "Ulica Ante Topića Mimare 39A"
+  },
+  {
+    "postalCode": "10112",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "Nova Ves 57"
+  },
+  {
+    "postalCode": "10113",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "Zvonimirova 38"
+  },
+  {
+    "postalCode": "10114",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "Jurišićeva 5"
+  },
+  {
+    "postalCode": "10115",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "Savska 17"
+  },
+  {
+    "postalCode": "10116",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "Ulica grada Vukovara 86"
+  },
+  {
+    "postalCode": "10119",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "TC Point Centar Vrbani, Rudeška cesta 169 A"
+  },
+  {
+    "postalCode": "10120",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "Črnomerec 1"
+  },
+  {
+    "postalCode": "10121",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "J. Laurenčića 8 C"
+  },
+  {
+    "postalCode": "10122",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "Nova cesta 39 (ulaz iz Pasarićeve ulice)"
+  },
+  {
+    "postalCode": "10123",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "Mandrovićeva 3"
+  },
+  {
+    "postalCode": "10124",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "Albaharijeva 7"
+  },
+  {
+    "postalCode": "10126",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "Ulica grada Vukovara 35"
+  },
+  {
+    "postalCode": "10128",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "TC Garden Mall, Rudolfa Kolaka 14"
+  },
+  {
+    "postalCode": "10129",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "Meštrovićev trg 1E"
+  },
+  {
+    "postalCode": "10130",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "Petrinjska 30"
+  },
+  {
+    "postalCode": "10131",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "Gruška 18"
+  },
+  {
+    "postalCode": "10132",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "TC City Centar One Zagreb East, Slavonska avenija 11D"
+  },
+  {
+    "postalCode": "10133",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "Sigetje 16 (ulaz iz Meksičke ulice)"
+  },
+  {
+    "postalCode": "10134",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "TC Prečko, Slavenskog 1"
+  },
+  {
+    "postalCode": "10135",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "Trg S. Konzula 4"
+  },
+  {
+    "postalCode": "10136",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "Heinzelova 98"
+  },
+  {
+    "postalCode": "10137",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "TC Kaufland, Jaruščica 6"
+  },
+  {
+    "postalCode": "10138",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "Dragutina Golika 28"
+  },
+  {
+    "postalCode": "10139",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "B. Magovca 31"
+  },
+  {
+    "postalCode": "10140",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "Braće Domany 8"
+  },
+  {
+    "postalCode": "10141",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "TC Kaufland, Vile Velebita 6"
+  },
+  {
+    "postalCode": "10142",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "Trg Johna Fitzgeralda Kennedya  11"
+  },
+  {
+    "postalCode": "10144",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "Savska 41"
+  },
+  {
+    "postalCode": "10145",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "Jablanska 24"
+  },
+  {
+    "postalCode": "10146",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "Ivana Šibla 22"
+  },
+  {
+    "postalCode": "10147",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "Trg I. Kukuljevića 5"
+  },
+  {
+    "postalCode": "10148",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "TC Kaufland, Ulica kneza Branimira 119"
+  },
+  {
+    "postalCode": "10150",
+    "postalOffice": "Velika Gorica",
+    "city": "Velika Gorica",
+    "address": "Poštanska ulica 9"
+  },
+  {
+    "postalCode": "10151",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "Avenija Marina Držića 4"
+  },
+  {
+    "postalCode": "10153",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "Šeferova 4"
+  },
+  {
+    "postalCode": "10156",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "Prisavlje 14"
+  },
+  {
+    "postalCode": "10158",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "TC City Centar One Zagreb West, Jankomir 33"
+  },
+  {
+    "postalCode": "10160",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "TC Avenue Mall, Avenija Dubrovnik 16"
+  },
+  {
+    "postalCode": "10162",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "Vijenac Frane Gotovca 5"
+  },
+  {
+    "postalCode": "10163",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "TC Meridijan 16,\nGračanska cesta 208"
+  },
+  {
+    "postalCode": "10166",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "Brežovanka 2 A"
+  },
+  {
+    "postalCode": "10168",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "Šestinski trg 10"
+  },
+  {
+    "postalCode": "10169",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "TC Konzum, Donje Svetice 42"
+  },
+  {
+    "postalCode": "10172",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "Samoborska cesta 255"
+  },
+  {
+    "postalCode": "10173",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "Trg Narodne zaštite 1"
+  },
+  {
+    "postalCode": "10174",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "TC Super Konzum Dubec, Avenija Dubrava 241, Zagreb"
+  },
+  {
+    "postalCode": "10175",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "TC Supernova Buzin, Avenija Većeslava Holjevca 62"
   },
   {
     "postalCode": "10250",
     "postalOffice": "Lučko",
-    "city": "Lučko"
+    "city": "Lučko",
+    "address": "Gaj 4"
+  },
+  {
+    "postalCode": "10251",
+    "postalOffice": "Hrvatski Leskovac",
+    "city": "Hrvatski Leskovac",
+    "address": "Trg Hrvatskih branitelja Domovinskog rata 1"
+  },
+  {
+    "postalCode": "10252",
+    "postalOffice": "Kupinečki Kraljevec",
+    "city": "Kupinečki Kraljevec",
+    "address": "Kraljevečki Brijegi 69"
+  },
+  {
+    "postalCode": "10253",
+    "postalOffice": "Donji Dragonožec",
+    "city": "Donji Dragonožec",
+    "address": "Turopoljska cesta 12"
+  },
+  {
+    "postalCode": "10254",
+    "postalOffice": "Odra",
+    "city": "Odra",
+    "address": "Odranska 82"
   },
   {
     "postalCode": "10255",
     "postalOffice": "Gornji Stupnik",
-    "city": "Gornji Stupnik"
+    "city": "Gornji Stupnik",
+    "address": "Gornjostupnička 33"
+  },
+  {
+    "postalCode": "10256",
+    "postalOffice": "Botinec",
+    "city": "Botinec",
+    "address": "Ulica šegrta Hlapića 4"
+  },
+  {
+    "postalCode": "10257",
+    "postalOffice": "Brezovica",
+    "city": "Brezovica",
+    "address": "Brezovička cesta 100"
+  },
+  {
+    "postalCode": "10290",
+    "postalOffice": "Zaprešić",
+    "city": "Zaprešić",
+    "address": "D. Švajcara 5"
+  },
+  {
+    "postalCode": "10291",
+    "postalOffice": "Prigorje Brdovečko",
+    "city": "Prigorje Brdovečko",
+    "address": "Zagrebačka 29"
+  },
+  {
+    "postalCode": "10292",
+    "postalOffice": "Šenkovec",
+    "city": "Šenkovec",
+    "address": "Zagrebačka 45"
+  },
+  {
+    "postalCode": "10293",
+    "postalOffice": "Dubravica",
+    "city": "Dubravica",
+    "address": "Pavla Štoosa 16 A"
+  },
+  {
+    "postalCode": "10294",
+    "postalOffice": "Donja Pušća",
+    "city": "Pušća",
+    "address": "Kumrovečka 104"
+  },
+  {
+    "postalCode": "10295",
+    "postalOffice": "Kupljenovo",
+    "city": "Kupljenovo",
+    "address": "Matije Gupca 53 A"
+  },
+  {
+    "postalCode": "10296",
+    "postalOffice": "Luka",
+    "city": "Luka",
+    "address": "Trg svetog Roka 1"
+  },
+  {
+    "postalCode": "10297",
+    "postalOffice": "Jakovlje",
+    "city": "Jakovlje",
+    "address": "Stubička 4"
+  },
+  {
+    "postalCode": "10298",
+    "postalOffice": "Bistra",
+    "city": "Donja Bistra",
+    "address": "Ulica dr. Franje Tuđmana 3"
+  },
+  {
+    "postalCode": "10299",
+    "postalOffice": "Marija Gorica",
+    "city": "Marija Gorica",
+    "address": "Gorička 18 A"
+  },
+  {
+    "postalCode": "10310",
+    "postalOffice": "Ivanić Grad",
+    "city": "Ivanić-Grad",
+    "address": "Moslavačka 14"
+  },
+  {
+    "postalCode": "10311",
+    "postalOffice": "Posavski Bregi",
+    "city": "Posavski Bregi",
+    "address": "Savska 68"
+  },
+  {
+    "postalCode": "10312",
+    "postalOffice": "Kloštar Ivanić",
+    "city": "Kloštar Ivanić",
+    "address": "Zagrebačka 2"
+  },
+  {
+    "postalCode": "10313",
+    "postalOffice": "Graberje Ivanićko",
+    "city": "Graberje Ivanićko",
+    "address": "Zagrebačka 40"
+  },
+  {
+    "postalCode": "10314",
+    "postalOffice": "Križ",
+    "city": "Križ",
+    "address": "Zagrebačka 15"
+  },
+  {
+    "postalCode": "10315",
+    "postalOffice": "Novoselec",
+    "city": "Novoselec",
+    "address": "Kolodvorska 8"
+  },
+  {
+    "postalCode": "10316",
+    "postalOffice": "Lijevi Dubrovčak",
+    "city": "Lijevi Dubrovčak",
+    "address": "Ulica braće Radića 4A"
+  },
+  {
+    "postalCode": "10340",
+    "postalOffice": "Vrbovec",
+    "city": "Vrbovec",
+    "address": "Trg P. Zrinskog 12"
+  },
+  {
+    "postalCode": "10342",
+    "postalOffice": "Dubrava",
+    "city": "Dubrava",
+    "address": "Braće Radić 2"
+  },
+  {
+    "postalCode": "10344",
+    "postalOffice": "Farkaševac",
+    "city": "Farkaševac",
+    "address": "Farkaševac 43"
+  },
+  {
+    "postalCode": "10345",
+    "postalOffice": "Gradec",
+    "city": "Gradec",
+    "address": "Gradec 135"
+  },
+  {
+    "postalCode": "10346",
+    "postalOffice": "Preseka",
+    "city": "Preseka",
+    "address": "Preseka 57"
+  },
+  {
+    "postalCode": "10347",
+    "postalOffice": "Rakovec",
+    "city": "Rakovec",
+    "address": "Rakovec 54"
   },
   {
     "postalCode": "10360",
     "postalOffice": "Sesvete",
-    "city": "Sesvete"
+    "city": "Sesvete",
+    "address": "Varaždinska 1"
+  },
+  {
+    "postalCode": "10361",
+    "postalOffice": "Sesvete-Kraljevec",
+    "city": "Sesvetski Kraljevec",
+    "address": "Dugoselska 35"
+  },
+  {
+    "postalCode": "10362",
+    "postalOffice": "Kašina",
+    "city": "Kašina",
+    "address": "Ivana Mažuranića 67 A"
+  },
+  {
+    "postalCode": "10363",
+    "postalOffice": "Belovar",
+    "city": "Belovar",
+    "address": "Varaždinska 47"
+  },
+  {
+    "postalCode": "10365",
+    "postalOffice": "Sesvete",
+    "city": "Sesvete",
+    "address": "Ljubičica 33"
+  },
+  {
+    "postalCode": "10366",
+    "postalOffice": "Sesvete-Jelkovec",
+    "city": "Sesvete",
+    "address": "Ulica 144. brigade Hrvatske vojske 3, Sesvete"
+  },
+  {
+    "postalCode": "10370",
+    "postalOffice": "Dugo Selo",
+    "city": "Dugo Selo",
+    "address": "J. Zorića 26"
+  },
+  {
+    "postalCode": "10372",
+    "postalOffice": "Rugvica",
+    "city": "Rugvica",
+    "address": "Trg dr. Franje Tuđmana 1"
+  },
+  {
+    "postalCode": "10373",
+    "postalOffice": "Ivanja Reka",
+    "city": "Ivanja Reka",
+    "address": "Marofska 1A"
+  },
+  {
+    "postalCode": "10380",
+    "postalOffice": "Sveti Ivan Zelina",
+    "city": "Sv. Ivan Zelina",
+    "address": "Zagrebačka 5"
+  },
+  {
+    "postalCode": "10381",
+    "postalOffice": "Bedenica",
+    "city": "Bedenica",
+    "address": "Bedenica 112 A"
+  },
+  {
+    "postalCode": "10382",
+    "postalOffice": "Donja Zelina",
+    "city": "Donja Zelina",
+    "address": "Donjozelinska 107"
+  },
+  {
+    "postalCode": "10383",
+    "postalOffice": "Komin",
+    "city": "Komin",
+    "address": "Komin 34 A"
+  },
+  {
+    "postalCode": "10407",
+    "postalOffice": "Šćitarjevo",
+    "city": "Šćitarjevo",
+    "address": "Šćitarjevo 70"
+  },
+  {
+    "postalCode": "10408",
+    "postalOffice": "Velika Mlaka",
+    "city": "Velika Mlaka",
+    "address": "A. Grahovara 10"
+  },
+  {
+    "postalCode": "10409",
+    "postalOffice": "Velika Gorica",
+    "city": "Velika Gorica",
+    "address": "Trg kralja Tomislava 34"
   },
   {
     "postalCode": "10410",
     "postalOffice": "Velika Gorica",
-    "city": "Velika Gorica"
+    "city": "Velika Gorica",
+    "address": "Slavka Kolara 15"
+  },
+  {
+    "postalCode": "10411",
+    "postalOffice": "Orle",
+    "city": "Orle",
+    "address": "Orle 5"
+  },
+  {
+    "postalCode": "10412",
+    "postalOffice": "Donja Lomnica",
+    "city": "Donja Lomnica",
+    "address": "Stepanska 10"
+  },
+  {
+    "postalCode": "10413",
+    "postalOffice": "Kravarsko",
+    "city": "Kravarsko",
+    "address": "Trg Stjepana Radića 1"
+  },
+  {
+    "postalCode": "10414",
+    "postalOffice": "Pokupsko",
+    "city": "Pokupsko",
+    "address": "Trg Pavla Štoosa 15"
+  },
+  {
+    "postalCode": "10415",
+    "postalOffice": "Novo Čiče",
+    "city": "Novo Čiče",
+    "address": "Velikogorička Bb"
+  },
+  {
+    "postalCode": "10417",
+    "postalOffice": "Buševec",
+    "city": "Velika Gorica",
+    "address": "Trg seljačke sloge 9"
+  },
+  {
+    "postalCode": "10418",
+    "postalOffice": "Dubranec Sez.",
+    "city": "Dubranec",
+    "address": "Dubranec 5"
+  },
+  {
+    "postalCode": "10419",
+    "postalOffice": "Vukovina",
+    "city": "Vukovina",
+    "address": "Vukovina 14"
   },
   {
     "postalCode": "10430",
     "postalOffice": "Samobor",
-    "city": "Samobor"
+    "city": "Samobor",
+    "address": "Gajeva 4"
+  },
+  {
+    "postalCode": "10431",
+    "postalOffice": "Sveta Nedelja",
+    "city": "Sveta Nedelja",
+    "address": "Trg Ante Starčevića 4"
+  },
+  {
+    "postalCode": "10432",
+    "postalOffice": "Bregana",
+    "city": "Bregana",
+    "address": "Đ. Basaričeka 9/1"
+  },
+  {
+    "postalCode": "10433",
+    "postalOffice": "Samobor",
+    "city": "Samobor",
+    "address": "TC Super Konzum, Ulica grada Wirgesa bb, Samobor"
+  },
+  {
+    "postalCode": "10434",
+    "postalOffice": "Strmec",
+    "city": "Strmec Samoborski",
+    "address": "Vladimira Nazora 13"
+  },
+  {
+    "postalCode": "10435",
+    "postalOffice": "Sveti Martin Pod Okićem",
+    "city": "Sv. Martin P/O",
+    "address": "Sveti Martin pod Okićem 45/1"
+  },
+  {
+    "postalCode": "10436",
+    "postalOffice": "Rakov Potok",
+    "city": "Rakov Potok",
+    "address": "Karlovačka Cesta 126"
+  },
+  {
+    "postalCode": "10437",
+    "postalOffice": "Bestovje",
+    "city": "Bestovje",
+    "address": "Dr. Franje Tuđmana 38 A"
   },
   {
     "postalCode": "10450",
     "postalOffice": "Jastrebarsko",
-    "city": "Jastrebarsko"
+    "city": "Jastrebarsko",
+    "address": "Kralja Tomislava 2"
   },
   {
-    "postalCode": "10470",
-    "postalOffice": "Brdovec",
-    "city": "Brdovec"
+    "postalCode": "10451",
+    "postalOffice": "Pisarovina",
+    "city": "Pisarovina",
+    "address": "Trg Stjepana Radića 11"
+  },
+  {
+    "postalCode": "10452",
+    "postalOffice": "Klinča Sela",
+    "city": "Zdenčina",
+    "address": "Karlovačka ulica 28E"
+  },
+  {
+    "postalCode": "10453",
+    "postalOffice": "Gorica Svetojanska",
+    "city": "Sveta Jana",
+    "address": "Gorica Svetojanska 35"
+  },
+  {
+    "postalCode": "10454",
+    "postalOffice": "Krašić",
+    "city": "Krašić",
+    "address": "Krašić 101"
+  },
+  {
+    "postalCode": "10455",
+    "postalOffice": "Kostanjevac",
+    "city": "Kostanjevac",
+    "address": "Kostanjevac 5"
+  },
+  {
+    "postalCode": "10456",
+    "postalOffice": "Zagreb",
+    "city": "Zagreb",
+    "address": "TC Spar, Kneza Branimira 163"
+  },
+  {
+    "postalCode": "10457",
+    "postalOffice": "Sošice Sez.",
+    "city": "Sošice",
+    "address": "Sošice 17"
   },
   {
     "postalCode": "20000",
     "postalOffice": "Dubrovnik",
-    "city": "Dubrovnik"
+    "city": "Dubrovnik",
+    "address": "Vukovarska 16"
+  },
+  {
+    "postalCode": "20103",
+    "postalOffice": "Dubrovnik",
+    "city": "Dubrovnik",
+    "address": "Miljenka Bratoša 21"
+  },
+  {
+    "postalCode": "20106",
+    "postalOffice": "Dubrovnik",
+    "city": "Dubrovnik",
+    "address": "Marka Marojice 1"
+  },
+  {
+    "postalCode": "20107",
+    "postalOffice": "Dubrovnik",
+    "city": "Dubrovnik",
+    "address": "TC Super Konzum, Obala Ivana Pavla II 1"
+  },
+  {
+    "postalCode": "20108",
+    "postalOffice": "Dubrovnik",
+    "city": "Dubrovnik",
+    "address": "Široka 8"
+  },
+  {
+    "postalCode": "20109",
+    "postalOffice": "Dubrovnik",
+    "city": "Dubrovnik",
+    "address": "Dr. Roka Mišetića 2"
+  },
+  {
+    "postalCode": "20205",
+    "postalOffice": "Topolo",
+    "city": "Topolo",
+    "address": "Topolo 48"
   },
   {
     "postalCode": "20207",
     "postalOffice": "Mlini",
-    "city": "Mlini"
+    "city": "Mlini",
+    "address": "Put Bruna Bušića 81"
+  },
+  {
+    "postalCode": "20210",
+    "postalOffice": "Cavtat",
+    "city": "Cavtat",
+    "address": "Trumbićev Put 10"
+  },
+  {
+    "postalCode": "20213",
+    "postalOffice": "Čilipi",
+    "city": "Čilipi",
+    "address": "Beroje 27"
+  },
+  {
+    "postalCode": "20215",
+    "postalOffice": "Gruda",
+    "city": "Gruda",
+    "address": "Gruda 139"
+  },
+  {
+    "postalCode": "20216",
+    "postalOffice": "Dubravka",
+    "city": "Dubravka",
+    "address": "Butkovina 46"
+  },
+  {
+    "postalCode": "20221",
+    "postalOffice": "Koločep",
+    "city": "Koločep",
+    "address": "Donje Čelo 35"
+  },
+  {
+    "postalCode": "20222",
+    "postalOffice": "Lopud",
+    "city": "Lopud",
+    "address": "Obala Ivana Kuljevana 3"
+  },
+  {
+    "postalCode": "20223",
+    "postalOffice": "Šipanska Luka",
+    "city": "Šipanjska Luka",
+    "address": "Luka 20"
+  },
+  {
+    "postalCode": "20224",
+    "postalOffice": "Maranovići Sez.",
+    "city": "Maranovići",
+    "address": "Maranovići 1"
+  },
+  {
+    "postalCode": "20225",
+    "postalOffice": "Babino Polje",
+    "city": "Babino Polje",
+    "address": "Sršenovići 46"
+  },
+  {
+    "postalCode": "20226",
+    "postalOffice": "Goveđari",
+    "city": "Goveđari",
+    "address": "Pristanište 7"
+  },
+  {
+    "postalCode": "20230",
+    "postalOffice": "Ston",
+    "city": "Ston",
+    "address": "Trg kralja Tomislava 1"
+  },
+  {
+    "postalCode": "20232",
+    "postalOffice": "Slano",
+    "city": "Slano",
+    "address": "Trg Ruđera Boškovića 1"
+  },
+  {
+    "postalCode": "20235",
+    "postalOffice": "Zaton Veliki",
+    "city": "Zaton",
+    "address": "Starčevićeva obala 3"
+  },
+  {
+    "postalCode": "20236",
+    "postalOffice": "Mokošica",
+    "city": "Mokošica",
+    "address": "Bartola Kašića 2"
+  },
+  {
+    "postalCode": "20240",
+    "postalOffice": "Trpanj",
+    "city": "Trpanj",
+    "address": "Trg kralja Tomislava 23"
+  },
+  {
+    "postalCode": "20242",
+    "postalOffice": "Oskorušno",
+    "city": "Oskorušno",
+    "address": "Privor 1"
+  },
+  {
+    "postalCode": "20243",
+    "postalOffice": "Kuna",
+    "city": "Kuna",
+    "address": "Kuna 53"
+  },
+  {
+    "postalCode": "20244",
+    "postalOffice": "Potomje",
+    "city": "Potomje",
+    "address": "Potomje 18"
+  },
+  {
+    "postalCode": "20245",
+    "postalOffice": "Trstenik",
+    "city": "Trstenik",
+    "address": "Kraj 11"
+  },
+  {
+    "postalCode": "20246",
+    "postalOffice": "Janjina",
+    "city": "Janjina",
+    "address": "Prišlići 5"
+  },
+  {
+    "postalCode": "20247",
+    "postalOffice": "Žuljana",
+    "city": "Žuljana",
+    "address": "Kraj 2"
+  },
+  {
+    "postalCode": "20248",
+    "postalOffice": "Putniković",
+    "city": "Putnikovići",
+    "address": "Putnikovići 14"
+  },
+  {
+    "postalCode": "20250",
+    "postalOffice": "Orebić",
+    "city": "Orebić",
+    "address": "Obala pomoraca 13"
+  },
+  {
+    "postalCode": "20260",
+    "postalOffice": "Korčula",
+    "city": "Korčula",
+    "address": "Trg kralja Tomislava 1"
+  },
+  {
+    "postalCode": "20263",
+    "postalOffice": "Lumbarda",
+    "city": "Lumbarda",
+    "address": "Lumbarda 546"
+  },
+  {
+    "postalCode": "20264",
+    "postalOffice": "Račišće",
+    "city": "Račišće",
+    "address": "Račišće 118"
+  },
+  {
+    "postalCode": "20267",
+    "postalOffice": "Kučište",
+    "city": "Kučište",
+    "address": "Kučište 119"
+  },
+  {
+    "postalCode": "20269",
+    "postalOffice": "Lovište",
+    "city": "Lovište",
+    "address": "Lovište 127"
+  },
+  {
+    "postalCode": "20270",
+    "postalOffice": "Vela Luka",
+    "city": "Vela Luka",
+    "address": "Obala 2 broj 1"
+  },
+  {
+    "postalCode": "20271",
+    "postalOffice": "Blato",
+    "city": "Blato",
+    "address": "Ulica 1 broj 17"
+  },
+  {
+    "postalCode": "20272",
+    "postalOffice": "Smokvica",
+    "city": "Smokvica",
+    "address": "Smokvica 81"
+  },
+  {
+    "postalCode": "20273",
+    "postalOffice": "Čara",
+    "city": "Čara",
+    "address": "Čara 197"
+  },
+  {
+    "postalCode": "20274",
+    "postalOffice": "Pupnat",
+    "city": "Pupnat",
+    "address": "Pupnat 24"
+  },
+  {
+    "postalCode": "20275",
+    "postalOffice": "Žrnovo",
+    "city": "Žrnovo",
+    "address": "Žrnovo 164"
+  },
+  {
+    "postalCode": "20278",
+    "postalOffice": "Nova Sela",
+    "city": "Nova Sela",
+    "address": "Kulina 2"
+  },
+  {
+    "postalCode": "20289",
+    "postalOffice": "Ubli Sez.",
+    "city": "Ubli",
+    "address": "Trg sv. Petra 5"
+  },
+  {
+    "postalCode": "20290",
+    "postalOffice": "Lastovo",
+    "city": "Lastovo",
+    "address": "Pjevor 9"
+  },
+  {
+    "postalCode": "20340",
+    "postalOffice": "Ploče",
+    "city": "Ploče",
+    "address": "Trg kralja Tomislava 18"
+  },
+  {
+    "postalCode": "20341",
+    "postalOffice": "Kula Norinska",
+    "city": "Kula Norinska",
+    "address": "Rujnička 1"
+  },
+  {
+    "postalCode": "20342",
+    "postalOffice": "Otrić Seoci",
+    "city": "Otrić Seoci",
+    "address": "Otrić Seoci 6"
+  },
+  {
+    "postalCode": "20343",
+    "postalOffice": "Rogotin",
+    "city": "Rogotin",
+    "address": "Ante Rončevića 20 A"
+  },
+  {
+    "postalCode": "20344",
+    "postalOffice": "Komin (Dalmacija)",
+    "city": "Komin",
+    "address": "Obala Stjepana Radića 103"
+  },
+  {
+    "postalCode": "20345",
+    "postalOffice": "Staševica",
+    "city": "Staševica",
+    "address": "Petra Kežića 2"
+  },
+  {
+    "postalCode": "20350",
+    "postalOffice": "Metković",
+    "city": "Metković",
+    "address": "Dr. Ante Starčevića 9"
+  },
+  {
+    "postalCode": "20352",
+    "postalOffice": "Vid",
+    "city": "Vid",
+    "address": "Ulica put Grada 19"
+  },
+  {
+    "postalCode": "20353",
+    "postalOffice": "Mlinište",
+    "city": "Mlinište",
+    "address": "Mlinište 26"
+  },
+  {
+    "postalCode": "20355",
+    "postalOffice": "Opuzen",
+    "city": "Opuzen",
+    "address": "Stanka Parmaća 8"
+  },
+  {
+    "postalCode": "20356",
+    "postalOffice": "Klek",
+    "city": "Klek",
+    "address": "Neretvanska 8"
+  },
+  {
+    "postalCode": "20357",
+    "postalOffice": "Blace",
+    "city": "Blace",
+    "address": "Dolac 18"
   },
   {
     "postalCode": "21000",
     "postalOffice": "Split",
-    "city": "Split"
+    "city": "Split",
+    "address": "Hercegovačka 1"
+  },
+  {
+    "postalCode": "21101",
+    "postalOffice": "Split",
+    "city": "Split",
+    "address": "Domovinskog rata 53"
+  },
+  {
+    "postalCode": "21102",
+    "postalOffice": "Split",
+    "city": "Split",
+    "address": "Obala kneza Domagoja 3"
+  },
+  {
+    "postalCode": "21103",
+    "postalOffice": "Split",
+    "city": "Split",
+    "address": "Kralja Zvonimira 45"
+  },
+  {
+    "postalCode": "21104",
+    "postalOffice": "Split",
+    "city": "Split",
+    "address": "TC Joker, Put Brodarice 6"
+  },
+  {
+    "postalCode": "21105",
+    "postalOffice": "Split",
+    "city": "Split",
+    "address": "Vladimira Nazora 22"
+  },
+  {
+    "postalCode": "21106",
+    "postalOffice": "Split",
+    "city": "Split",
+    "address": "Lovretska 22"
+  },
+  {
+    "postalCode": "21107",
+    "postalOffice": "Split",
+    "city": "Split",
+    "address": "Vinkovačka 8"
+  },
+  {
+    "postalCode": "21108",
+    "postalOffice": "Split",
+    "city": "Split",
+    "address": "Antuna Branka Šimića 32"
+  },
+  {
+    "postalCode": "21109",
+    "postalOffice": "Split",
+    "city": "Split",
+    "address": "Cesarčeva 2 A"
+  },
+  {
+    "postalCode": "21110",
+    "postalOffice": "Split",
+    "city": "Split",
+    "address": "TC Kaufland, 114. brigade 6"
+  },
+  {
+    "postalCode": "21111",
+    "postalOffice": "Split",
+    "city": "Split",
+    "address": "Krležina 26"
+  },
+  {
+    "postalCode": "21112",
+    "postalOffice": "Split",
+    "city": "Split",
+    "address": "Pujanke 24/3"
+  },
+  {
+    "postalCode": "21113",
+    "postalOffice": "Split",
+    "city": "Split",
+    "address": "TC City Centar One Split, Vukovarska 207"
+  },
+  {
+    "postalCode": "21114",
+    "postalOffice": "Split",
+    "city": "Split",
+    "address": "TC Kaufland, Poljička cesta 34"
+  },
+  {
+    "postalCode": "21115",
+    "postalOffice": "Split",
+    "city": "Split",
+    "address": "Odeska 14"
+  },
+  {
+    "postalCode": "21119",
+    "postalOffice": "Split",
+    "city": "Split",
+    "address": "TC Mall Of Split, Josipa Jovića 93"
+  },
+  {
+    "postalCode": "21201",
+    "postalOffice": "Prgomet",
+    "city": "Prgomet",
+    "address": "Put Sela 1"
+  },
+  {
+    "postalCode": "21202",
+    "postalOffice": "Lećevica",
+    "city": "Lećevica",
+    "address": "Hrvatskih mučenika 1"
+  },
+  {
+    "postalCode": "21203",
+    "postalOffice": "Donji Muć",
+    "city": "Donji Muć",
+    "address": "Donji Muć 150"
+  },
+  {
+    "postalCode": "21204",
+    "postalOffice": "Dugopolje",
+    "city": "Dugopolje",
+    "address": "Stepinčeva 1"
+  },
+  {
+    "postalCode": "21206",
+    "postalOffice": "Donje Ogorje",
+    "city": "Donje Ogorje",
+    "address": "Rađe 3"
+  },
+  {
+    "postalCode": "21207",
+    "postalOffice": "Kostanje",
+    "city": "Kostanje",
+    "address": "Poljička cesta 71"
+  },
+  {
+    "postalCode": "21208",
+    "postalOffice": "Kučiće",
+    "city": "Kučiče",
+    "address": "Franje Josipa 63"
+  },
+  {
+    "postalCode": "21209",
+    "postalOffice": "Solin",
+    "city": "Solin",
+    "address": "TC Salona Mall, Antuna Gustava Matoša 10, Solin"
   },
   {
     "postalCode": "21210",
     "postalOffice": "Solin",
-    "city": "Solin"
+    "city": "Solin",
+    "address": "Zvonimirova 77"
+  },
+  {
+    "postalCode": "21211",
+    "postalOffice": "Vranjic",
+    "city": "Vranjic",
+    "address": "Obala pomoraca 77"
+  },
+  {
+    "postalCode": "21212",
+    "postalOffice": "Kaštel Sućurac",
+    "city": "Kaštel Sućurac",
+    "address": "Ulica Tomislava Antunovića 2"
+  },
+  {
+    "postalCode": "21213",
+    "postalOffice": "Kaštel Gomilica",
+    "city": "Kaštel Gomilica",
+    "address": "Cesta dr. Tuđmana 438"
+  },
+  {
+    "postalCode": "21214",
+    "postalOffice": "Kaštel Kambelovac",
+    "city": "Kaštel Kambelovac",
+    "address": "Cesta dr. Tuđmana 560"
+  },
+  {
+    "postalCode": "21215",
+    "postalOffice": "Kaštel Lukšić",
+    "city": "Kaštel Lukšić",
+    "address": "Hrvatskih branitelja 4"
+  },
+  {
+    "postalCode": "21216",
+    "postalOffice": "Kaštel Stari",
+    "city": "Kaštel Stari",
+    "address": "Grgura Ninskog 6"
+  },
+  {
+    "postalCode": "21217",
+    "postalOffice": "Kaštel Štafilić",
+    "city": "Kaštel Štafilić",
+    "address": "Put svete Lucije 34"
+  },
+  {
+    "postalCode": "21218",
+    "postalOffice": "Seget Donji",
+    "city": "Seget Donji",
+    "address": "Trg hrvatskog viteza Š. Frzelina 1"
+  },
+  {
+    "postalCode": "21219",
+    "postalOffice": "Trogir",
+    "city": "Trogir",
+    "address": "Gradska 53"
   },
   {
     "postalCode": "21220",
     "postalOffice": "Trogir",
-    "city": "Trogir"
+    "city": "Trogir",
+    "address": "Put Muline 33"
+  },
+  {
+    "postalCode": "21222",
+    "postalOffice": "Marina",
+    "city": "Marina",
+    "address": "Ante Rudana 47"
+  },
+  {
+    "postalCode": "21223",
+    "postalOffice": "Okrug Gornji",
+    "city": "Okrug Gornji",
+    "address": "Bana Jelačića 15"
+  },
+  {
+    "postalCode": "21224",
+    "postalOffice": "Slatine",
+    "city": "Slatine",
+    "address": "Duboke Garme 6"
+  },
+  {
+    "postalCode": "21225",
+    "postalOffice": "Drvenik Veliki",
+    "city": "Drvenik Veliki",
+    "address": "Drvenik 1"
+  },
+  {
+    "postalCode": "21226",
+    "postalOffice": "Vinišće",
+    "city": "Vinišće",
+    "address": "Trg Ivana Duknovića 1"
+  },
+  {
+    "postalCode": "21227",
+    "postalOffice": "Primorski Dolac",
+    "city": "Primorski Dolac",
+    "address": "Primorski Dolac 1"
+  },
+  {
+    "postalCode": "21228",
+    "postalOffice": "Blizna Donja",
+    "city": "Blizna Donja",
+    "address": "Mamuti 26"
+  },
+  {
+    "postalCode": "21230",
+    "postalOffice": "Sinj",
+    "city": "Sinj",
+    "address": "Glavička 5"
+  },
+  {
+    "postalCode": "21231",
+    "postalOffice": "Klis",
+    "city": "Klis",
+    "address": "Iza Grada 2"
+  },
+  {
+    "postalCode": "21232",
+    "postalOffice": "Dicmo",
+    "city": "Dicmo",
+    "address": "Kraj 44"
+  },
+  {
+    "postalCode": "21233",
+    "postalOffice": "Hrvace",
+    "city": "Hrvace",
+    "address": "Hrvace 230"
+  },
+  {
+    "postalCode": "21234",
+    "postalOffice": "Brnaze",
+    "city": "Brnaze",
+    "address": "Brnaze 420 B"
+  },
+  {
+    "postalCode": "21236",
+    "postalOffice": "Vrlika",
+    "city": "Vrlika",
+    "address": "Bana Berislavića 21"
+  },
+  {
+    "postalCode": "21238",
+    "postalOffice": "Otok (Dalmacija)",
+    "city": "Otok",
+    "address": "Trg dr. Franje Tuđmana 5"
+  },
+  {
+    "postalCode": "21240",
+    "postalOffice": "Trilj",
+    "city": "Trilj",
+    "address": "Svetog Mihovila 19"
+  },
+  {
+    "postalCode": "21241",
+    "postalOffice": "Obrovac Sinjski",
+    "city": "Obrovac Sinjski",
+    "address": "Obrovac Sinjski 242 B"
+  },
+  {
+    "postalCode": "21242",
+    "postalOffice": "Grab",
+    "city": "Grab",
+    "address": "Grab 147A"
+  },
+  {
+    "postalCode": "21244",
+    "postalOffice": "Cista Velika",
+    "city": "Cista Velika",
+    "address": "Trg Mate Vučka 5"
+  },
+  {
+    "postalCode": "21246",
+    "postalOffice": "Aržano",
+    "city": "Aržano",
+    "address": "Cesta Josipa Jovića 44"
+  },
+  {
+    "postalCode": "21247",
+    "postalOffice": "Neorić",
+    "city": "Neorić",
+    "address": "Neorić 58"
+  },
+  {
+    "postalCode": "21250",
+    "postalOffice": "Šestanovac",
+    "city": "Šestanovac",
+    "address": "Dr. Franje Tuđmana 56"
+  },
+  {
+    "postalCode": "21251",
+    "postalOffice": "Žrnovnica",
+    "city": "Žrnovnica",
+    "address": "Krešimirova 7"
+  },
+  {
+    "postalCode": "21252",
+    "postalOffice": "Tugare",
+    "city": "Tugare",
+    "address": "Trg sv. Roka 1"
+  },
+  {
+    "postalCode": "21253",
+    "postalOffice": "Gata",
+    "city": "Gata",
+    "address": "Poljička cesta 83"
+  },
+  {
+    "postalCode": "21254",
+    "postalOffice": "Blato Na Cetini",
+    "city": "Blato Na Cetini",
+    "address": "K. Tomislava 29"
+  },
+  {
+    "postalCode": "21255",
+    "postalOffice": "Zadvarje",
+    "city": "Zadvarje",
+    "address": "Dr. Franje Tuđmana 4"
+  },
+  {
+    "postalCode": "21256",
+    "postalOffice": "Cista Provo",
+    "city": "Cista Provo",
+    "address": "Ante Starčevića 2"
+  },
+  {
+    "postalCode": "21257",
+    "postalOffice": "Lovreć",
+    "city": "Lovreć",
+    "address": "Dr. Franje Tuđmana 42"
+  },
+  {
+    "postalCode": "21260",
+    "postalOffice": "Imotski",
+    "city": "Imotski",
+    "address": "Bruna Bušića 7"
+  },
+  {
+    "postalCode": "21261",
+    "postalOffice": "Runović",
+    "city": "Runović",
+    "address": "Trg fra Mije Runovića 1"
+  },
+  {
+    "postalCode": "21262",
+    "postalOffice": "Kamenmost Sez.",
+    "city": "Kamenmost",
+    "address": "Put škole 8"
+  },
+  {
+    "postalCode": "21263",
+    "postalOffice": "Krivodol",
+    "city": "Krivodol",
+    "address": "Svete Ane 1"
+  },
+  {
+    "postalCode": "21264",
+    "postalOffice": "Donji Proložac",
+    "city": "Donji Proložac",
+    "address": "Hrvatskih branitelja 101"
+  },
+  {
+    "postalCode": "21265",
+    "postalOffice": "Studenci",
+    "city": "Studenci",
+    "address": "Ulica doktora Franje Tuđmana 11"
+  },
+  {
+    "postalCode": "21266",
+    "postalOffice": "Zmijavci",
+    "city": "Zmijavci",
+    "address": "Dr. Franje Tuđmana 130"
+  },
+  {
+    "postalCode": "21268",
+    "postalOffice": "Drum",
+    "city": "Drum",
+    "address": "Domovinskog rata 37"
+  },
+  {
+    "postalCode": "21270",
+    "postalOffice": "Zagvozd",
+    "city": "Zagvozd",
+    "address": "Trg zabiokovskih junaka Domovinskog rata 3"
+  },
+  {
+    "postalCode": "21271",
+    "postalOffice": "Grabovac",
+    "city": "Grabovac",
+    "address": "Grabovac centar 133"
+  },
+  {
+    "postalCode": "21272",
+    "postalOffice": "Slivno",
+    "city": "Slivno",
+    "address": "Slivno 319"
+  },
+  {
+    "postalCode": "21275",
+    "postalOffice": "Dragljane",
+    "city": "Dragljane",
+    "address": "Dragljane 40"
+  },
+  {
+    "postalCode": "21276",
+    "postalOffice": "Vrgorac",
+    "city": "Vrgorac",
+    "address": "Tina Ujevića 10"
+  },
+  {
+    "postalCode": "21277",
+    "postalOffice": "Veliki Prolog",
+    "city": "Veliki Prolog",
+    "address": "Veliki Prolog 25"
+  },
+  {
+    "postalCode": "21285",
+    "postalOffice": "Solin",
+    "city": "Solin",
+    "address": "Solinske mladeži 69 D"
+  },
+  {
+    "postalCode": "21292",
+    "postalOffice": "Srinjine",
+    "city": "Srnjine",
+    "address": "Poljičke Kneževine 23"
   },
   {
     "postalCode": "21300",
     "postalOffice": "Makarska",
-    "city": "Makarska"
+    "city": "Makarska",
+    "address": "Trg 4. svibnja 533 Br. 6"
   },
   {
     "postalCode": "21310",
     "postalOffice": "Omiš",
-    "city": "Omiš"
+    "city": "Omiš",
+    "address": "Fošal 1"
+  },
+  {
+    "postalCode": "21311",
+    "postalOffice": "Stobreč",
+    "city": "Stobreč",
+    "address": "Cetinska 22"
+  },
+  {
+    "postalCode": "21312",
+    "postalOffice": "Podstrana",
+    "city": "Podstrana",
+    "address": "Franje Tuđmana 1"
+  },
+  {
+    "postalCode": "21314",
+    "postalOffice": "Jesenice",
+    "city": "Jesenice",
+    "address": "Put svetog Nikole 1"
+  },
+  {
+    "postalCode": "21315",
+    "postalOffice": "Dugi Rat",
+    "city": "Dugi Rat",
+    "address": "Trg kralja Tomislava 10"
+  },
+  {
+    "postalCode": "21317",
+    "postalOffice": "Lokva Rogoznica Sez.",
+    "city": "Lokva Rogoznica",
+    "address": "Ivašnjak I/1"
+  },
+  {
+    "postalCode": "21318",
+    "postalOffice": "Mimice",
+    "city": "Mimice",
+    "address": "Kralja Tomislava 49"
+  },
+  {
+    "postalCode": "21320",
+    "postalOffice": "Baška Voda",
+    "city": "Baška Voda",
+    "address": "Obala svetog Nikole 79"
+  },
+  {
+    "postalCode": "21322",
+    "postalOffice": "Brela",
+    "city": "Brela",
+    "address": "Trg Alojzija Stepinca 1"
+  },
+  {
+    "postalCode": "21323",
+    "postalOffice": "Promajna Sez.",
+    "city": "Promajna",
+    "address": "Obala 1"
+  },
+  {
+    "postalCode": "21325",
+    "postalOffice": "Tučepi",
+    "city": "Tučepi",
+    "address": "Kraj 44"
+  },
+  {
+    "postalCode": "21327",
+    "postalOffice": "Podgora",
+    "city": "Podgora",
+    "address": "Obala kneza Branimira 81"
+  },
+  {
+    "postalCode": "21328",
+    "postalOffice": "Makarska",
+    "city": "Makarska",
+    "address": "TC Spot, Ulica Europske zajednice 1"
+  },
+  {
+    "postalCode": "21329",
+    "postalOffice": "Igrane",
+    "city": "Igrane",
+    "address": "Igrane 153"
+  },
+  {
+    "postalCode": "21330",
+    "postalOffice": "Gradac",
+    "city": "Gradac",
+    "address": "Obala 6"
+  },
+  {
+    "postalCode": "21333",
+    "postalOffice": "Drvenik",
+    "city": "Drvenik",
+    "address": "Donja vala 76"
+  },
+  {
+    "postalCode": "21334",
+    "postalOffice": "Zaostrog",
+    "city": "Zaostrog",
+    "address": "Fra Andrije Kačića Miošića 3"
+  },
+  {
+    "postalCode": "21335",
+    "postalOffice": "Podaca",
+    "city": "Podaca",
+    "address": "1. svibnja 1A"
   },
   {
     "postalCode": "21400",
     "postalOffice": "Supetar",
-    "city": "Supetar"
+    "city": "Supetar",
+    "address": "Vlačica 13"
+  },
+  {
+    "postalCode": "21403",
+    "postalOffice": "Sutivan",
+    "city": "Sutivan",
+    "address": "Trg Dr. Franje Tuđmana 1"
+  },
+  {
+    "postalCode": "21404",
+    "postalOffice": "Ložišća",
+    "city": "Ložišća",
+    "address": "Sv. Ivana i Pavla 2"
+  },
+  {
+    "postalCode": "21405",
+    "postalOffice": "Milna",
+    "city": "Milna",
+    "address": "Sridnja Kala 17"
+  },
+  {
+    "postalCode": "21410",
+    "postalOffice": "Postira",
+    "city": "Postira",
+    "address": "Porat 2"
+  },
+  {
+    "postalCode": "21412",
+    "postalOffice": "Pučišća",
+    "city": "Pučišća",
+    "address": "Novo Riva 1"
+  },
+  {
+    "postalCode": "21413",
+    "postalOffice": "Povlja",
+    "city": "Povlja",
+    "address": "Mala Banda 1"
+  },
+  {
+    "postalCode": "21414",
+    "postalOffice": "Gornji Humac",
+    "city": "Gornji Humac",
+    "address": "Gornji Humac"
+  },
+  {
+    "postalCode": "21420",
+    "postalOffice": "Bol",
+    "city": "Bol",
+    "address": "Uz Pjacu 5"
+  },
+  {
+    "postalCode": "21423",
+    "postalOffice": "Nerežišća",
+    "city": "Nerežišća",
+    "address": "Trg svetog Petra 7"
+  },
+  {
+    "postalCode": "21424",
+    "postalOffice": "Pražnica",
+    "city": "Pražnica",
+    "address": "Pražnica 14"
+  },
+  {
+    "postalCode": "21425",
+    "postalOffice": "Selca",
+    "city": "Selca",
+    "address": "Selačkih iseljenika 1"
+  },
+  {
+    "postalCode": "21426",
+    "postalOffice": "Sumartin",
+    "city": "Sumartin",
+    "address": "Porat 15"
+  },
+  {
+    "postalCode": "21430",
+    "postalOffice": "Grohote",
+    "city": "Grohote",
+    "address": "Podkuće 4"
+  },
+  {
+    "postalCode": "21432",
+    "postalOffice": "Stomorska Sez.",
+    "city": "Stomorska",
+    "address": "Riva Pelegrin 22"
+  },
+  {
+    "postalCode": "21450",
+    "postalOffice": "Hvar",
+    "city": "Hvar",
+    "address": "Obala Riva 19"
+  },
+  {
+    "postalCode": "21454",
+    "postalOffice": "Brusje",
+    "city": "Brusje",
+    "address": "Molo Bonda 3"
+  },
+  {
+    "postalCode": "21460",
+    "postalOffice": "Stari Grad",
+    "city": "Stari Grad",
+    "address": "Ulica braće Biancini 2"
+  },
+  {
+    "postalCode": "21462",
+    "postalOffice": "Vrbanj",
+    "city": "Vrbanj",
+    "address": "Vrbanj 234"
+  },
+  {
+    "postalCode": "21463",
+    "postalOffice": "Vrboska",
+    "city": "Vrboska",
+    "address": "Vrboska 411"
+  },
+  {
+    "postalCode": "21465",
+    "postalOffice": "Jelsa",
+    "city": "Jelsa",
+    "address": "Jelsa 356"
+  },
+  {
+    "postalCode": "21466",
+    "postalOffice": "Zastražišće",
+    "city": "Zastražišće",
+    "address": "Zastražišće 65"
+  },
+  {
+    "postalCode": "21467",
+    "postalOffice": "Gdinj",
+    "city": "Gdinj",
+    "address": "Gdinj 91"
+  },
+  {
+    "postalCode": "21468",
+    "postalOffice": "Bogomolje",
+    "city": "Bogomolje",
+    "address": "Srid Sela 16"
+  },
+  {
+    "postalCode": "21469",
+    "postalOffice": "Sućuraj",
+    "city": "Sućuraj",
+    "address": "Gornja Banda 2"
+  },
+  {
+    "postalCode": "21480",
+    "postalOffice": "Vis",
+    "city": "Vis",
+    "address": "Obala svetog Jurja 25"
+  },
+  {
+    "postalCode": "21483",
+    "postalOffice": "Podšpilje Sez.",
+    "city": "Podšpilje",
+    "address": "Podšpilje 6"
+  },
+  {
+    "postalCode": "21485",
+    "postalOffice": "Komiža",
+    "city": "Komiža",
+    "address": "Hrvatskih mučenika 8"
   },
   {
     "postalCode": "22000",
     "postalOffice": "Šibenik",
-    "city": "Šibenik"
+    "city": "Šibenik",
+    "address": "Bribirskih knezova 83"
+  },
+  {
+    "postalCode": "22030",
+    "postalOffice": "Šibenik-Zablaće Sez.",
+    "city": "Zablaće",
+    "address": "Mate Leoni 18"
+  },
+  {
+    "postalCode": "22101",
+    "postalOffice": "Šibenik",
+    "city": "Šibenik",
+    "address": "Kralja Zvonimira 42"
+  },
+  {
+    "postalCode": "22102",
+    "postalOffice": "Šibenik",
+    "city": "Šibenik",
+    "address": "Stjepana Radića 54"
+  },
+  {
+    "postalCode": "22103",
+    "postalOffice": "Šibenik",
+    "city": "Šibenik",
+    "address": "Bana Ivana Mažuranića 5"
+  },
+  {
+    "postalCode": "22104",
+    "postalOffice": "Šibenik",
+    "city": "Šibenik",
+    "address": "Biskupa fra Jerolima Milete 2 (ulaz iz Ulice Ante Starčevića 9)"
+  },
+  {
+    "postalCode": "22105",
+    "postalOffice": "Šibenik",
+    "city": "Šibenik",
+    "address": "TC Kaufland, Vukovarska 10"
+  },
+  {
+    "postalCode": "22106",
+    "postalOffice": "Šibenik",
+    "city": "Šibenik",
+    "address": "TC Dalmare, Velimira Škorpika 23"
+  },
+  {
+    "postalCode": "22108",
+    "postalOffice": "Šibenik",
+    "city": "Šibenik",
+    "address": "Krapanjskih spužvara 29"
   },
   {
     "postalCode": "22202",
     "postalOffice": "Primošten",
-    "city": "Primošten"
+    "city": "Primošten",
+    "address": "Trg Stjepana Radića 9"
+  },
+  {
+    "postalCode": "22203",
+    "postalOffice": "Rogoznica",
+    "city": "Rogoznica",
+    "address": "Obala kneza Domagoja 140A"
+  },
+  {
+    "postalCode": "22205",
+    "postalOffice": "Perković",
+    "city": "Perković",
+    "address": "Nova ulica 11"
+  },
+  {
+    "postalCode": "22211",
+    "postalOffice": "Vodice",
+    "city": "Vodice",
+    "address": "Obala Ive Juričeva Cota 4"
+  },
+  {
+    "postalCode": "22212",
+    "postalOffice": "Tribunj",
+    "city": "Tribunj",
+    "address": "Put Male Gospe 1"
+  },
+  {
+    "postalCode": "22213",
+    "postalOffice": "Pirovac",
+    "city": "Pirovac",
+    "address": "Zagrebačka 23"
+  },
+  {
+    "postalCode": "22214",
+    "postalOffice": "Čista Velika",
+    "city": "Čista Velika",
+    "address": "Ulica Čista Velika 1/23"
+  },
+  {
+    "postalCode": "22215",
+    "postalOffice": "Zaton",
+    "city": "Zaton",
+    "address": "Hrvatskih branitelja 1"
+  },
+  {
+    "postalCode": "22221",
+    "postalOffice": "Lozovac",
+    "city": "Lozovac",
+    "address": "Tromilja 18"
+  },
+  {
+    "postalCode": "22222",
+    "postalOffice": "Skradin",
+    "city": "Skradin",
+    "address": "Dr. Franje Tuđmana 8"
+  },
+  {
+    "postalCode": "22232",
+    "postalOffice": "Zlarin",
+    "city": "Zlarin",
+    "address": "Fingac 5"
+  },
+  {
+    "postalCode": "22233",
+    "postalOffice": "Prvić Luka",
+    "city": "Prvić Luka",
+    "address": "Ulica 2 Br. 1"
+  },
+  {
+    "postalCode": "22234",
+    "postalOffice": "Prvić Šepurine",
+    "city": "Prvić Šepurine",
+    "address": "Trg 7"
+  },
+  {
+    "postalCode": "22235",
+    "postalOffice": "Kaprije",
+    "city": "Kaprije",
+    "address": "Zapadna obala 7"
+  },
+  {
+    "postalCode": "22236",
+    "postalOffice": "Žirje",
+    "city": "Žirje",
+    "address": "Ulica 1/7"
+  },
+  {
+    "postalCode": "22240",
+    "postalOffice": "Tisno",
+    "city": "Tisno",
+    "address": "Trg Šime Vlašića 1"
+  },
+  {
+    "postalCode": "22242",
+    "postalOffice": "Jezera",
+    "city": "Jezera",
+    "address": "Put Zaratića 3"
+  },
+  {
+    "postalCode": "22243",
+    "postalOffice": "Murter",
+    "city": "Murter",
+    "address": "Butina 2"
+  },
+  {
+    "postalCode": "22244",
+    "postalOffice": "Betina Sez.",
+    "city": "Betina",
+    "address": "Trg na Moru 15"
+  },
+  {
+    "postalCode": "22300",
+    "postalOffice": "Knin",
+    "city": "Knin",
+    "address": "Dr. Franje Tuđmana 20"
+  },
+  {
+    "postalCode": "22301",
+    "postalOffice": "Golubić",
+    "city": "Golubić",
+    "address": "Kardinala Franje Kuharića 4"
+  },
+  {
+    "postalCode": "22303",
+    "postalOffice": "Oklaj",
+    "city": "Oklaj",
+    "address": "Put kroz Oklaj 130"
+  },
+  {
+    "postalCode": "22305",
+    "postalOffice": "Kistanje",
+    "city": "Kistanje",
+    "address": "Dr. Franje Tuđmana 101"
+  },
+  {
+    "postalCode": "22310",
+    "postalOffice": "Kijevo",
+    "city": "Kijevo",
+    "address": "Ulica Bajani 12"
+  },
+  {
+    "postalCode": "22320",
+    "postalOffice": "Drniš",
+    "city": "Drniš",
+    "address": "Domovinskog rata 16"
+  },
+  {
+    "postalCode": "22321",
+    "postalOffice": "Siverić",
+    "city": "Siverić",
+    "address": "Kod Pošte 3"
+  },
+  {
+    "postalCode": "22322",
+    "postalOffice": "Ružić",
+    "city": "Gradac",
+    "address": "Put kroz Gradac 24"
+  },
+  {
+    "postalCode": "22323",
+    "postalOffice": "Unešić",
+    "city": "Unešić",
+    "address": "Dr. Franje Tuđmana 41"
+  },
+  {
+    "postalCode": "22324",
+    "postalOffice": "Drinovci",
+    "city": "Drinovci",
+    "address": "Stjepana Radića 4"
   },
   {
     "postalCode": "23000",
     "postalOffice": "Zadar",
-    "city": "Zadar"
+    "city": "Zadar",
+    "address": "Kralja S. Držislava 1 (ulaz iz Ulice Zrinsko Frankopanska 8)"
+  },
+  {
+    "postalCode": "23103",
+    "postalOffice": "Zadar",
+    "city": "Zadar",
+    "address": "Š. Kožičića Benje 1"
+  },
+  {
+    "postalCode": "23104",
+    "postalOffice": "Zadar",
+    "city": "Zadar",
+    "address": "Ulica Stjepana Radića 8"
+  },
+  {
+    "postalCode": "23105",
+    "postalOffice": "Zadar",
+    "city": "Zadar",
+    "address": "Put Petrića 34 B"
+  },
+  {
+    "postalCode": "23106",
+    "postalOffice": "Zadar",
+    "city": "Zadar",
+    "address": "Šibenska 9 J"
+  },
+  {
+    "postalCode": "23107",
+    "postalOffice": "Zadar",
+    "city": "Zadar",
+    "address": "TC Spar, Bleiburških žrtava 18"
+  },
+  {
+    "postalCode": "23205",
+    "postalOffice": "Bibinje",
+    "city": "Bibinje",
+    "address": "Trg Franje Tuđmana 5"
+  },
+  {
+    "postalCode": "23206",
+    "postalOffice": "Sukošan",
+    "city": "Sukošan",
+    "address": "Hrvatskih branitelja 2"
+  },
+  {
+    "postalCode": "23207",
+    "postalOffice": "Sveti Filip I Jakov",
+    "city": "Sv. Filip I Jakov",
+    "address": "Obala kralja Tomislava 16"
   },
   {
     "postalCode": "23210",
-    "postalOffice": "Biograd na Moru",
-    "city": "Biograd na Moru"
+    "postalOffice": "Biograd Na Moru",
+    "city": "Biograd",
+    "address": "Trg hrvatskih velikana 30"
+  },
+  {
+    "postalCode": "23211",
+    "postalOffice": "Pakoštane",
+    "city": "Pakoštane",
+    "address": "Trg kralja Tomislava 1"
+  },
+  {
+    "postalCode": "23212",
+    "postalOffice": "Tkon",
+    "city": "Tkon",
+    "address": "Kuntrata 1"
+  },
+  {
+    "postalCode": "23222",
+    "postalOffice": "Zemunik",
+    "city": "Zemunik",
+    "address": "Ulica I 33"
+  },
+  {
+    "postalCode": "23223",
+    "postalOffice": "Škabrnja",
+    "city": "Škabrnja",
+    "address": "Trg dr. Franje Tuđmana 4"
+  },
+  {
+    "postalCode": "23226",
+    "postalOffice": "Pridraga",
+    "city": "Pridraga",
+    "address": "Trg Stjepana Radića 9"
+  },
+  {
+    "postalCode": "23231",
+    "postalOffice": "Petrčane",
+    "city": "Petrčane",
+    "address": "VII. Ulica 4"
+  },
+  {
+    "postalCode": "23232",
+    "postalOffice": "Nin",
+    "city": "Nin",
+    "address": "Zadarska 5"
+  },
+  {
+    "postalCode": "23233",
+    "postalOffice": "Privlaka (Dalmacija)",
+    "city": "Privlaka",
+    "address": "Ivana Pavla II. 6"
+  },
+  {
+    "postalCode": "23234",
+    "postalOffice": "Vir",
+    "city": "Vir",
+    "address": "Borisa Krnčevića 57"
+  },
+  {
+    "postalCode": "23235",
+    "postalOffice": "Vrsi",
+    "city": "Vrsi",
+    "address": "Dr. Franje Tuđmana 8"
+  },
+  {
+    "postalCode": "23241",
+    "postalOffice": "Poličnik",
+    "city": "Poličnik",
+    "address": "Stara cesta 1"
+  },
+  {
+    "postalCode": "23242",
+    "postalOffice": "Posedarje",
+    "city": "Posedarje",
+    "address": "Martina Posedarskog 1"
+  },
+  {
+    "postalCode": "23243",
+    "postalOffice": "Jasenice",
+    "city": "Jasenice",
+    "address": "Petra Zoranića 63, Maslenica"
+  },
+  {
+    "postalCode": "23244",
+    "postalOffice": "Starigrad Paklenica",
+    "city": "Starigrad-Paklenica",
+    "address": "Dr. Franje Tuđmana 35"
+  },
+  {
+    "postalCode": "23248",
+    "postalOffice": "Ražanac",
+    "city": "Ražanac",
+    "address": "Ražanac X 2 A"
+  },
+  {
+    "postalCode": "23249",
+    "postalOffice": "Povljana",
+    "city": "Povljana",
+    "address": "Stjepana Radića 18"
   },
   {
     "postalCode": "23250",
     "postalOffice": "Pag",
-    "city": "Pag"
+    "city": "Pag",
+    "address": "Golija 34"
+  },
+  {
+    "postalCode": "23251",
+    "postalOffice": "Kolan",
+    "city": "Kolan",
+    "address": "Trg kralja Tomislava 3"
+  },
+  {
+    "postalCode": "23262",
+    "postalOffice": "Pašman",
+    "city": "Pašman",
+    "address": "Obala tamarisa 6"
+  },
+  {
+    "postalCode": "23263",
+    "postalOffice": "Ždrelac",
+    "city": "Ždrelac",
+    "address": "Sv. Luka 2"
+  },
+  {
+    "postalCode": "23264",
+    "postalOffice": "Neviđane",
+    "city": "Neviđane",
+    "address": "Neviske kolede 3"
+  },
+  {
+    "postalCode": "23271",
+    "postalOffice": "Kukljica",
+    "city": "Kukljica",
+    "address": "Ulica Iv 24"
+  },
+  {
+    "postalCode": "23272",
+    "postalOffice": "Kali",
+    "city": "Kali",
+    "address": "Bratski Dvor 5"
+  },
+  {
+    "postalCode": "23273",
+    "postalOffice": "Preko",
+    "city": "Preko",
+    "address": "Oko Mula 16"
+  },
+  {
+    "postalCode": "23274",
+    "postalOffice": "Zadar",
+    "city": "Zadar",
+    "address": "Matije Škarića 2"
+  },
+  {
+    "postalCode": "23275",
+    "postalOffice": "Ugljan",
+    "city": "Ugljan",
+    "address": "Šimuna Kožića Benje 5"
+  },
+  {
+    "postalCode": "23281",
+    "postalOffice": "Sali",
+    "city": "Sali",
+    "address": "Sali II 74/A"
+  },
+  {
+    "postalCode": "23282",
+    "postalOffice": "Žman",
+    "city": "Žman",
+    "address": "Žman 138"
+  },
+  {
+    "postalCode": "23283",
+    "postalOffice": "Rava",
+    "city": "Vela Rava",
+    "address": "Vela Rava Bb"
+  },
+  {
+    "postalCode": "23284",
+    "postalOffice": "Veli Iž",
+    "city": "Veli Iž",
+    "address": "Veli Iž 26 A"
+  },
+  {
+    "postalCode": "23285",
+    "postalOffice": "Brbinj",
+    "city": "Brbinj",
+    "address": "Brbinj 36"
+  },
+  {
+    "postalCode": "23286",
+    "postalOffice": "Božava",
+    "city": "Božava",
+    "address": "Božava 14"
+  },
+  {
+    "postalCode": "23287",
+    "postalOffice": "Veli Rat",
+    "city": "Veli Rat",
+    "address": "Vidov prolaz 2A"
+  },
+  {
+    "postalCode": "23291",
+    "postalOffice": "Sestrunj",
+    "city": "Sestrunj",
+    "address": "Sestrunj 12"
+  },
+  {
+    "postalCode": "23292",
+    "postalOffice": "Molat",
+    "city": "Molat",
+    "address": "Molat 158"
+  },
+  {
+    "postalCode": "23293",
+    "postalOffice": "Ist",
+    "city": "Ist",
+    "address": "Ist 48"
+  },
+  {
+    "postalCode": "23294",
+    "postalOffice": "Premuda",
+    "city": "Premuda",
+    "address": "Premuda 95"
+  },
+  {
+    "postalCode": "23295",
+    "postalOffice": "Silba",
+    "city": "Silba",
+    "address": "Silba 410"
+  },
+  {
+    "postalCode": "23296",
+    "postalOffice": "Olib",
+    "city": "Olib",
+    "address": "Olib 183"
+  },
+  {
+    "postalCode": "23312",
+    "postalOffice": "Novigrad (Dalmacija)",
+    "city": "Novigrad",
+    "address": "Stjepana Radića 1"
   },
   {
     "postalCode": "23420",
     "postalOffice": "Benkovac",
-    "city": "Benkovac"
+    "city": "Benkovac",
+    "address": "Vukovarska 8"
+  },
+  {
+    "postalCode": "23422",
+    "postalOffice": "Stankovci",
+    "city": "Stankovci",
+    "address": "Stankovci 221"
+  },
+  {
+    "postalCode": "23423",
+    "postalOffice": "Polača",
+    "city": "Polača",
+    "address": "Polača 49"
+  },
+  {
+    "postalCode": "23440",
+    "postalOffice": "Gračac",
+    "city": "Gračac",
+    "address": "Obrovačka 6"
+  },
+  {
+    "postalCode": "23445",
+    "postalOffice": "Srb",
+    "city": "Srb",
+    "address": "Splitska 1"
+  },
+  {
+    "postalCode": "23450",
+    "postalOffice": "Obrovac",
+    "city": "Obrovac",
+    "address": "Trg Franje Tuđmana 3"
+  },
+  {
+    "postalCode": "23452",
+    "postalOffice": "Karin",
+    "city": "Karin",
+    "address": "Ulica  I 79"
   },
   {
     "postalCode": "31000",
     "postalOffice": "Osijek",
-    "city": "Osijek"
+    "city": "Osijek",
+    "address": "Kardinala Alojzija Stepinca 17"
+  },
+  {
+    "postalCode": "31103",
+    "postalOffice": "Osijek",
+    "city": "Osijek",
+    "address": "Trg Bana Jelačića 23"
+  },
+  {
+    "postalCode": "31104",
+    "postalOffice": "Osijek",
+    "city": "Osijek",
+    "address": "Prolaz Julija Benešića 1"
+  },
+  {
+    "postalCode": "31105",
+    "postalOffice": "Osijek",
+    "city": "Osijek",
+    "address": "TC Spar, Ulica Sv. Leopolda Bogdana Mandića 7"
+  },
+  {
+    "postalCode": "31106",
+    "postalOffice": "Osijek",
+    "city": "Osijek",
+    "address": "Ljudevita Posavskog 34"
+  },
+  {
+    "postalCode": "31107",
+    "postalOffice": "Osijek",
+    "city": "Osijek",
+    "address": "Ulica jablanova 2"
+  },
+  {
+    "postalCode": "31108",
+    "postalOffice": "Osijek",
+    "city": "Osijek",
+    "address": "Drinska 4 A"
+  },
+  {
+    "postalCode": "31110",
+    "postalOffice": "Osijek",
+    "city": "Osijek",
+    "address": "TC Kaufland, Josipa Reihl-Kira 40"
+  },
+  {
+    "postalCode": "31111",
+    "postalOffice": "Osijek",
+    "city": "Osijek",
+    "address": "Opatijska 26 F"
+  },
+  {
+    "postalCode": "31112",
+    "postalOffice": "Osijek",
+    "city": "Osijek",
+    "address": "Sjenjak 137"
+  },
+  {
+    "postalCode": "31204",
+    "postalOffice": "Bijelo Brdo",
+    "city": "Bijelo Brdo",
+    "address": "Nikole Tesle 65"
+  },
+  {
+    "postalCode": "31205",
+    "postalOffice": "Aljmaš",
+    "city": "Aljmaš",
+    "address": "M. Palinkaša 1"
+  },
+  {
+    "postalCode": "31206",
+    "postalOffice": "Erdut",
+    "city": "Erdut",
+    "address": "Ivana Bakića 24"
+  },
+  {
+    "postalCode": "31207",
+    "postalOffice": "Tenja",
+    "city": "Tenja",
+    "address": "Vladka Mačeka 20"
+  },
+  {
+    "postalCode": "31208",
+    "postalOffice": "Petrijevci",
+    "city": "Petrijevci",
+    "address": "Republike 116"
+  },
+  {
+    "postalCode": "31214",
+    "postalOffice": "Laslovo (Szentlászló)",
+    "city": "Laslovo - Korog",
+    "address": "Vladimira Nazora 73"
+  },
+  {
+    "postalCode": "31215",
+    "postalOffice": "Ernestinovo",
+    "city": "Ernestinovo",
+    "address": "Vladimira Nazora 61"
+  },
+  {
+    "postalCode": "31216",
+    "postalOffice": "Antunovac",
+    "city": "Antunovac",
+    "address": "Braće Radića 4"
   },
   {
     "postalCode": "31220",
     "postalOffice": "Višnjevac",
-    "city": "Višnjevac"
+    "city": "Višnjevac",
+    "address": "Josipa Jurja Strossmayera 2"
+  },
+  {
+    "postalCode": "31222",
+    "postalOffice": "Bizovac",
+    "city": "Bizovac",
+    "address": "Kralja Tomislava 138"
+  },
+  {
+    "postalCode": "31223",
+    "postalOffice": "Brođanci",
+    "city": "Brođanci",
+    "address": "Trg 1"
+  },
+  {
+    "postalCode": "31224",
+    "postalOffice": "Koška",
+    "city": "Koška",
+    "address": "Josipa Kozarca 2"
+  },
+  {
+    "postalCode": "31225",
+    "postalOffice": "Breznica Našička",
+    "city": "Breznica Našička",
+    "address": "Osječka 20"
+  },
+  {
+    "postalCode": "31226",
+    "postalOffice": "Dalj",
+    "city": "Dalj",
+    "address": "Bana Jelačića 18"
+  },
+  {
+    "postalCode": "31227",
+    "postalOffice": "Zelčin",
+    "city": "Zelčin",
+    "address": "Ljudevita Gaja 1"
   },
   {
     "postalCode": "31300",
     "postalOffice": "Beli Manastir",
-    "city": "Beli Manastir"
+    "city": "Beli Manastir",
+    "address": "Imre Nagya 2 E"
+  },
+  {
+    "postalCode": "31302",
+    "postalOffice": "Kneževo",
+    "city": "Kneževo",
+    "address": "Trg D. Drevenšeka 7"
+  },
+  {
+    "postalCode": "31303",
+    "postalOffice": "Popovac",
+    "city": "Popovac",
+    "address": "Vladimira Nazora 32"
+  },
+  {
+    "postalCode": "31304",
+    "postalOffice": "Duboševica",
+    "city": "Duboševica",
+    "address": "Dr. Franje Tuđmana 2"
+  },
+  {
+    "postalCode": "31305",
+    "postalOffice": "Draž",
+    "city": "Draž",
+    "address": "Braće Radić 1"
+  },
+  {
+    "postalCode": "31306",
+    "postalOffice": "Batina",
+    "city": "Batina",
+    "address": "Trg slobode 10 A"
+  },
+  {
+    "postalCode": "31307",
+    "postalOffice": "Zmajevac (Vörösmart)",
+    "city": "Zmajevac",
+    "address": "Maršala Tita 198"
+  },
+  {
+    "postalCode": "31309",
+    "postalOffice": "Kneževi Vinogradi",
+    "city": "Kneževi Vinogradi",
+    "address": "Glavna 10"
+  },
+  {
+    "postalCode": "31315",
+    "postalOffice": "Karanac",
+    "city": "Karanac",
+    "address": "Kolodvorska 124"
+  },
+  {
+    "postalCode": "31321",
+    "postalOffice": "Petlovac",
+    "city": "Petlovac",
+    "address": "Rade Končara 48"
+  },
+  {
+    "postalCode": "31322",
+    "postalOffice": "Baranjsko Petrovo Selo",
+    "city": "Baranjsko Petrovo Selo",
+    "address": "Glavna 10"
+  },
+  {
+    "postalCode": "31324",
+    "postalOffice": "Jagodnjak",
+    "city": "Jagodnjak",
+    "address": "Borisa Kidriča 93"
+  },
+  {
+    "postalCode": "31325",
+    "postalOffice": "Čeminac",
+    "city": "Čeminac",
+    "address": "Ulica hrvatskih branitelja 2"
+  },
+  {
+    "postalCode": "31326",
+    "postalOffice": "Darda",
+    "city": "Darda",
+    "address": "135. Baranjske brigade 14"
+  },
+  {
+    "postalCode": "31327",
+    "postalOffice": "Bilje",
+    "city": "Bilje",
+    "address": "Kralja Zvonimira 10"
+  },
+  {
+    "postalCode": "31328",
+    "postalOffice": "Lug (Laskó)",
+    "city": "Lug",
+    "address": "Petefi Šandora 114"
   },
   {
     "postalCode": "31400",
     "postalOffice": "Đakovo",
-    "city": "Đakovo"
+    "city": "Đakovo",
+    "address": "Ulica bana Josipa Jelačića 4"
+  },
+  {
+    "postalCode": "31401",
+    "postalOffice": "Viškovci",
+    "city": "Viškovci",
+    "address": "Omladinska 23"
+  },
+  {
+    "postalCode": "31402",
+    "postalOffice": "Semeljci",
+    "city": "Semeljci",
+    "address": "Kolodvorska 2"
+  },
+  {
+    "postalCode": "31403",
+    "postalOffice": "Vuka",
+    "city": "Vuka",
+    "address": "Osječka 72"
+  },
+  {
+    "postalCode": "31404",
+    "postalOffice": "Vladislavci",
+    "city": "Vladislavci",
+    "address": "Kralja Tomislava 141"
+  },
+  {
+    "postalCode": "31405",
+    "postalOffice": "Đakovo",
+    "city": "Đakovo",
+    "address": "Augusta Cesarca 9"
+  },
+  {
+    "postalCode": "31410",
+    "postalOffice": "Strizivojna",
+    "city": "Strizivojna",
+    "address": "Braće Radića 210"
+  },
+  {
+    "postalCode": "31411",
+    "postalOffice": "Trnava",
+    "city": "Trnava",
+    "address": "Ivana Meštrovića 2"
+  },
+  {
+    "postalCode": "31416",
+    "postalOffice": "Levanjska Varoš",
+    "city": "Levanjska Varoš",
+    "address": "Glavna 70"
+  },
+  {
+    "postalCode": "31417",
+    "postalOffice": "Piškorevci",
+    "city": "Piškorevci",
+    "address": "Stjepana Radića 28"
+  },
+  {
+    "postalCode": "31418",
+    "postalOffice": "Drenje",
+    "city": "Drenje",
+    "address": "Gajeva 23"
+  },
+  {
+    "postalCode": "31421",
+    "postalOffice": "Satnica Đakovačka",
+    "city": "Satnica Đakovačka",
+    "address": "Ante Starčevića 10"
+  },
+  {
+    "postalCode": "31422",
+    "postalOffice": "Gorjani",
+    "city": "Gorjani",
+    "address": "Bolokan 11 A"
+  },
+  {
+    "postalCode": "31424",
+    "postalOffice": "Punitovci",
+    "city": "Punitovci",
+    "address": "Stjepana Radića 58"
+  },
+  {
+    "postalCode": "31431",
+    "postalOffice": "Čepin",
+    "city": "Čepin",
+    "address": "Kralja Zvonimira 93 C"
+  },
+  {
+    "postalCode": "31432",
+    "postalOffice": "Budimci",
+    "city": "Budimci",
+    "address": "Bana Josipa Jelačića 171"
+  },
+  {
+    "postalCode": "31433",
+    "postalOffice": "Podgorač",
+    "city": "Podgorač",
+    "address": "Trg P. Pejačević 3"
   },
   {
     "postalCode": "31500",
     "postalOffice": "Našice",
-    "city": "Našice"
+    "city": "Našice",
+    "address": "Strossmayerova 2"
+  },
+  {
+    "postalCode": "31511",
+    "postalOffice": "Đurđenovac",
+    "city": "Đurđenovac",
+    "address": "Trg Bana Jelačića 11"
+  },
+  {
+    "postalCode": "31512",
+    "postalOffice": "Feričanci",
+    "city": "Feričanci",
+    "address": "Trg Matije Gupca 3"
+  },
+  {
+    "postalCode": "31513",
+    "postalOffice": "Donja Motičina",
+    "city": "Donja Motičina",
+    "address": "Matije Gupca 62A"
+  },
+  {
+    "postalCode": "31530",
+    "postalOffice": "Podravska Moslavina",
+    "city": "Podravska Moslavina",
+    "address": "Josipa Jurja Strossmayera 122"
+  },
+  {
+    "postalCode": "31531",
+    "postalOffice": "Viljevo",
+    "city": "Viljevo",
+    "address": "Braće Radića 87"
+  },
+  {
+    "postalCode": "31540",
+    "postalOffice": "Donji Miholjac",
+    "city": "Donji Miholjac",
+    "address": "Vukovarska 4"
+  },
+  {
+    "postalCode": "31542",
+    "postalOffice": "Magadenovac",
+    "city": "Magadenovac",
+    "address": "Glavna 3"
+  },
+  {
+    "postalCode": "31543",
+    "postalOffice": "Miholjački Poreč",
+    "city": "Miholjački Poreč",
+    "address": "Eugena Kraja 28"
+  },
+  {
+    "postalCode": "31550",
+    "postalOffice": "Valpovo",
+    "city": "Valpovo",
+    "address": "Osječka 2"
+  },
+  {
+    "postalCode": "31551",
+    "postalOffice": "Belišće",
+    "city": "Belišće",
+    "address": "Gutmanova 24"
+  },
+  {
+    "postalCode": "31552",
+    "postalOffice": "Podgajci Podravski",
+    "city": "Podgajci Podravski",
+    "address": "Vladimira Nazora 146"
+  },
+  {
+    "postalCode": "31554",
+    "postalOffice": "Gat",
+    "city": "Gat",
+    "address": "Ulica kralja Zvonimira 2"
+  },
+  {
+    "postalCode": "31555",
+    "postalOffice": "Marijanci",
+    "city": "Marijanci",
+    "address": "Trg svetog Petra I Pavla 4"
   },
   {
     "postalCode": "32000",
     "postalOffice": "Vukovar",
-    "city": "Vukovar"
+    "city": "Vukovar",
+    "address": "Josipa Jurja Strossmayera 4"
+  },
+  {
+    "postalCode": "32010",
+    "postalOffice": "Vukovar",
+    "city": "Vukovar",
+    "address": "Hrvatskog zrakoplovstva 2"
+  },
+  {
+    "postalCode": "32011",
+    "postalOffice": "Vukovar",
+    "city": "Vukovar",
+    "address": "Bana Josipa Jelačića 92"
   },
   {
     "postalCode": "32100",
     "postalOffice": "Vinkovci",
-    "city": "Vinkovci"
+    "city": "Vinkovci",
+    "address": "M. A. Reljkovića 7"
+  },
+  {
+    "postalCode": "32101",
+    "postalOffice": "Vinkovci",
+    "city": "Vinkovci",
+    "address": "Trg kralja Tomislava 2"
+  },
+  {
+    "postalCode": "32103",
+    "postalOffice": "Vinkovci",
+    "city": "Vinkovci",
+    "address": "TC Kaufland, Lapovačka ulica 15"
+  },
+  {
+    "postalCode": "32212",
+    "postalOffice": "Gaboš",
+    "city": "Gaboš",
+    "address": "Jove Jovanovića Zmaja 1"
+  },
+  {
+    "postalCode": "32213",
+    "postalOffice": "Markušica",
+    "city": "Markušica",
+    "address": "P. Cara 2"
+  },
+  {
+    "postalCode": "32214",
+    "postalOffice": "Tordinci",
+    "city": "Tordinci",
+    "address": "Trg Hrvatskih žrtava 7"
+  },
+  {
+    "postalCode": "32221",
+    "postalOffice": "Nuštar",
+    "city": "Nuštar",
+    "address": "Trg dr. Franje Tuđmana 4"
+  },
+  {
+    "postalCode": "32222",
+    "postalOffice": "Bršadin",
+    "city": "Bršadin",
+    "address": "M. Mirkovića 6"
+  },
+  {
+    "postalCode": "32224",
+    "postalOffice": "Trpinja",
+    "city": "Trpinja",
+    "address": "Velika 1"
+  },
+  {
+    "postalCode": "32225",
+    "postalOffice": "Bobota",
+    "city": "Bobota",
+    "address": "Mitrovićeva 29"
+  },
+  {
+    "postalCode": "32227",
+    "postalOffice": "Borovo",
+    "city": "Borovo",
+    "address": "Glavna 3"
+  },
+  {
+    "postalCode": "32229",
+    "postalOffice": "Petrovci",
+    "city": "Petrovci",
+    "address": "Vukovarska 1"
+  },
+  {
+    "postalCode": "32232",
+    "postalOffice": "Sotin",
+    "city": "Sotin",
+    "address": "Dr. Franje Tuđmana 20"
+  },
+  {
+    "postalCode": "32234",
+    "postalOffice": "Šarengrad",
+    "city": "Šarengrad",
+    "address": "Oca B. T. Leakovića 1"
+  },
+  {
+    "postalCode": "32235",
+    "postalOffice": "Bapska",
+    "city": "Bapska",
+    "address": "Stjepana Radića 2"
+  },
+  {
+    "postalCode": "32236",
+    "postalOffice": "Ilok",
+    "city": "Ilok",
+    "address": "Trg N. Iločkog 7"
+  },
+  {
+    "postalCode": "32237",
+    "postalOffice": "Lovas",
+    "city": "Lovas",
+    "address": "Ante Starčevića 7"
+  },
+  {
+    "postalCode": "32238",
+    "postalOffice": "Čakovci",
+    "city": "Čakovci",
+    "address": "Kralja Zvonimira 2"
+  },
+  {
+    "postalCode": "32239",
+    "postalOffice": "Negoslavci",
+    "city": "Negoslavci",
+    "address": "Braće Nerandžića 4"
+  },
+  {
+    "postalCode": "32241",
+    "postalOffice": "Stari Jankovci",
+    "city": "Stari Jankovci",
+    "address": "Dr. Franje Tuđmana 1"
+  },
+  {
+    "postalCode": "32242",
+    "postalOffice": "Slakovci",
+    "city": "Slakovci",
+    "address": "Petra Preradovića 52"
+  },
+  {
+    "postalCode": "32243",
+    "postalOffice": "Orolik",
+    "city": "Orolik",
+    "address": "Ivana Gorana Kovačića 1"
+  },
+  {
+    "postalCode": "32244",
+    "postalOffice": "Đeletovci",
+    "city": "Đeletovci",
+    "address": "Bana Josipa Jelačića 10"
+  },
+  {
+    "postalCode": "32245",
+    "postalOffice": "Nijemci",
+    "city": "Nijemci",
+    "address": "Zrinska 1 A"
+  },
+  {
+    "postalCode": "32246",
+    "postalOffice": "Lipovac",
+    "city": "Lipovac",
+    "address": "Cvjetno naselje 1"
+  },
+  {
+    "postalCode": "32247",
+    "postalOffice": "Banovci",
+    "city": "Banovci",
+    "address": "M. Oreškovića 1"
+  },
+  {
+    "postalCode": "32248",
+    "postalOffice": "Ilača",
+    "city": "Ilača",
+    "address": "Vladimira Nazora 24 A"
+  },
+  {
+    "postalCode": "32249",
+    "postalOffice": "Tovarnik",
+    "city": "Tovarnik",
+    "address": "Bana Jelačića 1"
+  },
+  {
+    "postalCode": "32251",
+    "postalOffice": "Privlaka",
+    "city": "Privlaka",
+    "address": "Faličevci 1"
+  },
+  {
+    "postalCode": "32252",
+    "postalOffice": "Otok",
+    "city": "Otok",
+    "address": "Trg kralja Tomislava 7"
+  },
+  {
+    "postalCode": "32253",
+    "postalOffice": "Komletinci",
+    "city": "Komletinci",
+    "address": "Braće Radić 13 A"
+  },
+  {
+    "postalCode": "32254",
+    "postalOffice": "Vrbanja",
+    "city": "Vrbanja",
+    "address": "Kneza Ljudevita Posavskog 17"
+  },
+  {
+    "postalCode": "32255",
+    "postalOffice": "Soljani",
+    "city": "Soljani",
+    "address": "Braće Radić 42 A"
+  },
+  {
+    "postalCode": "32256",
+    "postalOffice": "Strošinci",
+    "city": "Strošinci",
+    "address": "Vladimira Nazora 50"
+  },
+  {
+    "postalCode": "32257",
+    "postalOffice": "Drenovci",
+    "city": "Drenovci",
+    "address": "Vladimira Nazora 4"
+  },
+  {
+    "postalCode": "32258",
+    "postalOffice": "Posavski Podgajci",
+    "city": "Posavski Podgajci",
+    "address": "Matije Gupca 152"
+  },
+  {
+    "postalCode": "32259",
+    "postalOffice": "Gunja",
+    "city": "Gunja",
+    "address": "Trg žrtava Domovinskog rata 35"
+  },
+  {
+    "postalCode": "32260",
+    "postalOffice": "Gunja Sez.",
+    "city": "Gunja",
+    "address": "Trg bana Šokčevića 1"
+  },
+  {
+    "postalCode": "32262",
+    "postalOffice": "Račinovci",
+    "city": "Račinovci",
+    "address": "Ante Starčevića 2"
+  },
+  {
+    "postalCode": "32264",
+    "postalOffice": "Bajakovo",
+    "city": "Lipovac",
+    "address": "Prijelaz državne granice Bajakovo"
+  },
+  {
+    "postalCode": "32270",
+    "postalOffice": "Županja",
+    "city": "Županja",
+    "address": "Dr. Franje Račkog 2 B"
+  },
+  {
+    "postalCode": "32271",
+    "postalOffice": "Rokovci Andrijaševci",
+    "city": "Rokovci",
+    "address": "Vinkovačka 6"
+  },
+  {
+    "postalCode": "32272",
+    "postalOffice": "Cerna",
+    "city": "Cerna",
+    "address": "Šetalište dr. Franje Tuđmana 9"
+  },
+  {
+    "postalCode": "32273",
+    "postalOffice": "Gradište",
+    "city": "Gradište",
+    "address": "Trg Hrvatskih velikana 36"
+  },
+  {
+    "postalCode": "32274",
+    "postalOffice": "Štitar",
+    "city": "Štitar",
+    "address": "Josipa Jurja Strossmayera 36"
+  },
+  {
+    "postalCode": "32275",
+    "postalOffice": "Bošnjaci",
+    "city": "Bošnjaci",
+    "address": "Trg fra B. T. Leakovića 10"
+  },
+  {
+    "postalCode": "32276",
+    "postalOffice": "Babina Greda",
+    "city": "Babina Greda",
+    "address": "Kralja Tomislava 3"
+  },
+  {
+    "postalCode": "32280",
+    "postalOffice": "Jarmina",
+    "city": "Jarmina",
+    "address": "Braće Radić 27"
+  },
+  {
+    "postalCode": "32281",
+    "postalOffice": "Ivankovo",
+    "city": "Ivankovo",
+    "address": "Trg Bana Josipa Jelačića 5"
+  },
+  {
+    "postalCode": "32282",
+    "postalOffice": "Retkovci",
+    "city": "Retkovci",
+    "address": "Braće Radić 3"
+  },
+  {
+    "postalCode": "32283",
+    "postalOffice": "Vođinci",
+    "city": "Vođinci",
+    "address": "Josipa Jurja Strossmayera 198"
+  },
+  {
+    "postalCode": "32284",
+    "postalOffice": "Stari Mikanovci",
+    "city": "Stari Mikanovci",
+    "address": "Matije Gupca 2"
   },
   {
     "postalCode": "33000",
     "postalOffice": "Virovitica",
-    "city": "Virovitica"
+    "city": "Virovitica",
+    "address": "Masarykova 1"
+  },
+  {
+    "postalCode": "33401",
+    "postalOffice": "Virovitica",
+    "city": "Virovitica",
+    "address": "TC Kaufland, Sajmište 2"
+  },
+  {
+    "postalCode": "33404",
+    "postalOffice": "Špišić Bukovica",
+    "city": "Špišić Bukovica",
+    "address": "Vladimira Nazora 62"
+  },
+  {
+    "postalCode": "33405",
+    "postalOffice": "Pitomača",
+    "city": "Pitomača",
+    "address": "Ljudevita Gaja 34"
+  },
+  {
+    "postalCode": "33406",
+    "postalOffice": "Lukač",
+    "city": "Lukač",
+    "address": "Lukač 48A"
+  },
+  {
+    "postalCode": "33410",
+    "postalOffice": "Suhopolje",
+    "city": "Suhopolje",
+    "address": "Trg svete Terezije 6"
+  },
+  {
+    "postalCode": "33411",
+    "postalOffice": "Gradina",
+    "city": "Gradina",
+    "address": "Trg Hrvatskih branitelja 6A"
+  },
+  {
+    "postalCode": "33412",
+    "postalOffice": "Cabuna",
+    "city": "Cabuna",
+    "address": "Stjepana  Radića 20"
+  },
+  {
+    "postalCode": "33507",
+    "postalOffice": "Crnac",
+    "city": "Crnac",
+    "address": "Nikole Šubića Zrinskog 2"
+  },
+  {
+    "postalCode": "33513",
+    "postalOffice": "Zdenci",
+    "city": "Zdenci",
+    "address": "Trg Hrvatskih branitelja 1"
+  },
+  {
+    "postalCode": "33514",
+    "postalOffice": "Čačinci",
+    "city": "Čačinci",
+    "address": "Trg dr. Franje Tuđmana 1 A"
+  },
+  {
+    "postalCode": "33515",
+    "postalOffice": "Orahovica",
+    "city": "Orahovica",
+    "address": "Kralja Zvonimira 25"
+  },
+  {
+    "postalCode": "33517",
+    "postalOffice": "Mikleuš",
+    "city": "Mikleuš",
+    "address": "Nikole Šubića Zrinskog 93"
+  },
+  {
+    "postalCode": "33518",
+    "postalOffice": "Nova Bukovica",
+    "city": "Nova Bukovica",
+    "address": "Zagrebačka 15"
+  },
+  {
+    "postalCode": "33520",
+    "postalOffice": "Slatina",
+    "city": "Slatina",
+    "address": "Ulica bana Jelačića 29"
+  },
+  {
+    "postalCode": "33522",
+    "postalOffice": "Voćin",
+    "city": "Voćin",
+    "address": "Josipa Martinca 2"
+  },
+  {
+    "postalCode": "33523",
+    "postalOffice": "Čađavica",
+    "city": "Čađavica",
+    "address": "Kolodvorska 4"
+  },
+  {
+    "postalCode": "33525",
+    "postalOffice": "Sopje",
+    "city": "Sopje",
+    "address": "Kralja Tomislava 18"
+  },
+  {
+    "postalCode": "33533",
+    "postalOffice": "Pivnica Slavonska",
+    "city": "Pivnica Slavonska",
+    "address": "Pivnica Cesta 30"
   },
   {
     "postalCode": "34000",
     "postalOffice": "Požega",
-    "city": "Požega"
+    "city": "Požega",
+    "address": "Kamenita vrata 10"
+  },
+  {
+    "postalCode": "34303",
+    "postalOffice": "Požega",
+    "city": "Požega",
+    "address": "TC Kaufland, Njemačka ulica 40"
+  },
+  {
+    "postalCode": "34304",
+    "postalOffice": "Požega",
+    "city": "Požega",
+    "address": "Tekija 1/A"
+  },
+  {
+    "postalCode": "34308",
+    "postalOffice": "Jakšić",
+    "city": "Jakšić",
+    "address": "Osječka 39"
+  },
+  {
+    "postalCode": "34310",
+    "postalOffice": "Pleternica",
+    "city": "Pleternica",
+    "address": "Trg Hrvatskih branitelja 8"
+  },
+  {
+    "postalCode": "34312",
+    "postalOffice": "Sesvete (Kod Požege)",
+    "city": "Sesvete",
+    "address": "Sesvete 78"
+  },
+  {
+    "postalCode": "34315",
+    "postalOffice": "Ratkovica",
+    "city": "Ratkovica",
+    "address": "Ratkovica 3"
+  },
+  {
+    "postalCode": "34322",
+    "postalOffice": "Brestovac",
+    "city": "Brestovac",
+    "address": "Požeška 60 B"
+  },
+  {
+    "postalCode": "34330",
+    "postalOffice": "Velika",
+    "city": "Velika",
+    "address": "Bana Josipa Jelačića 9"
+  },
+  {
+    "postalCode": "34334",
+    "postalOffice": "Kaptol",
+    "city": "Kaptol",
+    "address": "Školska 5"
+  },
+  {
+    "postalCode": "34335",
+    "postalOffice": "Vetovo",
+    "city": "Vetovo",
+    "address": "Zagrebačka 3"
+  },
+  {
+    "postalCode": "34340",
+    "postalOffice": "Kutjevo",
+    "city": "Kutjevo",
+    "address": "Republike Hrvatske 73"
+  },
+  {
+    "postalCode": "34343",
+    "postalOffice": "Bektež",
+    "city": "Bektež",
+    "address": "Bektež 4E"
+  },
+  {
+    "postalCode": "34350",
+    "postalOffice": "Čaglin",
+    "city": "Čaglin",
+    "address": "Kolodvorska 1"
+  },
+  {
+    "postalCode": "34543",
+    "postalOffice": "Poljana",
+    "city": "Poljana",
+    "address": "Antunovačka 23"
+  },
+  {
+    "postalCode": "34550",
+    "postalOffice": "Pakrac",
+    "city": "Pakrac",
+    "address": "Trg bana Jelačića 19"
+  },
+  {
+    "postalCode": "34551",
+    "postalOffice": "Lipik",
+    "city": "Lipik",
+    "address": "Udinska 7"
+  },
+  {
+    "postalCode": "34552",
+    "postalOffice": "Badljevina",
+    "city": "Badljevina",
+    "address": "Trg Franje Tuđmana 3"
   },
   {
     "postalCode": "35000",
     "postalOffice": "Slavonski Brod",
-    "city": "Slavonski Brod"
+    "city": "Slavonski Brod",
+    "address": "Trg Hrvatskog proljeća 6"
+  },
+  {
+    "postalCode": "35101",
+    "postalOffice": "Slavonski Brod",
+    "city": "Slavonski Brod",
+    "address": "Trg Pobjede 2"
+  },
+  {
+    "postalCode": "35102",
+    "postalOffice": "Slavonski Brod",
+    "city": "Slavonski Brod",
+    "address": "TC Kaufland, Naselje Slavonija II br. 5"
+  },
+  {
+    "postalCode": "35103",
+    "postalOffice": "Slavonski Brod",
+    "city": "Slavonski Brod",
+    "address": "Nikole Zrinskog 86"
+  },
+  {
+    "postalCode": "35104",
+    "postalOffice": "Slavonski Brod",
+    "city": "Slavonski Brod",
+    "address": "Zagrebačka 39"
+  },
+  {
+    "postalCode": "35105",
+    "postalOffice": "Slavonski Brod",
+    "city": "Slavonski Brod",
+    "address": "Trg Velike Gospe 2"
+  },
+  {
+    "postalCode": "35106",
+    "postalOffice": "Slavonski Brod",
+    "city": "Slavonski Brod",
+    "address": "Naselje Andrije Hebranga 5 B"
+  },
+  {
+    "postalCode": "35107",
+    "postalOffice": "Podvinje",
+    "city": "Podvinje",
+    "address": "Trg svetog Antuna 1"
+  },
+  {
+    "postalCode": "35108",
+    "postalOffice": "Slavonski Brod",
+    "city": "Slavonski Brod",
+    "address": "Ulica 108. brigade ZNG 1"
+  },
+  {
+    "postalCode": "35201",
+    "postalOffice": "Podcrkavlje",
+    "city": "Podcrkavlje",
+    "address": "Trg 108. Brigade 11"
+  },
+  {
+    "postalCode": "35208",
+    "postalOffice": "Ruščica",
+    "city": "Ruščica",
+    "address": "Trg Ivane Brlić Mažuranić 1"
+  },
+  {
+    "postalCode": "35209",
+    "postalOffice": "Bukovlje",
+    "city": "Bukovlje",
+    "address": "Josipa Kozarca 20"
+  },
+  {
+    "postalCode": "35210",
+    "postalOffice": "Vrpolje",
+    "city": "Vrpolje",
+    "address": "Trg dr. Franje Tuđmana 1"
+  },
+  {
+    "postalCode": "35211",
+    "postalOffice": "Trnjani",
+    "city": "Trnjani",
+    "address": "Svetog Marka 46"
+  },
+  {
+    "postalCode": "35212",
+    "postalOffice": "Garčin",
+    "city": "Garčin",
+    "address": "Kralja Tomislava 92"
+  },
+  {
+    "postalCode": "35213",
+    "postalOffice": "Oprisavci",
+    "city": "Oprisavci",
+    "address": "Trg svetog Križa 1"
+  },
+  {
+    "postalCode": "35214",
+    "postalOffice": "Donji Andrijevci",
+    "city": "Donji Andrijevci",
+    "address": "Trg kralja Tomislava 9"
+  },
+  {
+    "postalCode": "35220",
+    "postalOffice": "Slavonski Šamac",
+    "city": "Slavonski Šamac",
+    "address": "Kralja Zvonimira 6"
+  },
+  {
+    "postalCode": "35221",
+    "postalOffice": "Velika Kopanica",
+    "city": "Velika Kopanica",
+    "address": "Vladimira Nazora 1"
+  },
+  {
+    "postalCode": "35222",
+    "postalOffice": "Gundinci",
+    "city": "Gundinci",
+    "address": "Stjepana Radića 2"
+  },
+  {
+    "postalCode": "35224",
+    "postalOffice": "Sikirevci",
+    "city": "Sikirevci",
+    "address": "Ljudevita Gaja 4A"
+  },
+  {
+    "postalCode": "35250",
+    "postalOffice": "Oriovac",
+    "city": "Oriovac",
+    "address": "Trg Hrvatskog preporoda 1"
+  },
+  {
+    "postalCode": "35252",
+    "postalOffice": "Sibinj",
+    "city": "Sibinj",
+    "address": "108. brigade Zng 6"
+  },
+  {
+    "postalCode": "35253",
+    "postalOffice": "Brodski Stupnik",
+    "city": "Brodski Stupnik",
+    "address": "Stjepana Radića 117"
+  },
+  {
+    "postalCode": "35254",
+    "postalOffice": "Bebrina",
+    "city": "Bebrina",
+    "address": "Bebrina 81"
+  },
+  {
+    "postalCode": "35255",
+    "postalOffice": "Slavonski Kobaš",
+    "city": "Slavonski Kobaš",
+    "address": "Ante Starčevića 4"
+  },
+  {
+    "postalCode": "35257",
+    "postalOffice": "Lužani",
+    "city": "Lužani",
+    "address": "Vladimira Nazora 61"
+  },
+  {
+    "postalCode": "35400",
+    "postalOffice": "Nova Gradiška",
+    "city": "Nova Gradiška",
+    "address": "Trg kralja Tomislava 11"
+  },
+  {
+    "postalCode": "35403",
+    "postalOffice": "Rešetari",
+    "city": "Rešetari",
+    "address": "Vladimira Nazora 28"
+  },
+  {
+    "postalCode": "35404",
+    "postalOffice": "Cernik",
+    "city": "Cernik",
+    "address": "Frankopanska 105A"
+  },
+  {
+    "postalCode": "35410",
+    "postalOffice": "Nova Kapela",
+    "city": "Nova Kapela",
+    "address": "Trg kralja Tomislava 11"
+  },
+  {
+    "postalCode": "35420",
+    "postalOffice": "Staro Petrovo Selo",
+    "city": "Staro Petrovo Selo",
+    "address": "Trg kralja Tomislava 2"
+  },
+  {
+    "postalCode": "35422",
+    "postalOffice": "Zapolje",
+    "city": "Zapolje",
+    "address": "Kardinala A. Stepinca 5"
+  },
+  {
+    "postalCode": "35423",
+    "postalOffice": "Vrbje",
+    "city": "Vrbje",
+    "address": "Kralja Tomislava 2"
+  },
+  {
+    "postalCode": "35424",
+    "postalOffice": "Orubica",
+    "city": "Orubica",
+    "address": "Savska 40"
+  },
+  {
+    "postalCode": "35425",
+    "postalOffice": "Davor",
+    "city": "Davor",
+    "address": "Gundulićeva 35/Ii"
+  },
+  {
+    "postalCode": "35428",
+    "postalOffice": "Dragalić",
+    "city": "Dragalić",
+    "address": "Trg svetog Ivana Krstitelja 2"
+  },
+  {
+    "postalCode": "35429",
+    "postalOffice": "Gornji Bogićevci",
+    "city": "Gornji Bogićevci",
+    "address": "Trg Hrvatskih banitelja 1"
+  },
+  {
+    "postalCode": "35430",
+    "postalOffice": "Okučani",
+    "city": "Okučani",
+    "address": "Alojzija Stepinca 24"
+  },
+  {
+    "postalCode": "35435",
+    "postalOffice": "Stara Gradiška",
+    "city": "Stara Gradiška",
+    "address": "Trg Hrvatskih branitelja 1"
   },
   {
     "postalCode": "40000",
     "postalOffice": "Čakovec",
-    "city": "Čakovec"
+    "city": "Čakovec",
+    "address": "Tome Masaryka 28"
+  },
+  {
+    "postalCode": "40101",
+    "postalOffice": "Čakovec",
+    "city": "Čakovec",
+    "address": "Nikole Pavića 14"
+  },
+  {
+    "postalCode": "40305",
+    "postalOffice": "Nedelišće",
+    "city": "Nedelišće",
+    "address": "Maršala Tita 1"
+  },
+  {
+    "postalCode": "40306",
+    "postalOffice": "Macinec",
+    "city": "Macinec",
+    "address": "Glavna 5"
+  },
+  {
+    "postalCode": "40311",
+    "postalOffice": "Lopatinec",
+    "city": "Lopatinec",
+    "address": "Ivana Gorana Kovačića 111 A"
+  },
+  {
+    "postalCode": "40312",
+    "postalOffice": "Štrigova",
+    "city": "Štrigova",
+    "address": "Štrigova 88 A"
+  },
+  {
+    "postalCode": "40313",
+    "postalOffice": "Sveti Martin Na Muri",
+    "city": "Sveti Martin Na Muri",
+    "address": "Trg svetog Martina 7"
+  },
+  {
+    "postalCode": "40314",
+    "postalOffice": "Selnica",
+    "city": "Selnica",
+    "address": "Trg bana Jelačića 4"
+  },
+  {
+    "postalCode": "40315",
+    "postalOffice": "Mursko Središće",
+    "city": "Mursko Središće",
+    "address": "Frankopanska 9"
+  },
+  {
+    "postalCode": "40316",
+    "postalOffice": "Vratišinec",
+    "city": "Vratišinec",
+    "address": "Dr. Vinka Žganca 3"
+  },
+  {
+    "postalCode": "40317",
+    "postalOffice": "Podturen",
+    "city": "Podturen",
+    "address": "Ivana Grščića 5"
+  },
+  {
+    "postalCode": "40318",
+    "postalOffice": "Dekanovec",
+    "city": "Dekanovec",
+    "address": "Florijana Andrašeca 41"
+  },
+  {
+    "postalCode": "40319",
+    "postalOffice": "Belica",
+    "city": "Belica",
+    "address": "Ulica kralja Tomislava 91"
+  },
+  {
+    "postalCode": "40320",
+    "postalOffice": "Donji Kraljevec",
+    "city": "Donji Kraljevec",
+    "address": "Kolodvorska 50"
+  },
+  {
+    "postalCode": "40321",
+    "postalOffice": "Mala Subotica",
+    "city": "Mala Subotica",
+    "address": "Glavna 28"
+  },
+  {
+    "postalCode": "40322",
+    "postalOffice": "Orehovica",
+    "city": "Orehovica",
+    "address": "Nikole Tesle 23"
   },
   {
     "postalCode": "40323",
     "postalOffice": "Prelog",
-    "city": "Prelog"
+    "city": "Prelog",
+    "address": "Glavna 43"
+  },
+  {
+    "postalCode": "40324",
+    "postalOffice": "Goričan",
+    "city": "Goričan",
+    "address": "Trg svetog Leonarda 22"
+  },
+  {
+    "postalCode": "40326",
+    "postalOffice": "Sveta Marija",
+    "city": "Sveta Marija",
+    "address": "Trg bana Jelačića 1"
+  },
+  {
+    "postalCode": "40327",
+    "postalOffice": "Donji Vidovec",
+    "city": "Donji Vidovec",
+    "address": "Trg oslobođenja 5"
+  },
+  {
+    "postalCode": "40328",
+    "postalOffice": "Donja Dubrava",
+    "city": "Donja Dubrava",
+    "address": "Trg Republike 16"
+  },
+  {
+    "postalCode": "40329",
+    "postalOffice": "Kotoriba",
+    "city": "Kotoriba",
+    "address": "Kolodvorska 4"
   },
   {
     "postalCode": "42000",
     "postalOffice": "Varaždin",
-    "city": "Varaždin"
+    "city": "Varaždin",
+    "address": "Trg slobode 9"
+  },
+  {
+    "postalCode": "42103",
+    "postalOffice": "Varaždin",
+    "city": "Varaždin",
+    "address": "Miškinina 1"
+  },
+  {
+    "postalCode": "42104",
+    "postalOffice": "Varaždin",
+    "city": "Varaždin",
+    "address": "Ulica Miroslava Krleže 1"
+  },
+  {
+    "postalCode": "42105",
+    "postalOffice": "Varaždin",
+    "city": "Varaždin",
+    "address": "TC Kaufland, Koprivnička 17"
+  },
+  {
+    "postalCode": "42201",
+    "postalOffice": "Beretinec",
+    "city": "Beretinec",
+    "address": "Trg Hrvatskih branitelja 1"
+  },
+  {
+    "postalCode": "42202",
+    "postalOffice": "Trnovec Bartolovečki",
+    "city": "Trnovec Bartolovečki",
+    "address": "Bartolovečka 76"
+  },
+  {
+    "postalCode": "42203",
+    "postalOffice": "Jalžabet",
+    "city": "Jalžabet",
+    "address": "Trg braće Radića 7"
+  },
+  {
+    "postalCode": "42204",
+    "postalOffice": "Turčin",
+    "city": "Turčin",
+    "address": "Trg dr. Franje Tuđmana 2 B"
+  },
+  {
+    "postalCode": "42205",
+    "postalOffice": "Vidovec",
+    "city": "Vidovec",
+    "address": "Trg svetog Vida 2"
+  },
+  {
+    "postalCode": "42206",
+    "postalOffice": "Petrijanec",
+    "city": "Petrijanec",
+    "address": "Vladimira Nazora 106"
+  },
+  {
+    "postalCode": "42207",
+    "postalOffice": "Vinica",
+    "city": "Vinica",
+    "address": "Opečka 33"
+  },
+  {
+    "postalCode": "42208",
+    "postalOffice": "Cestica",
+    "city": "Cestica",
+    "address": "Dravska 3"
+  },
+  {
+    "postalCode": "42209",
+    "postalOffice": "Sračinec",
+    "city": "Sračinec",
+    "address": "Varaždinska 96 A"
+  },
+  {
+    "postalCode": "42212",
+    "postalOffice": "Kućan Marof",
+    "city": "Kučan Marof",
+    "address": "Marofska 2"
+  },
+  {
+    "postalCode": "42214",
+    "postalOffice": "Sveti Ilija",
+    "city": "Sveti Ilija",
+    "address": "Trg J. Godrijana 2"
   },
   {
     "postalCode": "42220",
     "postalOffice": "Novi Marof",
-    "city": "Novi Marof"
+    "city": "Novi Marof",
+    "address": "Vrtna ulica 6C"
+  },
+  {
+    "postalCode": "42222",
+    "postalOffice": "Ljubešćica",
+    "city": "Ljubešćica",
+    "address": "Zagrebačka 17"
+  },
+  {
+    "postalCode": "42223",
+    "postalOffice": "Varaždinske Toplice",
+    "city": "Varaždinske Toplice",
+    "address": "Zagrebačka ulica 5"
+  },
+  {
+    "postalCode": "42224",
+    "postalOffice": "Visoko",
+    "city": "Visoko",
+    "address": "Visoko 20"
+  },
+  {
+    "postalCode": "42225",
+    "postalOffice": "Breznički Hum",
+    "city": "Breznički Hum",
+    "address": "Breznički Hum 3"
+  },
+  {
+    "postalCode": "42226",
+    "postalOffice": "Bisag",
+    "city": "Bisag",
+    "address": "Bisag 23"
+  },
+  {
+    "postalCode": "42230",
+    "postalOffice": "Ludbreg",
+    "city": "Ludbreg",
+    "address": "Trg svetog Trojstva 20 A"
+  },
+  {
+    "postalCode": "42231",
+    "postalOffice": "Mali Bukovec",
+    "city": "Mali Bukovec",
+    "address": "Ulica Vladimira Nazora 3"
+  },
+  {
+    "postalCode": "42232",
+    "postalOffice": "Martijanec",
+    "city": "Donji Martijanec",
+    "address": "Varaždinska 64"
+  },
+  {
+    "postalCode": "42233",
+    "postalOffice": "Sveti Đurđ",
+    "city": "Sveti Đurđ",
+    "address": "Braće Radića 1"
+  },
+  {
+    "postalCode": "42240",
+    "postalOffice": "Ivanec",
+    "city": "Ivanec",
+    "address": "Vladimira Nazora 2"
+  },
+  {
+    "postalCode": "42242",
+    "postalOffice": "Radovan",
+    "city": "Radovan",
+    "address": "Varaždinska 11"
+  },
+  {
+    "postalCode": "42243",
+    "postalOffice": "Maruševec",
+    "city": "Maruševec",
+    "address": "Maruševec 17"
+  },
+  {
+    "postalCode": "42244",
+    "postalOffice": "Klenovnik",
+    "city": "Klenovnik",
+    "address": "Klenovnik 8"
+  },
+  {
+    "postalCode": "42245",
+    "postalOffice": "Donja Voća",
+    "city": "Donja Voća",
+    "address": "Donja Voća 26 K"
+  },
+  {
+    "postalCode": "42250",
+    "postalOffice": "Lepoglava",
+    "city": "Lepoglava",
+    "address": "Trg prvoga hrvatskog sveučilišta 5"
+  },
+  {
+    "postalCode": "42253",
+    "postalOffice": "Bednja",
+    "city": "Bednja",
+    "address": "Trakošćanska 2"
   },
   {
     "postalCode": "43000",
     "postalOffice": "Bjelovar",
-    "city": "Bjelovar"
+    "city": "Bjelovar",
+    "address": "Gajeva 2 (ulaz sa Trga Eugena Kvaternika i iz Ulice Vladimira Nazora)"
+  },
+  {
+    "postalCode": "43103",
+    "postalOffice": "Bjelovar",
+    "city": "Bjelovar",
+    "address": "TC Kaufland, Vlahe Paljetka 4"
+  },
+  {
+    "postalCode": "43104",
+    "postalOffice": "Bjelovar",
+    "city": "Bjelovar",
+    "address": "Dr. Ante Starčevića 8"
+  },
+  {
+    "postalCode": "43202",
+    "postalOffice": "Zrinski Topolovac",
+    "city": "Zrinski Topolovac",
+    "address": "Zrinski Topolovac 274"
+  },
+  {
+    "postalCode": "43203",
+    "postalOffice": "Kapela",
+    "city": "Kapela",
+    "address": "Crkvena 2"
+  },
+  {
+    "postalCode": "43212",
+    "postalOffice": "Rovišće",
+    "city": "Rovišće",
+    "address": "Trg Hrvatskih branitelja 22"
+  },
+  {
+    "postalCode": "43226",
+    "postalOffice": "Veliko Trojstvo",
+    "city": "Veliko Trojstvo",
+    "address": "Braće Radića 47"
+  },
+  {
+    "postalCode": "43227",
+    "postalOffice": "Šandrovac",
+    "city": "Šandrovac",
+    "address": "Bjelovarska 6"
+  },
+  {
+    "postalCode": "43231",
+    "postalOffice": "Ivanska",
+    "city": "Ivanska",
+    "address": "Slavka Kolara 1"
+  },
+  {
+    "postalCode": "43232",
+    "postalOffice": "Berek",
+    "city": "Berek",
+    "address": "Berek 77"
+  },
+  {
+    "postalCode": "43240",
+    "postalOffice": "Čazma",
+    "city": "Čazma",
+    "address": "Kralja Tomislava 14"
+  },
+  {
+    "postalCode": "43245",
+    "postalOffice": "Gornji Draganec",
+    "city": "Gornji Draganec",
+    "address": "Gornji Draganec 234"
+  },
+  {
+    "postalCode": "43246",
+    "postalOffice": "Štefanje",
+    "city": "Štefanje",
+    "address": "Štefanje 61"
+  },
+  {
+    "postalCode": "43247",
+    "postalOffice": "Narta",
+    "city": "Narta",
+    "address": "Narta 331"
+  },
+  {
+    "postalCode": "43251",
+    "postalOffice": "Gudovac",
+    "city": "Gudovac",
+    "address": "Gudovac 31"
+  },
+  {
+    "postalCode": "43270",
+    "postalOffice": "Veliki Grđevac",
+    "city": "Veliki Grđevac",
+    "address": "Trg Mate Lovraka 12"
+  },
+  {
+    "postalCode": "43271",
+    "postalOffice": "Velika Pisanica",
+    "city": "Velika Pisanica",
+    "address": "Trg Hrvatskih branitelja 2"
+  },
+  {
+    "postalCode": "43272",
+    "postalOffice": "Nova Rača",
+    "city": "Nova Rača",
+    "address": "Ulica dr. Mateja Piškorića 5"
+  },
+  {
+    "postalCode": "43273",
+    "postalOffice": "Bulinac",
+    "city": "Bulinac",
+    "address": "Bulinac 77"
+  },
+  {
+    "postalCode": "43274",
+    "postalOffice": "Severin",
+    "city": "Severin",
+    "address": "Severin 137"
+  },
+  {
+    "postalCode": "43280",
+    "postalOffice": "Garešnica",
+    "city": "Garešnica",
+    "address": "Trg Hrvatskih branitelja 11"
+  },
+  {
+    "postalCode": "43282",
+    "postalOffice": "Veliko Vukovje Sez.",
+    "city": "Veliko Vukovje",
+    "address": "Veliko Vukovje 146"
+  },
+  {
+    "postalCode": "43283",
+    "postalOffice": "Kaniška Iva",
+    "city": "Kaniška Iva",
+    "address": "Kaniška Iva 118"
+  },
+  {
+    "postalCode": "43284",
+    "postalOffice": "Hercegovac",
+    "city": "Hercegovac",
+    "address": "Trg kralja Zvonimira 3"
+  },
+  {
+    "postalCode": "43285",
+    "postalOffice": "Velika Trnovitica",
+    "city": "Velika Trnovitica",
+    "address": "Velika Trnovitica 223 A"
+  },
+  {
+    "postalCode": "43290",
+    "postalOffice": "Grubišno Polje",
+    "city": "Grubišno Polje",
+    "address": "Ivana Nepomuka Jemeršića 2"
+  },
+  {
+    "postalCode": "43293",
+    "postalOffice": "Veliki Zdenci",
+    "city": "Veliki Zdenci",
+    "address": "Trg kralja Tomislava 8"
+  },
+  {
+    "postalCode": "43500",
+    "postalOffice": "Daruvar",
+    "city": "Daruvar",
+    "address": "Josipa Jelačića 6"
+  },
+  {
+    "postalCode": "43505",
+    "postalOffice": "Končanica (Končenice)",
+    "city": "Končanica",
+    "address": "Končanica 221"
+  },
+  {
+    "postalCode": "43506",
+    "postalOffice": "Dežanovac",
+    "city": "Dežanovac",
+    "address": "Dežanovac 310"
+  },
+  {
+    "postalCode": "43532",
+    "postalOffice": "Đulovac",
+    "city": "Đulovac",
+    "address": "Đurina Ulica 132"
+  },
+  {
+    "postalCode": "43541",
+    "postalOffice": "Sirač",
+    "city": "Sirač",
+    "address": "Stjepana Radića 120"
   },
   {
     "postalCode": "44000",
     "postalOffice": "Sisak",
-    "city": "Sisak"
+    "city": "Sisak",
+    "address": "Rimska 14"
   },
   {
-    "postalCode": "45000",
+    "postalCode": "44010",
+    "postalOffice": "Sisak-Caprag",
+    "city": "Sisak",
+    "address": "Trg hrvatske državnosti 1"
+  },
+  {
+    "postalCode": "44103",
+    "postalOffice": "Sisak",
+    "city": "Sisak",
+    "address": "Augusta Cesarca 109 A"
+  },
+  {
+    "postalCode": "44104",
+    "postalOffice": "Sisak",
+    "city": "Sisak",
+    "address": "Galdovačka 6"
+  },
+  {
+    "postalCode": "44105",
+    "postalOffice": "Sisak",
+    "city": "Sisak",
+    "address": "TC Kaufland, Zagrebačka 49a"
+  },
+  {
+    "postalCode": "44201",
+    "postalOffice": "Martinska Ves",
+    "city": "Martinska Ves",
+    "address": "Martinska Ves Desna 61"
+  },
+  {
+    "postalCode": "44202",
+    "postalOffice": "Topolovac",
+    "city": "Topolovac",
+    "address": "Trg Hrvatskih dragovoljaca 11"
+  },
+  {
+    "postalCode": "44203",
+    "postalOffice": "Gušće",
+    "city": "Gušće",
+    "address": "Gušće 105"
+  },
+  {
+    "postalCode": "44210",
+    "postalOffice": "Sunja",
+    "city": "Sunja",
+    "address": "Trg kralja Tomislava 4"
+  },
+  {
+    "postalCode": "44250",
+    "postalOffice": "Petrinja",
+    "city": "Petrinja",
+    "address": "Turkulinova 48"
+  },
+  {
+    "postalCode": "44253",
+    "postalOffice": "Mošćenica",
+    "city": "Petrinja",
+    "address": "Marina Držića Bb"
+  },
+  {
+    "postalCode": "44272",
+    "postalOffice": "Lekenik",
+    "city": "Lekenik",
+    "address": "Hrvatskih branitelja 1"
+  },
+  {
+    "postalCode": "44273",
+    "postalOffice": "Sela",
+    "city": "Sela",
+    "address": "Sela bb"
+  },
+  {
+    "postalCode": "44316",
+    "postalOffice": "Velika Ludina",
+    "city": "Velika Ludina",
+    "address": "Obrtnička 3"
+  },
+  {
+    "postalCode": "44317",
+    "postalOffice": "Popovača",
+    "city": "Popovača",
+    "address": "Zagrebačka 14"
+  },
+  {
+    "postalCode": "44318",
+    "postalOffice": "Voloder",
+    "city": "Voloder",
+    "address": "Trg svetog Antuna 20"
+  },
+  {
+    "postalCode": "44319",
+    "postalOffice": "Repušnica",
+    "city": "Repušnica",
+    "address": "Ljudevita Gaja 101"
+  },
+  {
+    "postalCode": "44320",
+    "postalOffice": "Kutina",
+    "city": "Kutina",
+    "address": "Trg kralja Tomislava 19"
+  },
+  {
+    "postalCode": "44321",
+    "postalOffice": "Banova Jaruga",
+    "city": "Banova Jaruga",
+    "address": "Cvijetni trg 4"
+  },
+  {
+    "postalCode": "44322",
+    "postalOffice": "Lipovljani",
+    "city": "Lipovljani",
+    "address": "Ante Stračevića 2"
+  },
+  {
+    "postalCode": "44323",
+    "postalOffice": "Rajić",
+    "city": "Rajić",
+    "address": "Trg Hrvatskih branitelja 10"
+  },
+  {
+    "postalCode": "44324",
+    "postalOffice": "Jasenovac",
+    "city": "Jasenovac",
+    "address": "Trg kralja Petra Svačića 19"
+  },
+  {
+    "postalCode": "44326",
+    "postalOffice": "Husain",
+    "city": "Husain",
+    "address": "Frana Krste Frankopana 57"
+  },
+  {
+    "postalCode": "44330",
     "postalOffice": "Novska",
-    "city": "Novska"
+    "city": "Novska",
+    "address": "Ulica kralja Tomislava 4"
+  },
+  {
+    "postalCode": "44400",
+    "postalOffice": "Glina",
+    "city": "Glina",
+    "address": "Trg bana Josipa Jelačića 23"
+  },
+  {
+    "postalCode": "44410",
+    "postalOffice": "Vrginmost",
+    "city": "Vrginmost",
+    "address": "Križnog puta 4"
+  },
+  {
+    "postalCode": "44415",
+    "postalOffice": "Topusko",
+    "city": "Topusko",
+    "address": "Opatovina 8"
+  },
+  {
+    "postalCode": "44430",
+    "postalOffice": "Hrvatska Kostajnica",
+    "city": "Hrvatska Kostajnica",
+    "address": "Vladimira Nazora 7"
+  },
+  {
+    "postalCode": "44440",
+    "postalOffice": "Dvor",
+    "city": "Dvor",
+    "address": "Hrvatskog proljeća 2"
+  },
+  {
+    "postalCode": "44450",
+    "postalOffice": "Hrvatska Dubica",
+    "city": "Hrvatska Dubica",
+    "address": "Petra Berislavića 1"
   },
   {
     "postalCode": "47000",
     "postalOffice": "Karlovac",
-    "city": "Karlovac"
+    "city": "Karlovac",
+    "address": "Ivana Gorana Kovačića 4"
+  },
+  {
+    "postalCode": "47103",
+    "postalOffice": "Karlovac",
+    "city": "Karlovac",
+    "address": "TC Karlovčanka, Trg Milana Šufflaya 1"
+  },
+  {
+    "postalCode": "47104",
+    "postalOffice": "Karlovac",
+    "city": "Karlovac",
+    "address": "TC Supernova Karlovac, Prilaz Većeslava Holjevca 12"
+  },
+  {
+    "postalCode": "47105",
+    "postalOffice": "Karlovac",
+    "city": "Karlovac",
+    "address": "Dubovac 2"
+  },
+  {
+    "postalCode": "47106",
+    "postalOffice": "Karlovac",
+    "city": "Karlovac",
+    "address": "Braće Gojak 2 A"
+  },
+  {
+    "postalCode": "47107",
+    "postalOffice": "Karlovac",
+    "city": "Karlovac",
+    "address": "Ivana Meštrovića 8"
+  },
+  {
+    "postalCode": "47108",
+    "postalOffice": "Karlovac",
+    "city": "Karlovac",
+    "address": "Maksimilijana Vrhovca 9"
+  },
+  {
+    "postalCode": "47201",
+    "postalOffice": "Draganić",
+    "city": "Draganić",
+    "address": "Draganići 10"
+  },
+  {
+    "postalCode": "47206",
+    "postalOffice": "Lasinja",
+    "city": "Lasinja",
+    "address": "Trg Hrvatskih branitelja 4"
+  },
+  {
+    "postalCode": "47212",
+    "postalOffice": "Skakavac Sez.",
+    "city": "Skakavac",
+    "address": "Gornja Trebinja 102"
+  },
+  {
+    "postalCode": "47220",
+    "postalOffice": "Vojnić",
+    "city": "Vojnić",
+    "address": "Trg Stjepana Radića 3"
+  },
+  {
+    "postalCode": "47222",
+    "postalOffice": "Cetingrad",
+    "city": "Cetingrad",
+    "address": "Trg Hrvatskih branitelja 10"
+  },
+  {
+    "postalCode": "47240",
+    "postalOffice": "Slunj",
+    "city": "Slunj",
+    "address": "Trg dr. Franje Tuđmana 10"
+  },
+  {
+    "postalCode": "47241",
+    "postalOffice": "Cerovac Vukmanićki",
+    "city": "Tušilović",
+    "address": "Cerovac Vukmanićki 58"
+  },
+  {
+    "postalCode": "47242",
+    "postalOffice": "Krnjak",
+    "city": "Krnjak",
+    "address": "Krnjak 5"
+  },
+  {
+    "postalCode": "47245",
+    "postalOffice": "Rakovica",
+    "city": "Rakovica",
+    "address": "Rakovica 7"
+  },
+  {
+    "postalCode": "47250",
+    "postalOffice": "Duga Resa",
+    "city": "Duga Resa",
+    "address": "Trg svetog Jurja 5"
+  },
+  {
+    "postalCode": "47251",
+    "postalOffice": "Bosiljevo",
+    "city": "Bosiljevo",
+    "address": "Ulica iseljenika Bosiljeva 1"
+  },
+  {
+    "postalCode": "47252",
+    "postalOffice": "Barilović",
+    "city": "Barilović",
+    "address": "Barilović 91"
+  },
+  {
+    "postalCode": "47262",
+    "postalOffice": "Generalski Stol",
+    "city": "Generalski Stol",
+    "address": "Generalski Stol 27"
+  },
+  {
+    "postalCode": "47264",
+    "postalOffice": "Tounj",
+    "city": "Tounj",
+    "address": "Linije 3 B"
+  },
+  {
+    "postalCode": "47271",
+    "postalOffice": "Netretić",
+    "city": "Netretić",
+    "address": "Netretić 2"
+  },
+  {
+    "postalCode": "47272",
+    "postalOffice": "Ribnik",
+    "city": "Ribnik",
+    "address": "Ribnik 4 B"
+  },
+  {
+    "postalCode": "47276",
+    "postalOffice": "Žakanje",
+    "city": "Žakanje",
+    "address": "Žakanje 59"
+  },
+  {
+    "postalCode": "47280",
+    "postalOffice": "Ozalj",
+    "city": "Ozalj",
+    "address": "Trg braće Radić 1"
+  },
+  {
+    "postalCode": "47282",
+    "postalOffice": "Kamanje",
+    "city": "Kamanje",
+    "address": "Kamanje 97"
+  },
+  {
+    "postalCode": "47286",
+    "postalOffice": "Mahićno",
+    "city": "Mahićno",
+    "address": "Mahićno 60 C"
+  },
+  {
+    "postalCode": "47300",
+    "postalOffice": "Ogulin",
+    "city": "Ogulin",
+    "address": "Zrinski trg 2"
+  },
+  {
+    "postalCode": "47303",
+    "postalOffice": "Josipdol",
+    "city": "Josipdol",
+    "address": "Ogulinska 2"
+  },
+  {
+    "postalCode": "47304",
+    "postalOffice": "Plaški",
+    "city": "Plaški",
+    "address": "143. domobranske pukovnije 6"
+  },
+  {
+    "postalCode": "47306",
+    "postalOffice": "Saborsko",
+    "city": "Saborsko",
+    "address": "Senj 44"
   },
   {
     "postalCode": "48000",
     "postalOffice": "Koprivnica",
-    "city": "Koprivnica"
+    "city": "Koprivnica",
+    "address": "Florijanski Trg 18"
+  },
+  {
+    "postalCode": "48214",
+    "postalOffice": "Sveti Ivan Žabno",
+    "city": "Sveti Ivan Žabno",
+    "address": "Trg Karla Lukaša 17"
+  },
+  {
+    "postalCode": "48260",
+    "postalOffice": "Križevci",
+    "city": "Križevci",
+    "address": "Trg svetog Florijana 2"
+  },
+  {
+    "postalCode": "48267",
+    "postalOffice": "Orehovec",
+    "city": "Orehovec",
+    "address": "Orehovec 11"
+  },
+  {
+    "postalCode": "48268",
+    "postalOffice": "Gornja Rijeka",
+    "city": "Gornja Rijeka",
+    "address": "Trg Sidonije Rubido Erdody 3"
+  },
+  {
+    "postalCode": "48303",
+    "postalOffice": "Koprivnica",
+    "city": "Koprivnica",
+    "address": "TC Kaufland, Ul. Ivana Česmičkog 26"
+  },
+  {
+    "postalCode": "48304",
+    "postalOffice": "Koprivnica",
+    "city": "Koprivnica",
+    "address": "Trg Eugena Kumičića 11"
+  },
+  {
+    "postalCode": "48305",
+    "postalOffice": "Koprivnica",
+    "city": "Koprivnica",
+    "address": "TC Supernova Koprivnica, Gospodarska ulica 1"
+  },
+  {
+    "postalCode": "48306",
+    "postalOffice": "Sokolovac",
+    "city": "Sokolovac",
+    "address": "Trg dr. T. Bardeka 1 A"
+  },
+  {
+    "postalCode": "48312",
+    "postalOffice": "Rasinja",
+    "city": "Rasinja",
+    "address": "Trg  svetog Florijana 1"
+  },
+  {
+    "postalCode": "48314",
+    "postalOffice": "Koprivnički Ivanec",
+    "city": "Koprivnički Ivanec",
+    "address": "Matije Gupca 12"
+  },
+  {
+    "postalCode": "48316",
+    "postalOffice": "Đelekovec",
+    "city": "Đelekovec",
+    "address": "Pavleka Miškine 3"
+  },
+  {
+    "postalCode": "48317",
+    "postalOffice": "Legrad",
+    "city": "Legrad",
+    "address": "Trg svetog Trojstva 25"
+  },
+  {
+    "postalCode": "48321",
+    "postalOffice": "Peteranec",
+    "city": "Peteranec",
+    "address": "Matije Gupca 1"
+  },
+  {
+    "postalCode": "48322",
+    "postalOffice": "Drnje",
+    "city": "Drnje",
+    "address": "Trg kralja Tomislava 27"
+  },
+  {
+    "postalCode": "48323",
+    "postalOffice": "Hlebine",
+    "city": "Hlebine",
+    "address": "Gajeva 30"
+  },
+  {
+    "postalCode": "48325",
+    "postalOffice": "Novigrad Podravski",
+    "city": "Novigrad Podravski",
+    "address": "Trg dr. Franje Tuđmana 4"
+  },
+  {
+    "postalCode": "48326",
+    "postalOffice": "Virje",
+    "city": "Virje",
+    "address": "Rusanova 9"
+  },
+  {
+    "postalCode": "48327",
+    "postalOffice": "Molve",
+    "city": "Molve",
+    "address": "Trg kralja Tomislava 32"
+  },
+  {
+    "postalCode": "48331",
+    "postalOffice": "Gola",
+    "city": "Gola",
+    "address": "Trg kardinala Alojzija Stepinca 6"
+  },
+  {
+    "postalCode": "48332",
+    "postalOffice": "Ždala",
+    "city": "Ždala",
+    "address": "Vladimira Nazora 55"
+  },
+  {
+    "postalCode": "48350",
+    "postalOffice": "Đurđevac",
+    "city": "Đurđevac",
+    "address": "S. Radića 3"
+  },
+  {
+    "postalCode": "48355",
+    "postalOffice": "Novo Virje",
+    "city": "Novo Virje",
+    "address": "Trg Vladimira Jagarinca 2"
+  },
+  {
+    "postalCode": "48356",
+    "postalOffice": "Ferdinandovac",
+    "city": "Ferdinandovac",
+    "address": "Trg slobode 28"
+  },
+  {
+    "postalCode": "48361",
+    "postalOffice": "Kalinovac",
+    "city": "Kalinovac",
+    "address": "Dravska 4"
+  },
+  {
+    "postalCode": "48362",
+    "postalOffice": "Kloštar Podravski",
+    "city": "Kloštar Podravski",
+    "address": "Kralja Tomislava 2"
+  },
+  {
+    "postalCode": "48363",
+    "postalOffice": "Podravske Sesvete",
+    "city": "Podravske Sesvete",
+    "address": "Mažuranićeva 1"
   },
   {
     "postalCode": "49000",
     "postalOffice": "Krapina",
-    "city": "Krapina"
+    "city": "Krapina",
+    "address": "Ljudevita Gaja 18"
+  },
+  {
+    "postalCode": "49010",
+    "postalOffice": "Krapina",
+    "city": "Krapina",
+    "address": "TC Stop Shop Krapina, Pristava Krapinska 63"
+  },
+  {
+    "postalCode": "49210",
+    "postalOffice": "Zabok",
+    "city": "Zabok",
+    "address": "Matije Gupca 19"
+  },
+  {
+    "postalCode": "49214",
+    "postalOffice": "Veliko Trgovišće",
+    "city": "Veliko Trgovišće",
+    "address": "Trg Stjepana i Franje Tuđmana 2"
+  },
+  {
+    "postalCode": "49215",
+    "postalOffice": "Tuhelj",
+    "city": "Tuhelj",
+    "address": "Tuhelj 36"
+  },
+  {
+    "postalCode": "49216",
+    "postalOffice": "Desinić",
+    "city": "Desinić",
+    "address": "Jurice Prejca 1"
+  },
+  {
+    "postalCode": "49217",
+    "postalOffice": "Krapinske Toplice",
+    "city": "Krapinske Toplice",
+    "address": "Mihanovićeva 1"
+  },
+  {
+    "postalCode": "49218",
+    "postalOffice": "Pregrada",
+    "city": "Pregrada",
+    "address": "Dragutina Kunovića 22"
+  },
+  {
+    "postalCode": "49219",
+    "postalOffice": "Vinagora",
+    "city": "Vinagora",
+    "address": "Vinagora 13"
+  },
+  {
+    "postalCode": "49221",
+    "postalOffice": "Bedekovčina",
+    "city": "Bedekovčina",
+    "address": "Trg Ante Starčevića 7"
+  },
+  {
+    "postalCode": "49222",
+    "postalOffice": "Poznanovec",
+    "city": "Poznanovec",
+    "address": "Zagorskih brigada 20 A"
+  },
+  {
+    "postalCode": "49223",
+    "postalOffice": "Sveti Križ Začretje",
+    "city": "Sveti Križ Začretje",
+    "address": "Šetalište Oskara Wolfa 1"
+  },
+  {
+    "postalCode": "49225",
+    "postalOffice": "Đurmanec",
+    "city": "Đurmanec",
+    "address": "Đurmanec 142 A"
+  },
+  {
+    "postalCode": "49231",
+    "postalOffice": "Hum Na Sutli",
+    "city": "Hum Na Sutli",
+    "address": "Hum na Sutli 158"
+  },
+  {
+    "postalCode": "49232",
+    "postalOffice": "Radoboj",
+    "city": "Radoboj",
+    "address": "Radoboj 8"
+  },
+  {
+    "postalCode": "49233",
+    "postalOffice": "Gornje Jesenje",
+    "city": "Gornje Jesenje",
+    "address": "Gornje Jesenje 103"
+  },
+  {
+    "postalCode": "49234",
+    "postalOffice": "Petrovsko",
+    "city": "Petrovsko",
+    "address": "Petrovsko 1"
+  },
+  {
+    "postalCode": "49240",
+    "postalOffice": "Donja Stubica",
+    "city": "Donja Stubica",
+    "address": "Trg Matije Gupca 14"
+  },
+  {
+    "postalCode": "49243",
+    "postalOffice": "Oroslavje",
+    "city": "Oroslavje",
+    "address": "Milana Prpića 66"
+  },
+  {
+    "postalCode": "49244",
+    "postalOffice": "Stubičke Toplice",
+    "city": "Stubičke Toplice",
+    "address": "Viktora Šipeka 24"
+  },
+  {
+    "postalCode": "49245",
+    "postalOffice": "Gornja Stubica",
+    "city": "Gornja Stubica",
+    "address": "Trg svetog Jurja 10"
+  },
+  {
+    "postalCode": "49246",
+    "postalOffice": "Marija Bistrica",
+    "city": "Marija Bistrica",
+    "address": "Gornjoselska 2"
+  },
+  {
+    "postalCode": "49247",
+    "postalOffice": "Zlatar Bistrica",
+    "city": "Zlatar Bistrica",
+    "address": "Josipa Kraša 1"
+  },
+  {
+    "postalCode": "49250",
+    "postalOffice": "Zlatar",
+    "city": "Zlatar",
+    "address": "Park Hrvatske mladeži 2"
+  },
+  {
+    "postalCode": "49251",
+    "postalOffice": "Mače",
+    "city": "Mače",
+    "address": "Mače 85"
+  },
+  {
+    "postalCode": "49252",
+    "postalOffice": "Mihovljan",
+    "city": "Mihovljan",
+    "address": "Mihovljan 47 A"
+  },
+  {
+    "postalCode": "49253",
+    "postalOffice": "Lobor",
+    "city": "Lobor",
+    "address": "Trg svete Ane 26"
+  },
+  {
+    "postalCode": "49254",
+    "postalOffice": "Belec",
+    "city": "Belec",
+    "address": "Belec 6 A"
+  },
+  {
+    "postalCode": "49255",
+    "postalOffice": "Novi Golubovec",
+    "city": "Novi Golubovec",
+    "address": "Novi Golubovec 25 A"
+  },
+  {
+    "postalCode": "49282",
+    "postalOffice": "Konjščina",
+    "city": "Konjščina",
+    "address": "Zagorska ulica 10"
+  },
+  {
+    "postalCode": "49283",
+    "postalOffice": "Hrašćina-Trgovišće",
+    "city": "Trgovišće",
+    "address": "Trgovišće 23 C"
+  },
+  {
+    "postalCode": "49284",
+    "postalOffice": "Budinščina",
+    "city": "Budinščina",
+    "address": "Budinščina 8"
+  },
+  {
+    "postalCode": "49290",
+    "postalOffice": "Klanjec",
+    "city": "Klanjec",
+    "address": "Lijepe Naše 22"
+  },
+  {
+    "postalCode": "49294",
+    "postalOffice": "Kraljevec Na Sutli",
+    "city": "Kraljevec Na Sutli",
+    "address": "Kraljevec na Sutli 132 A"
+  },
+  {
+    "postalCode": "49295",
+    "postalOffice": "Kumrovec",
+    "city": "Kumrovec",
+    "address": "Josipa Broza 14"
+  },
+  {
+    "postalCode": "49296",
+    "postalOffice": "Zagorska Sela",
+    "city": "Zagorska Sela",
+    "address": "Zagorska Sela 38"
   },
   {
     "postalCode": "51000",
     "postalOffice": "Rijeka",
-    "city": "Rijeka"
+    "city": "Rijeka",
+    "address": "Krešimirova 7"
+  },
+  {
+    "postalCode": "51101",
+    "postalOffice": "Rijeka",
+    "city": "Rijeka",
+    "address": "Korzo 39"
+  },
+  {
+    "postalCode": "51103",
+    "postalOffice": "Rijeka",
+    "city": "Rijeka",
+    "address": "TC Kaufland,\nZametska 44"
+  },
+  {
+    "postalCode": "51104",
+    "postalOffice": "Rijeka",
+    "city": "Rijeka",
+    "address": "Laginjina 38"
+  },
+  {
+    "postalCode": "51105",
+    "postalOffice": "Rijeka",
+    "city": "Rijeka",
+    "address": "Pulska 27 B"
+  },
+  {
+    "postalCode": "51106",
+    "postalOffice": "Rijeka",
+    "city": "Rijeka",
+    "address": "Trg Riječkih olimpijaca 12"
+  },
+  {
+    "postalCode": "51107",
+    "postalOffice": "Rijeka",
+    "city": "Rijeka",
+    "address": "Fiumara 13/A"
+  },
+  {
+    "postalCode": "51108",
+    "postalOffice": "Rijeka",
+    "city": "Rijeka",
+    "address": "F. Čandeka 32 C"
+  },
+  {
+    "postalCode": "51109",
+    "postalOffice": "Rijeka",
+    "city": "Rijeka",
+    "address": "A. Peruča 2 A"
+  },
+  {
+    "postalCode": "51110",
+    "postalOffice": "Rijeka",
+    "city": "Rijeka",
+    "address": "Radićeva 2"
+  },
+  {
+    "postalCode": "51111",
+    "postalOffice": "Rijeka",
+    "city": "Rijeka",
+    "address": "Braće Stipčić 3"
+  },
+  {
+    "postalCode": "51112",
+    "postalOffice": "Rijeka",
+    "city": "Rijeka",
+    "address": "Cvetkov trg 1"
+  },
+  {
+    "postalCode": "51114",
+    "postalOffice": "Rijeka",
+    "city": "Rijeka",
+    "address": "Srdoči 65 A"
+  },
+  {
+    "postalCode": "51115",
+    "postalOffice": "Rijeka",
+    "city": "Rijeka",
+    "address": "Vukovarska 84"
+  },
+  {
+    "postalCode": "51116",
+    "postalOffice": "Rijeka",
+    "city": "Rijeka",
+    "address": "Rudolfa Tomšića 1 A"
+  },
+  {
+    "postalCode": "51118",
+    "postalOffice": "Rijeka",
+    "city": "Rijeka",
+    "address": "TC Super Konzum Rijeka, Osječka 71"
+  },
+  {
+    "postalCode": "51119",
+    "postalOffice": "Rijeka",
+    "city": "Rijeka",
+    "address": "Žrtava fašizma 3"
+  },
+  {
+    "postalCode": "51211",
+    "postalOffice": "Matulji",
+    "city": "Matulji",
+    "address": "Trg maršala Tita 8"
+  },
+  {
+    "postalCode": "51212",
+    "postalOffice": "Vele Mune",
+    "city": "Vele Mune",
+    "address": "Vele Mune 2"
+  },
+  {
+    "postalCode": "51213",
+    "postalOffice": "Jurdani",
+    "city": "Jurdani",
+    "address": "Jurdani 64"
+  },
+  {
+    "postalCode": "51214",
+    "postalOffice": "Šapjane",
+    "city": "Šapjane",
+    "address": "Šapjane 70"
+  },
+  {
+    "postalCode": "51215",
+    "postalOffice": "Kastav",
+    "city": "Kastav",
+    "address": "Trg Matka Laginje 12 A"
+  },
+  {
+    "postalCode": "51216",
+    "postalOffice": "Viškovo",
+    "city": "Viškovo",
+    "address": "Viškovo 39F"
+  },
+  {
+    "postalCode": "51217",
+    "postalOffice": "Klana",
+    "city": "Klana",
+    "address": "Klana 180"
+  },
+  {
+    "postalCode": "51218",
+    "postalOffice": "Dražice",
+    "city": "Jelenje",
+    "address": "Dražičkih boraca 64"
+  },
+  {
+    "postalCode": "51219",
+    "postalOffice": "Čavle",
+    "city": "Čavle",
+    "address": "Trg hrvatskih branitelja 1"
+  },
+  {
+    "postalCode": "51221",
+    "postalOffice": "Kostrena",
+    "city": "Kostrena",
+    "address": "Glavani 89 A"
+  },
+  {
+    "postalCode": "51222",
+    "postalOffice": "Bakar",
+    "city": "Bakar",
+    "address": "Koguli 214"
+  },
+  {
+    "postalCode": "51223",
+    "postalOffice": "Škrljevo",
+    "city": "Škrljevo",
+    "address": "Škrljevo 74A"
+  },
+  {
+    "postalCode": "51224",
+    "postalOffice": "Krasica",
+    "city": "Krasica",
+    "address": "Krasica 230 A"
+  },
+  {
+    "postalCode": "51226",
+    "postalOffice": "Hreljin",
+    "city": "Hreljin",
+    "address": "Hreljin 126A"
+  },
+  {
+    "postalCode": "51227",
+    "postalOffice": "Kukuljanovo",
+    "city": "Kukuljanovo",
+    "address": "Kukuljanovo 342 A"
+  },
+  {
+    "postalCode": "51241",
+    "postalOffice": "Križišće",
+    "city": "Križišće",
+    "address": "Križišće 27"
+  },
+  {
+    "postalCode": "51242",
+    "postalOffice": "Drivenik",
+    "city": "Drivenik",
+    "address": "Drivenik 5"
+  },
+  {
+    "postalCode": "51243",
+    "postalOffice": "Tribalj",
+    "city": "Tribalj",
+    "address": "Tribalj 31 B"
+  },
+  {
+    "postalCode": "51244",
+    "postalOffice": "Grižane",
+    "city": "Grižane",
+    "address": "Grižane 60"
+  },
+  {
+    "postalCode": "51250",
+    "postalOffice": "Novi Vinodolski",
+    "city": "Novi Vinodolski",
+    "address": "Kralja Tomislava 33A"
+  },
+  {
+    "postalCode": "51251",
+    "postalOffice": "Ledenice",
+    "city": "Ledenice",
+    "address": "Ledenice 37"
+  },
+  {
+    "postalCode": "51252",
+    "postalOffice": "Klenovica",
+    "city": "Klenovica",
+    "address": "Zidnice 1B"
+  },
+  {
+    "postalCode": "51253",
+    "postalOffice": "Bribir",
+    "city": "Bribir",
+    "address": "Bribir 8"
   },
   {
     "postalCode": "51260",
     "postalOffice": "Crikvenica",
-    "city": "Crikvenica"
+    "city": "Crikvenica",
+    "address": "Ivana Skomerže 2"
+  },
+  {
+    "postalCode": "51261",
+    "postalOffice": "Bakarac",
+    "city": "Bakarac",
+    "address": "Bakarac 8"
+  },
+  {
+    "postalCode": "51262",
+    "postalOffice": "Kraljevica",
+    "city": "Kraljevica",
+    "address": "Zrinjski trg 9"
+  },
+  {
+    "postalCode": "51263",
+    "postalOffice": "Šmrika",
+    "city": "Šmrika",
+    "address": "Školska 10"
+  },
+  {
+    "postalCode": "51264",
+    "postalOffice": "Jadranovo",
+    "city": "Jadranovo",
+    "address": "Vladimira Nazora 3 B"
+  },
+  {
+    "postalCode": "51265",
+    "postalOffice": "Crikvenica",
+    "city": "Crikvenica",
+    "address": "TC Duga Mall,  Kralja Tomislava 109"
+  },
+  {
+    "postalCode": "51266",
+    "postalOffice": "Selce",
+    "city": "Selce",
+    "address": "Trg palih boraca 23"
+  },
+  {
+    "postalCode": "51280",
+    "postalOffice": "Rab",
+    "city": "Rab",
+    "address": "Palit 67"
+  },
+  {
+    "postalCode": "51281",
+    "postalOffice": "Lopar",
+    "city": "Lopar",
+    "address": "Lopar 282"
   },
   {
     "postalCode": "51300",
     "postalOffice": "Delnice",
-    "city": "Delnice"
+    "city": "Delnice",
+    "address": "Lujzinska cesta 57"
+  },
+  {
+    "postalCode": "51301",
+    "postalOffice": "Brod Na Kupi",
+    "city": "Brod Na Kupi",
+    "address": "Kralja Tomislava 2"
+  },
+  {
+    "postalCode": "51303",
+    "postalOffice": "Plešce",
+    "city": "Plešce",
+    "address": "Antona Muhvića 1"
+  },
+  {
+    "postalCode": "51304",
+    "postalOffice": "Gerovo",
+    "city": "Gerovo",
+    "address": "Eugena Kvaternika 44"
+  },
+  {
+    "postalCode": "51305",
+    "postalOffice": "Tršće",
+    "city": "Tršće",
+    "address": "Školska 1"
+  },
+  {
+    "postalCode": "51306",
+    "postalOffice": "Čabar",
+    "city": "Čabar",
+    "address": "Trg kralja Tomislava 10"
+  },
+  {
+    "postalCode": "51307",
+    "postalOffice": "Prezid",
+    "city": "Prezid",
+    "address": "Goranska 78"
+  },
+  {
+    "postalCode": "51311",
+    "postalOffice": "Skrad",
+    "city": "Skrad",
+    "address": "Grič 24"
+  },
+  {
+    "postalCode": "51312",
+    "postalOffice": "Brod Moravice",
+    "city": "Brod Moravice",
+    "address": "Stjepana Radića 2"
+  },
+  {
+    "postalCode": "51313",
+    "postalOffice": "Kupjak",
+    "city": "Kupjak",
+    "address": "Kupjak 130"
+  },
+  {
+    "postalCode": "51314",
+    "postalOffice": "Ravna Gora",
+    "city": "Ravna Gora",
+    "address": "Ivana Gorana Kovačića 177"
+  },
+  {
+    "postalCode": "51315",
+    "postalOffice": "Mrkopalj",
+    "city": "Mrkopalj",
+    "address": "Muževski Kraj 8"
+  },
+  {
+    "postalCode": "51316",
+    "postalOffice": "Lokve",
+    "city": "Lokve",
+    "address": "Šetalište Golubinjak 6"
+  },
+  {
+    "postalCode": "51317",
+    "postalOffice": "Crni Lug",
+    "city": "Crni Lug",
+    "address": "Školska 5"
+  },
+  {
+    "postalCode": "51322",
+    "postalOffice": "Fužine",
+    "city": "Fužine",
+    "address": "Sveti Križ 2"
+  },
+  {
+    "postalCode": "51323",
+    "postalOffice": "Lič",
+    "city": "Lič",
+    "address": "Lič 31"
+  },
+  {
+    "postalCode": "51324",
+    "postalOffice": "Zlobin",
+    "city": "Zlobin",
+    "address": "Zlobin 157"
+  },
+  {
+    "postalCode": "51325",
+    "postalOffice": "Moravice",
+    "city": "Moravice",
+    "address": "Školska 3"
+  },
+  {
+    "postalCode": "51326",
+    "postalOffice": "Vrbovsko",
+    "city": "Vrbovsko",
+    "address": "Franje Račkog 2"
+  },
+  {
+    "postalCode": "51327",
+    "postalOffice": "Gomirje",
+    "city": "Gomirje",
+    "address": "J. Stojanovića Brice 1"
+  },
+  {
+    "postalCode": "51328",
+    "postalOffice": "Lukovdol",
+    "city": "Lukovdol",
+    "address": "Lukovdol 9"
+  },
+  {
+    "postalCode": "51329",
+    "postalOffice": "Severin Na Kupi",
+    "city": "Severin Na Kupi",
+    "address": "Severin na Kupi 8"
   },
   {
     "postalCode": "51410",
     "postalOffice": "Opatija",
-    "city": "Opatija"
+    "city": "Opatija",
+    "address": "Eugena Kumičića 4"
+  },
+  {
+    "postalCode": "51413",
+    "postalOffice": "Opatija",
+    "city": "Opatija",
+    "address": "TC Tramontana Mall, Tošina 16"
+  },
+  {
+    "postalCode": "51414",
+    "postalOffice": "Ičići",
+    "city": "Ičići",
+    "address": "Liburnijska 24"
+  },
+  {
+    "postalCode": "51415",
+    "postalOffice": "Lovran",
+    "city": "Lovran",
+    "address": "Šetalište Maršala Tita 29"
+  },
+  {
+    "postalCode": "51417",
+    "postalOffice": "Mošćenička Draga",
+    "city": "Mošćenička Draga",
+    "address": "Trg slobode 8"
   },
   {
     "postalCode": "51500",
     "postalOffice": "Krk",
-    "city": "Krk"
+    "city": "Krk",
+    "address": "Kralja Tomislava 1"
+  },
+  {
+    "postalCode": "51511",
+    "postalOffice": "Malinska",
+    "city": "Malinska",
+    "address": "Obala 48"
+  },
+  {
+    "postalCode": "51512",
+    "postalOffice": "Njivice",
+    "city": "Njivice",
+    "address": "Ribarska obala 9"
+  },
+  {
+    "postalCode": "51513",
+    "postalOffice": "Omišalj",
+    "city": "Omišalj",
+    "address": "Prikešte 9"
+  },
+  {
+    "postalCode": "51514",
+    "postalOffice": "Dobrinj",
+    "city": "Dobrinj",
+    "address": "Dobrinj 64"
+  },
+  {
+    "postalCode": "51515",
+    "postalOffice": "Šilo",
+    "city": "Šilo",
+    "address": "Nova cesta 19"
+  },
+  {
+    "postalCode": "51516",
+    "postalOffice": "Vrbnik",
+    "city": "Vrbnik",
+    "address": "Varoš 21"
+  },
+  {
+    "postalCode": "51517",
+    "postalOffice": "Kornić",
+    "city": "Kornić",
+    "address": "Svetog Dunata 14"
+  },
+  {
+    "postalCode": "51521",
+    "postalOffice": "Punat",
+    "city": "Punat",
+    "address": "Obala 72"
+  },
+  {
+    "postalCode": "51522",
+    "postalOffice": "Draga Bašćanska",
+    "city": "Bašćanska Draga",
+    "address": "Bašćanska Draga 238"
+  },
+  {
+    "postalCode": "51523",
+    "postalOffice": "Baška",
+    "city": "Baška",
+    "address": "Kralja Tomislava 3"
+  },
+  {
+    "postalCode": "51542",
+    "postalOffice": "Osor Sez.",
+    "city": "Osor",
+    "address": "Osor 66"
+  },
+  {
+    "postalCode": "51550",
+    "postalOffice": "Mali Lošinj",
+    "city": "Mali Lošinj",
+    "address": "Dubovica 2"
+  },
+  {
+    "postalCode": "51551",
+    "postalOffice": "Veli Lošinj",
+    "city": "Veli Lošinj",
+    "address": "Obala maršala Tita 33"
+  },
+  {
+    "postalCode": "51552",
+    "postalOffice": "Ilovik",
+    "city": "Ilovik",
+    "address": "Ilovik 15"
+  },
+  {
+    "postalCode": "51553",
+    "postalOffice": "Mali Lošinj",
+    "city": "Mali Lošinj",
+    "address": "Vladimira Gortana 4"
+  },
+  {
+    "postalCode": "51554",
+    "postalOffice": "Nerezine",
+    "city": "Nerezine",
+    "address": "Trg Studenac 33"
+  },
+  {
+    "postalCode": "51556",
+    "postalOffice": "Martinšćica",
+    "city": "Martinšćica",
+    "address": "Martinšćica 18 A"
+  },
+  {
+    "postalCode": "51557",
+    "postalOffice": "Cres",
+    "city": "Cres",
+    "address": "Cons 3"
+  },
+  {
+    "postalCode": "51561",
+    "postalOffice": "Susak",
+    "city": "Susak",
+    "address": "Susak 96 A"
+  },
+  {
+    "postalCode": "51562",
+    "postalOffice": "Unije",
+    "city": "Unije",
+    "address": "Unije 115"
+  },
+  {
+    "postalCode": "51564",
+    "postalOffice": "Ćunski",
+    "city": "Ćunski",
+    "address": "Ćunski 11"
   },
   {
     "postalCode": "52000",
     "postalOffice": "Pazin",
-    "city": "Pazin"
+    "city": "Pazin",
+    "address": "M. B. Rašana 7 A"
   },
   {
     "postalCode": "52100",
-    "postalOffice": "Pula",
-    "city": "Pula"
+    "postalOffice": "Pula (Pola)",
+    "city": "Pula",
+    "address": "Danteov trg 4"
+  },
+  {
+    "postalCode": "52102",
+    "postalOffice": "Pula (Pola)",
+    "city": "Pula",
+    "address": "Ćirilometodske družbe 1"
+  },
+  {
+    "postalCode": "52103",
+    "postalOffice": "Pula (Pola)",
+    "city": "Pula",
+    "address": "Istarska 7"
+  },
+  {
+    "postalCode": "52104",
+    "postalOffice": "Pula (Pola)",
+    "city": "Pula",
+    "address": "Koparska 64"
+  },
+  {
+    "postalCode": "52105",
+    "postalOffice": "Pula (Pola)",
+    "city": "Pula",
+    "address": "Tomassinijeva 15"
+  },
+  {
+    "postalCode": "52106",
+    "postalOffice": "Pula (Pola)",
+    "city": "Pula",
+    "address": "R.K. Jeretova 16"
+  },
+  {
+    "postalCode": "52107",
+    "postalOffice": "Pula (Pola)",
+    "city": "Pula",
+    "address": "Creska 5"
+  },
+  {
+    "postalCode": "52108",
+    "postalOffice": "Pula (Pola)",
+    "city": "Pula",
+    "address": "TC Max City, Stoja 14A"
+  },
+  {
+    "postalCode": "52109",
+    "postalOffice": "Pula (Pola)",
+    "city": "Pula",
+    "address": "Alfreda Stiglicha 22"
+  },
+  {
+    "postalCode": "52203",
+    "postalOffice": "Medulin",
+    "city": "Medulin",
+    "address": "Centar 223"
+  },
+  {
+    "postalCode": "52204",
+    "postalOffice": "Ližnjan (Lisignano)",
+    "city": "Ližnjan",
+    "address": "Krasa 8"
+  },
+  {
+    "postalCode": "52206",
+    "postalOffice": "Marčana",
+    "city": "Marčana",
+    "address": "Marčana 166"
+  },
+  {
+    "postalCode": "52207",
+    "postalOffice": "Barban",
+    "city": "Barban",
+    "address": "Barban 1"
+  },
+  {
+    "postalCode": "52208",
+    "postalOffice": "Krnica",
+    "city": "Krnica",
+    "address": "Krnica 16"
   },
   {
     "postalCode": "52210",
-    "postalOffice": "Rovinj",
-    "city": "Rovinj"
+    "postalOffice": "Rovinj (Rovigno)",
+    "city": "Rovinj",
+    "address": "M. Benussi 4"
+  },
+  {
+    "postalCode": "52211",
+    "postalOffice": "Bale (Valle)",
+    "city": "Bale",
+    "address": "Trg La Mussa 10"
+  },
+  {
+    "postalCode": "52212",
+    "postalOffice": "Fažana (Fasana)",
+    "city": "Fažana",
+    "address": "43. Istarske divizije 14"
+  },
+  {
+    "postalCode": "52215",
+    "postalOffice": "Vodnjan (Dignano)",
+    "city": "Vodnjan",
+    "address": "Trgovačka 33"
+  },
+  {
+    "postalCode": "52220",
+    "postalOffice": "Labin",
+    "city": "Labin",
+    "address": "Zelenice 5"
+  },
+  {
+    "postalCode": "52221",
+    "postalOffice": "Rabac",
+    "city": "Rabac",
+    "address": "Obala maršala Tita 24"
+  },
+  {
+    "postalCode": "52222",
+    "postalOffice": "Koromačno",
+    "city": "Koromačno",
+    "address": "Koromačno 5"
+  },
+  {
+    "postalCode": "52223",
+    "postalOffice": "Raša",
+    "city": "Raša",
+    "address": "Trg Gustavo Pulitzer Finali 1"
+  },
+  {
+    "postalCode": "52230",
+    "postalOffice": "Labin",
+    "city": "Labin",
+    "address": "Katuri 15"
+  },
+  {
+    "postalCode": "52231",
+    "postalOffice": "Nedešćina",
+    "city": "Nedeščina",
+    "address": "Nedeščina 101"
+  },
+  {
+    "postalCode": "52232",
+    "postalOffice": "Kršan",
+    "city": "Kršan",
+    "address": "Kršan 35A"
+  },
+  {
+    "postalCode": "52233",
+    "postalOffice": "Šušnjevica",
+    "city": "Šušnjevica",
+    "address": "Šušnjevica bb"
+  },
+  {
+    "postalCode": "52234",
+    "postalOffice": "Plomin",
+    "city": "Plomin",
+    "address": "Plomin 67"
+  },
+  {
+    "postalCode": "52240",
+    "postalOffice": "Labin",
+    "city": "Labin",
+    "address": "Titov Trg 2/2"
+  },
+  {
+    "postalCode": "52332",
+    "postalOffice": "Pićan",
+    "city": "Pićan",
+    "address": "Pićan 61"
+  },
+  {
+    "postalCode": "52333",
+    "postalOffice": "Podpićan",
+    "city": "Podpićan",
+    "address": "Dumbrova 6"
   },
   {
     "postalCode": "52341",
     "postalOffice": "Žminj",
-    "city": "Žminj"
+    "city": "Žminj",
+    "address": "Trg 9. Rujna 1E"
+  },
+  {
+    "postalCode": "52342",
+    "postalOffice": "Svetvinčenat",
+    "city": "Svetvinčenat",
+    "address": "Svetvinčenat 47"
+  },
+  {
+    "postalCode": "52352",
+    "postalOffice": "Kanfanar",
+    "city": "Kanfanar",
+    "address": "Trg M. Zelka 6"
+  },
+  {
+    "postalCode": "52402",
+    "postalOffice": "Cerovlje",
+    "city": "Cerovlje",
+    "address": "Cerovlje 12 E"
+  },
+  {
+    "postalCode": "52403",
+    "postalOffice": "Gračišće",
+    "city": "Gračišće",
+    "address": "Gračišće bb"
+  },
+  {
+    "postalCode": "52404",
+    "postalOffice": "Sveti Petar U Šumi",
+    "city": "Sveti Petar U Šumi",
+    "address": "Dajčići 110"
+  },
+  {
+    "postalCode": "52420",
+    "postalOffice": "Buzet",
+    "city": "Buzet",
+    "address": "Trg Fontana 3"
+  },
+  {
+    "postalCode": "52424",
+    "postalOffice": "Motovun (Montona)",
+    "city": "Motovun",
+    "address": "Mure 2"
+  },
+  {
+    "postalCode": "52425",
+    "postalOffice": "Roč",
+    "city": "Roč",
+    "address": "Roč 51"
+  },
+  {
+    "postalCode": "52426",
+    "postalOffice": "Lupoglav",
+    "city": "Lupoglav",
+    "address": "Lupoglav 11 B"
+  },
+  {
+    "postalCode": "52427",
+    "postalOffice": "Livade (Levade)",
+    "city": "Livade",
+    "address": "Livade 9/1"
+  },
+  {
+    "postalCode": "52428",
+    "postalOffice": "Oprtalj (Portole)",
+    "city": "Oprtalj",
+    "address": "Matka Laginje 1"
+  },
+  {
+    "postalCode": "52429",
+    "postalOffice": "Grožnjan (Grisignana)",
+    "city": "Grožnjan",
+    "address": "Ulica Grisia 2"
+  },
+  {
+    "postalCode": "52434",
+    "postalOffice": "Boljun",
+    "city": "Boljun",
+    "address": "Boljun 2"
+  },
+  {
+    "postalCode": "52440",
+    "postalOffice": "Poreč (Parenzo)",
+    "city": "Poreč",
+    "address": "Vukovarska 17"
+  },
+  {
+    "postalCode": "52441",
+    "postalOffice": "Poreč (Parenzo)",
+    "city": "Poreč",
+    "address": "Pino Budičin 1"
+  },
+  {
+    "postalCode": "52442",
+    "postalOffice": "Poreč (Parenzo) (Laguna) Sez.",
+    "city": "Poreč",
+    "address": "TN Zelena laguna"
+  },
+  {
+    "postalCode": "52443",
+    "postalOffice": "Rovinj (Rovigno)",
+    "city": "Rovinj",
+    "address": "TC K Centar Braće Božić 4c"
+  },
+  {
+    "postalCode": "52444",
+    "postalOffice": "Tinjan",
+    "city": "Tinjan",
+    "address": "Tinjan 2"
+  },
+  {
+    "postalCode": "52445",
+    "postalOffice": "Baderna",
+    "city": "Baderna",
+    "address": "Baderna 14"
+  },
+  {
+    "postalCode": "52446",
+    "postalOffice": "Nova Vas",
+    "city": "Nova Vas",
+    "address": "Višnjanska 27"
+  },
+  {
+    "postalCode": "52447",
+    "postalOffice": "Vižinada (Visinada)",
+    "city": "Vižinada",
+    "address": "Vižinada 18A"
+  },
+  {
+    "postalCode": "52448",
+    "postalOffice": "Sveti Lovreč",
+    "city": "Sveti Lovreč",
+    "address": "Gradski trg 1"
+  },
+  {
+    "postalCode": "52449",
+    "postalOffice": "Červar Porat",
+    "city": "Červar Porat",
+    "address": "Park Učka 4"
+  },
+  {
+    "postalCode": "52450",
+    "postalOffice": "Vrsar (Orsera)",
+    "city": "Vrsar",
+    "address": "Saline 2"
+  },
+  {
+    "postalCode": "52452",
+    "postalOffice": "Funtana (Fontane)",
+    "city": "Funtana",
+    "address": "B. Borisia 2"
+  },
+  {
+    "postalCode": "52460",
+    "postalOffice": "Buje (Buie)",
+    "city": "Buje",
+    "address": "Josipa Broza Tita 17"
+  },
+  {
+    "postalCode": "52463",
+    "postalOffice": "Višnjan (Visignano)",
+    "city": "Višnjan",
+    "address": "Istarska 1"
+  },
+  {
+    "postalCode": "52464",
+    "postalOffice": "Kaštelir (Castelliere)",
+    "city": "Kaštelir",
+    "address": "Kaštelir 115A"
+  },
+  {
+    "postalCode": "52465",
+    "postalOffice": "Tar (Torre)",
+    "city": "Tar",
+    "address": "Istarska 8"
+  },
+  {
+    "postalCode": "52466",
+    "postalOffice": "Novigrad (Cittanova)",
+    "city": "Novigrad",
+    "address": "Mandrač 28"
+  },
+  {
+    "postalCode": "52470",
+    "postalOffice": "Umag (Umago)",
+    "city": "Umag",
+    "address": "2001-05-01"
+  },
+  {
+    "postalCode": "52474",
+    "postalOffice": "Brtonigla (Verteneglio)",
+    "city": "Brtonigla",
+    "address": "Trg svetog Zenona 13 A"
+  },
+  {
+    "postalCode": "52475",
+    "postalOffice": "Savudrija (Salvore)",
+    "city": "Savudrija",
+    "address": "Bašanija 1"
   },
   {
     "postalCode": "53000",
     "postalOffice": "Gospić",
-    "city": "Gospić"
+    "city": "Gospić",
+    "address": "Kaniška 53"
+  },
+  {
+    "postalCode": "53202",
+    "postalOffice": "Perušić",
+    "city": "Perušić",
+    "address": "Ante Starčevića 4"
+  },
+  {
+    "postalCode": "53203",
+    "postalOffice": "Kosinj",
+    "city": "Kosinj",
+    "address": "Gornji Kosinj 49/1"
+  },
+  {
+    "postalCode": "53206",
+    "postalOffice": "Brušane Sez.",
+    "city": "Brušane",
+    "address": "Brušane"
+  },
+  {
+    "postalCode": "53211",
+    "postalOffice": "Smiljan",
+    "city": "Smiljan",
+    "address": "Smiljan"
+  },
+  {
+    "postalCode": "53212",
+    "postalOffice": "Klanac",
+    "city": "Klanac",
+    "address": "Klanac 1"
+  },
+  {
+    "postalCode": "53213",
+    "postalOffice": "Donje Pazarište",
+    "city": "Donje Pazarište",
+    "address": "Donje Pazarište 74"
   },
   {
     "postalCode": "53220",
     "postalOffice": "Otočac",
-    "city": "Otočac"
+    "city": "Otočac",
+    "address": "Kralja Zvonimira 23"
+  },
+  {
+    "postalCode": "53223",
+    "postalOffice": "Vrhovine",
+    "city": "Vrhovine",
+    "address": "Senjska 48"
+  },
+  {
+    "postalCode": "53230",
+    "postalOffice": "Korenica",
+    "city": "Korenica",
+    "address": "Trg svetog Jurja 13"
+  },
+  {
+    "postalCode": "53231",
+    "postalOffice": "Plitvička Jezera",
+    "city": "Plitvička Jezera",
+    "address": "Josipa Jovića 17"
+  },
+  {
+    "postalCode": "53233",
+    "postalOffice": "Ličko Petrovo Selo",
+    "city": "Ličko Petrovo Selo",
+    "address": "Ličko Petrovo Selo 73"
+  },
+  {
+    "postalCode": "53234",
+    "postalOffice": "Udbina",
+    "city": "Udbina",
+    "address": "Stjepana Radića 6"
+  },
+  {
+    "postalCode": "53236",
+    "postalOffice": "Podlapača",
+    "city": "Podlapača",
+    "address": "Podlapača"
+  },
+  {
+    "postalCode": "53244",
+    "postalOffice": "Lovinac",
+    "city": "Lovinac",
+    "address": "Franje Tuđmana 16"
+  },
+  {
+    "postalCode": "53250",
+    "postalOffice": "Donji Lapac",
+    "city": "Donji Lapac",
+    "address": "Trg Nikole Tesle 9 A"
+  },
+  {
+    "postalCode": "53260",
+    "postalOffice": "Brinje",
+    "city": "Brinje",
+    "address": "Frankopanska 86"
+  },
+  {
+    "postalCode": "53261",
+    "postalOffice": "Križpolje",
+    "city": "Križpolje",
+    "address": "Križpolje 12"
+  },
+  {
+    "postalCode": "53262",
+    "postalOffice": "Jezerane",
+    "city": "Jezerane",
+    "address": "Jezerane 53A"
   },
   {
     "postalCode": "53270",
     "postalOffice": "Senj",
-    "city": "Senj"
+    "city": "Senj",
+    "address": "Obala dr. Franje Tuđmana 3"
+  },
+  {
+    "postalCode": "53273",
+    "postalOffice": "Vratnik",
+    "city": "Vratnik",
+    "address": "Vratnik 57"
+  },
+  {
+    "postalCode": "53274",
+    "postalOffice": "Krasno",
+    "city": "Krasno",
+    "address": "Krasno 107 C"
+  },
+  {
+    "postalCode": "53284",
+    "postalOffice": "Sveti Juraj",
+    "city": "Sveti Juraj",
+    "address": "Selo 9"
+  },
+  {
+    "postalCode": "53287",
+    "postalOffice": "Jablanac",
+    "city": "Jablanac",
+    "address": "Obala bana S. Šubića 17"
+  },
+  {
+    "postalCode": "53288",
+    "postalOffice": "Karlobag",
+    "city": "Karlobag",
+    "address": "Obala Vladimira Nazora 2"
   },
   {
     "postalCode": "53291",
     "postalOffice": "Novalja",
-    "city": "Novalja"
+    "city": "Novalja",
+    "address": "Obala kneza Domagoja 1"
+  },
+  {
+    "postalCode": "53294",
+    "postalOffice": "Lun Sez.",
+    "city": "Lun",
+    "address": "Tovarnele 41"
+  },
+  {
+    "postalCode": "53296",
+    "postalOffice": "Zubovići Sez.",
+    "city": "Zubovići",
+    "address": "Zubovići 24"
   }
 ]
