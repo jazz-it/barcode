@@ -227,6 +227,8 @@ function showErrors(errors) {
 
 function showStep(nextStep) {
   currentStep = Math.max(0, Math.min(2, nextStep));
+  formElement.classList.remove('form-card--step-0', 'form-card--step-1', 'form-card--step-2');
+  formElement.classList.add(`form-card--step-${currentStep}`);
   panels.forEach((panel, index) => panel.classList.toggle('is-hidden', index !== currentStep));
   stepButtons.forEach((button, index) => {
     button.classList.toggle('is-current', index === currentStep);
