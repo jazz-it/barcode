@@ -29,8 +29,15 @@ Ciljni direktorij mora biti korijen Git repozitorija s udaljenim granama
 origin/main i origin/gh-pages. Radno stablo mora biti čisto. Skripta ne koristi
 reset, clean ni prisilni push.
 
+Oporavak nakon prekinute prethodne instalacije:
+  Ako je Git radno stablo nečisto, skripta prikazuje promjene i nudi njihovo
+  spremanje u sigurnosni stash (uključujući neversionirane datoteke), a zatim
+  nastavlja cijeli postupak. Prije stashiranja čuva valjaniji potpuni poštanski
+  šifrarnik iz lokalnog main stabla u direktorij paketa. Stash se ne briše niti
+  automatski vraća jer može sadržavati djelomičnu staru objavu.
+
 Opcije:
-  --yes                          automatski potvrđuje sve upite
+  --yes                          automatski potvrđuje sve upite, uključujući sigurnosni stash
   --allow-incomplete-postal-data izričito zaobilazi provjeru potpunog poštanskog indeksa (samo razvojno)
   -h, --help                     prikazuje ovu pomoć
 HELP
@@ -152,11 +159,112 @@ fail_if_dirty() {
   local status
   status="$(git -C "$REPO_ROOT" status --porcelain --untracked-files=all)"
   if [[ -n "$status" ]]; then
-    echo "Pogreška: Git radno stablo nije čisto. Skripta neće prepisati postojeće promjene." >&2
+    echo "Pogreška: Git radno stablo nije čisto nakon pripremne faze." >&2
     printf '%s\n' "$status" >&2
-    echo "Najprije pohranite promjene (commit ili git stash), pa ponovite postupak." >&2
     return 1
   fi
+}
+
+# Ako je ranija verzija install.sh završila nakon rsync-a, ali prije commita,
+# potpuni poštanski podaci mogu se nalaziti samo u nepohranjenom main stablu.
+# Prije stashiranja provjeri ih u izoliranom direktoriju i sačuvaj u paketu
+# samo ako prolaze iste kontrolne provjere kao podaci za objavu.
+preserve_postal_data_from_interrupted_main() {
+  local branch candidate_dir current_count candidate_count candidate_places_count candidate_places_status file
+  branch="$(git -C "$REPO_ROOT" branch --show-current)"
+  [[ "$branch" == "main" ]] || return 0
+
+  for file in postal-places.json postal-offices.json data-meta.json; do
+    if [[ ! -f "$REPO_ROOT/src/data/$file" ]]; then
+      return 0
+    fi
+  done
+
+  current_count="$(POSTAL_DATA_DIR="$SCRIPT_DIR/src/data" node "$SCRIPT_DIR/scripts/check-postal-index.mjs" --count-only 2>/dev/null || echo 0)"
+  candidate_dir="$(mktemp -d "${TMPDIR:-/tmp}/hub3a-postal-recovery.XXXXXX")"
+  for file in postal-places.json postal-offices.json data-meta.json; do
+    cp "$REPO_ROOT/src/data/$file" "$candidate_dir/$file"
+  done
+
+  IFS=$'\t' read -r candidate_places_count candidate_places_status _ _ <<< "$(read_dataset_info_from_directory "$candidate_dir" "postal-places.json" "postalPlaces")"
+  candidate_places_count="${candidate_places_count:-0}"
+  if [[ "$candidate_places_status" != "full" ]] || ((candidate_places_count < 1000)); then
+    rm -rf "$candidate_dir"
+    return 0
+  fi
+
+  candidate_count="$(POSTAL_DATA_DIR="$candidate_dir" node "$SCRIPT_DIR/scripts/check-postal-index.mjs" --count-only 2>/dev/null || echo 0)"
+  if [[ ! "$candidate_count" =~ ^[0-9]+$ ]] \
+    || ! POSTAL_DATA_DIR="$candidate_dir" node "$SCRIPT_DIR/scripts/check-postal-index.mjs" --release-check >/dev/null 2>&1; then
+    rm -rf "$candidate_dir"
+    return 0
+  fi
+
+  local package_valid=0
+  if (cd "$SCRIPT_DIR" && node scripts/check-postal-index.mjs --release-check >/dev/null 2>&1); then package_valid=1; fi
+  if ((package_valid == 0)) || ((candidate_count > current_count)); then
+    mkdir -p "$SCRIPT_DIR/src/data"
+    for file in postal-places.json postal-offices.json data-meta.json; do
+      cp "$candidate_dir/$file" "$SCRIPT_DIR/src/data/$file"
+    done
+    echo "Sačuvan je potpuni poštanski indeks iz prekinute lokalne main sinkronizacije: $candidate_count ureda."
+  fi
+  rm -rf "$candidate_dir"
+}
+
+read_dataset_info_from_directory() {
+  node --input-type=commonjs - "$1" "$2" "$3" <<'NODE'
+const fs = require('node:fs');
+const path = require('node:path');
+const [root, fileName, metaKey] = process.argv.slice(2);
+let records = [];
+let meta = {};
+try { records = JSON.parse(fs.readFileSync(path.join(root, fileName), 'utf8')); } catch {}
+try { meta = JSON.parse(fs.readFileSync(path.join(root, 'data-meta.json'), 'utf8')); } catch {}
+const dataset = meta[metaKey] || {};
+console.log(`${Array.isArray(records) ? records.length : 0}\t${dataset.status || 'unknown'}\t${dataset.importedAt || ''}`);
+NODE
+}
+
+recover_dirty_worktree_if_confirmed() {
+  local status unresolved stash_before stash_after stash_label
+  status="$(git -C "$REPO_ROOT" status --porcelain --untracked-files=all)"
+  [[ -n "$status" ]] || return 0
+
+  unresolved="$(git -C "$REPO_ROOT" diff --name-only --diff-filter=U)"
+  if [[ -n "$unresolved" ]]; then
+    echo "Pogreška: radno stablo sadrži neriješene merge konflikte; njih nije moguće sigurno automatski spremiti." >&2
+    printf '%s\n' "$unresolved" >&2
+    return 1
+  fi
+
+  echo "Pronađene su lokalne promjene, moguće kao ostatak prekinute prethodne instalacije:" >&2
+  printf '%s\n' "$status" >&2
+  echo "Skripta ih može spremiti u sigurnosni Git stash (uključujući nove datoteke), a zatim nastaviti cijeli postupak." >&2
+  echo "Stash će ostati sačuvan u lokalnom repozitoriju i neće se automatski vratiti." >&2
+  if ! confirm "Napraviti sigurnosni stash i nastaviti sinkronizaciju main/gh-pages?"; then
+    echo "Postupak je zaustavljen bez izmjena." >&2
+    return 1
+  fi
+
+  preserve_postal_data_from_interrupted_main
+
+  stash_before="$(git -C "$REPO_ROOT" rev-parse -q --verify refs/stash 2>/dev/null || true)"
+  stash_label="hub3a-interrupted-install-recovery-$(date +%Y%m%d-%H%M%S)"
+  git -C "$REPO_ROOT" stash push --include-untracked -m "$stash_label"
+  stash_after="$(git -C "$REPO_ROOT" rev-parse -q --verify refs/stash 2>/dev/null || true)"
+
+  if [[ -z "$stash_after" || "$stash_after" == "$stash_before" ]]; then
+    echo "Pogreška: Git nije stvorio sigurnosni stash; radno stablo nije očišćeno." >&2
+    return 1
+  fi
+  status="$(git -C "$REPO_ROOT" status --porcelain --untracked-files=all)"
+  if [[ -n "$status" ]]; then
+    echo "Pogreška: radno stablo nije čisto ni nakon stashiranja; ne nastavljam." >&2
+    printf '%s\n' "$status" >&2
+    return 1
+  fi
+  echo "Sigurnosna kopija spremljena je kao $(git -C "$REPO_ROOT" stash list -1 --format='%gd: %s')."
 }
 
 # node_modules i dist lokalni su artefakti, a ne sadržaj objave. Posebno su
@@ -195,11 +303,13 @@ trap restore_original_branch EXIT
 
 # Osiguraj da lokalni buildovi ne stvaraju lažno prljavo radno stablo na gh-pages.
 ensure_local_build_excludes
+recover_dirty_worktree_if_confirmed
 fail_if_dirty
 
 echo "Izvor paketa:    $SOURCE_REAL"
 echo "Git repozitorij: $REPO_ROOT"
 echo "Početna grana:   $ORIGINAL_BRANCH"
+echo "Oporavak prekinute instalacije: automatski, uz sigurnosni stash i potvrdu."
 echo
 
 # Vite je potreban za provjeru React produkcijske izgradnje.

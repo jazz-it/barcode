@@ -179,19 +179,104 @@ test('install.sh interaktivno orkestrira sinkronizaciju i push grana main i gh-p
   assert.equal(remotePages, trackedPages, 'gh-pages mora biti pushan na origin');
 });
 
-test('install.sh prekida prije izmjena ako ciljni Git repozitorij ima nepohranjene promjene', async (t) => {
-  const sandbox = await mkdtemp(join(tmpdir(), 'hub3a-dirty-release-'));
-  t.after(() => rm(sandbox, { recursive: true, force: true }));
-  const { target } = await createRemoteAndClone(sandbox);
-  await writeFile(join(target, 'local-change.txt'), 'do not overwrite\n');
+test('install.sh sprema prekinutu prethodnu sinkronizaciju u stash i sam nastavlja main/gh-pages', async (t) => {
+  try {
+    execFileSync('rsync', ['--version'], { stdio: 'ignore' });
+  } catch {
+    t.skip('rsync nije instaliran; integracijski test zahtijeva rsync.');
+    return;
+  }
 
-  const result = spawnSync('bash', [installer, '--allow-incomplete-postal-data', target], {
-    encoding: 'utf8'
+  const sandbox = await mkdtemp(join(tmpdir(), 'hub3a-interrupted-recovery-'));
+  t.after(() => rm(sandbox, { recursive: true, force: true }));
+  const { target, bare } = await createRemoteAndClone(sandbox);
+  const packageCopy = join(sandbox, 'barcode-generator-hr');
+  await cp(packageRoot, packageCopy, { recursive: true });
+
+  // Test mora biti determinističan, neovisno o tome sadrži li
+  // stvarni paket već potpunu bazu nakon prethodnog oporavka.
+  const seedPlaces = Array.from({ length: 60 }, (_, index) => ({
+    postalCode: String(10000 + index),
+    city: `POČETNO-NASELJE-${index}`
+  }));
+  seedPlaces[0] = { postalCode: '10000', city: 'Zagreb' };
+
+  const seedOffices = [{
+    postalCode: '48000',
+    postalOffice: 'Koprivnica',
+    city: 'Koprivnica'
+  }];
+
+  const metaPath = join(packageCopy, 'src/data/data-meta.json');
+  const seedMeta = JSON.parse(await readFile(metaPath, 'utf8'));
+  seedMeta.postalPlaces = { status: 'seed', records: 60 };
+  seedMeta.postalOffices = { status: 'seed', records: 1 };
+
+  await writeFile(
+    join(packageCopy, 'src/data/postal-places.json'),
+    `${JSON.stringify(seedPlaces)}\n`
+  );
+  await writeFile(
+    join(packageCopy, 'src/data/postal-offices.json'),
+    `${JSON.stringify(seedOffices)}\n`
+  );
+  await writeFile(metaPath, `${JSON.stringify(seedMeta)}\n`);
+
+  // Simuliraj nepotpuni prethodni rsync na main: izmijenjeni tracked README,
+  // nove datoteke te potpuni poštanski šifrarnik koji još nije commitan.
+  const completePlaces = Array.from({ length: 1200 }, (_, index) => ({
+    postalCode: String(50000 + index).padStart(5, '0'),
+    city: `TEST-NASELJE-${index}`,
+    postalOffice: `TEST-UREĐAJ-${index}`
+  }));
+  completePlaces[0] = { postalCode: '10000', city: 'Zagreb', postalOffice: 'Zagreb' };
+  completePlaces[1] = { postalCode: '48306', city: 'Grdak', postalOffice: 'Sokolovac' };
+  const completeOffices = [{ postalCode: '10000', postalOffice: 'Zagreb', city: 'Zagreb' }];
+  const completeMeta = {
+    postalPlaces: { status: 'full', importedAt: '2026-12-04', records: completePlaces.length },
+    postalOffices: { status: 'seed', records: completeOffices.length }
+  };
+  await writeFile(join(target, 'README.md'), '# Lokalna promjena prije prekinute instalacije\n');
+  await writeFile(join(target, 'previous-install-leftover.txt'), 'sigurnosno sacuvati\n');
+  await mkdir(join(target, 'src/data'), { recursive: true });
+  await writeFile(join(target, 'src/data/postal-places.json'), `${JSON.stringify(completePlaces)}\n`);
+  await writeFile(join(target, 'src/data/postal-offices.json'), `${JSON.stringify(completeOffices)}\n`);
+  await writeFile(join(target, 'src/data/data-meta.json'), `${JSON.stringify(completeMeta)}\n`);
+
+  await mkdir(join(packageCopy, 'node_modules/.bin'), { recursive: true });
+  await writeFile(join(packageCopy, 'node_modules/.bin/vite'), '#!/usr/bin/env bash\nexit 0\n');
+  execFileSync('chmod', ['+x', join(packageCopy, 'node_modules/.bin/vite')]);
+  const fakePath = await createFakeNpm(sandbox);
+  const result = spawnSync('bash', [join(packageCopy, 'install.sh'), '--yes', target], {
+    env: { ...process.env, PATH: fakePath, TEST_PACKAGE_DIR: packageCopy },
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'pipe']
   });
-  assert.notEqual(result.status, 0);
-  assert.match(result.stderr, /radno stablo nije čisto/i);
-  assert.equal(await readFile(join(target, 'local-change.txt'), 'utf8'), 'do not overwrite\n');
+
+  assert.equal(result.status, 0, `instalacija mora sama oporaviti prekinutu sinkronizaciju.\nSTDOUT:\n${result.stdout}\nSTDERR:\n${result.stderr}`);
+  const output = stripAnsi(`${result.stdout}\n${result.stderr}`);
+  assert.match(output, /sigurnosni Git stash/i);
+  assert.match(output, /Sigurnosna kopija spremljena je kao stash@\{0\}/);
+  assert.match(output, /Objava je uspješno dovršena/);
+
   assert.equal(git(target, ['branch', '--show-current']), 'main');
+  assert.equal(git(target, ['status', '--porcelain', '--untracked-files=all']), '', 'nakon završetka radno stablo mora biti čisto');
+  assert.match(git(target, ['stash', 'list', '-1']), /hub3a-interrupted-install-recovery/);
+  const stashedPaths = git(target, ['stash', 'show', '--include-untracked', '--name-only', 'stash@{0}']);
+  assert.match(stashedPaths, /previous-install-leftover\.txt/, 'neversionirane lokalne datoteke moraju ostati u sigurnosnom stashu');
+  assert.match(stashedPaths, /README\.md/, 'prethodne lokalne promjene moraju ostati u sigurnosnom stashu');
+
+  const packagePlaces = JSON.parse(await readFile(join(packageCopy, 'src/data/postal-places.json'), 'utf8'));
+  assert.equal(packagePlaces.length, 1200, 'potpuni šifrarnik iz prekinutog main stabla mora se sačuvati u paketu');
+  git(target, ['fetch', 'origin']);
+  const publishedPlaces = JSON.parse(git(target, ['show', 'origin/main:src/data/postal-places.json']));
+  assert.equal(publishedPlaces.length, 1200, 'potpuni šifrarnik mora se objaviti na main');
+  const pagesData = git(target, ['show', 'origin/gh-pages:data.js']);
+  assert.match(pagesData, /"postalCode":"48306"[^}]*"postalOffice":"Sokolovac"/);
+
+  const remoteMain = execFileSync('git', ['--git-dir', bare, 'rev-parse', 'refs/heads/main'], { encoding: 'utf8' }).trim();
+  const localMain = git(target, ['rev-parse', 'main']);
+  assert.equal(remoteMain, localMain, 'main mora biti pushan na origin');
 });
 
 test('install.sh prolazi Bash provjeru sintakse', () => {

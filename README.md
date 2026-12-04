@@ -2,7 +2,7 @@
 
 Web-aplikacija za unos podataka platitelja, primatelja i plaćanja te generiranje PDF417 barkoda za hrvatski nalog za plaćanje HUB 3A.
 
-**Trenutačna verzija: 2.4.16.** Prvi korak s podacima o platitelju u cijelosti je neobvezan. Poštanski autocomplete koristi `brojPu` i `nazivPu` kao izričitu vezu između naselja i odredišnog ureda; naziv naselja nikada se ne koristi kao zamjenski naziv poštanskog ureda. Zasebni službeni popis poštanskih ureda primarni je izvor prijedloga poštanskog broja; eksplicitne veze `postalOffice` / `nazivPu` iz šifrarnika naselja služe kao dopuna za nedostajuće brojeve.
+**Trenutačna verzija: 2.4.19.** Prvi korak s podacima o platitelju u cijelosti je neobvezan. Poštanski autocomplete koristi `brojPu` i `nazivPu` kao izričitu vezu između naselja i odredišnog ureda; naziv naselja nikada se ne koristi kao zamjenski naziv poštanskog ureda. Zasebni službeni popis poštanskih ureda primarni je izvor prijedloga poštanskog broja; eksplicitne veze `postalOffice` / `nazivPu` iz šifrarnika naselja služe kao dopuna za nedostajuće brojeve.
 
 Projekt sadrži dvije inačice aplikacije:
 
@@ -455,7 +455,7 @@ Statička Pages inačica koristi standardne pregledničke tehnologije i lokalno 
 
 ---
 
-*Dokumentacija odgovara strukturi izdanja 2.4.16. Prije produkcijske uporabe provjerite aktualnost vanjskih specifikacija i osvježite primarni šifrarnik „Naselje i odredišni poštanski ured”. Dopunski imenik fizičkih ureda nije obvezan.*
+*Dokumentacija odgovara strukturi izdanja 2.4.17. Prije produkcijske uporabe provjerite aktualnost vanjskih specifikacija i osvježite primarni šifrarnik „Naselje i odredišni poštanski ured”. Dopunski imenik fizičkih ureda nije obvezan.*
 
 
 ## Izdanje 2.4.9 – popravci testova instalacije
@@ -510,3 +510,21 @@ Pri svakom izdanju povećajte `version` u `package.json`, a zatim pokrenite `npm
 - Na mobilnim zaslonima smanjuje se samo donji luk koji povezuje aktivni tab s karticom; gornji lijevi i desni kut zadržavaju zaobljenje od 10/9 px kao na desktopu.
 - Time se uklanja kvadratičan izgled aktivnog taba na najmanjim zaslonima, bez promjene širine tabova, vodoravnog rasporeda ili desktop dizajna.
 - `pages:sync` osvježava verzijske oznake resursa na `?v=2.4.16`.
+
+
+## Izdanje 2.4.17 – simetrična geometrija aktivnog taba
+
+- Ispravljena je geometrija `clip-path: shape()` aktivnog taba: lijevi i desni donji luk sada koriste isti horizontalni radijus (`--tab-top-girth`), dok `--tab-bottom-girth` određuje samo vertikalnu dubinu spoja s obrascem.
+- Time su lijeva i desna strana zrcalno simetrične i na mobilnim zaslonima, gdje se dubina donjeg spoja smanjuje. Gornji lijevi i desni kut ostaju jednaki.
+- Nisu mijenjani širina tabova, njihov vodoravni raspored, dimenzije oznaka ni desktop dizajn.
+- `pages:sync` postavlja nove cache-busting oznake `?v=2.4.17`.
+
+
+## Izdanje 2.4.19 – nastavak prekinute instalacije
+
+- `install.sh` ostaje jedina ulazna točka za sinkronizaciju razvojnog projekta na `main` i statičke objave na `gh-pages`.
+- Ako prethodno pokretanje ostavi nepohranjene promjene (primjerice prekid nakon `rsync` ili `git diff --check`), skripta ih prikazuje i nudi spremanje u sigurnosni stash.
+- Stash obuhvaća praćene i nove neversionirane datoteke. Nakon potvrde skripta sama nastavlja testove, Vite izgradnju, commit i interaktivni push obiju grana.
+- Prije stashiranja provjerava sadrži li nepohranjeno lokalno `main` stablo valjaniji potpuni poštanski šifrarnik. Ako ga sadrži, čuva ga u direktoriju paketa kako se podaci ne bi izgubili tijekom oporavka.
+- Sigurnosni stash ostaje lokalno dostupan naredbom `git stash list`; skripta ga ne briše niti automatski vraća jer može sadržavati djelomičnu staru objavu.
+- Neriješeni merge konflikti ili odbijanje stashiranja sigurno zaustavljaju postupak bez prepisivanja promjena.

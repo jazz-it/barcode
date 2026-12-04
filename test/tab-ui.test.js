@@ -89,3 +89,24 @@ test('mobilni stepper zadržava broj i naziv u jednom retku te svim tabovima daj
   assert.match(narrow, /\.stepper__item\s*\{[^}]*min-height:\s*48px[^}]*padding:\s*6px 2px 7px/s);
   assert.match(narrow, /\.stepper__number\s*\{[^}]*flex-basis:\s*21px/s);
 });
+
+test('mobilni round-out oblik koristi isti vodoravni radijus lijevo i desno', async () => {
+  const css = await styles();
+  const shapeStart = css.indexOf('@supports (clip-path: shape(');
+  const shapeEnd = css.indexOf('@media (prefers-reduced-motion', shapeStart);
+  const shape = css.slice(shapeStart, shapeEnd);
+
+  // Lijevi i desni donji luk moraju koristiti isti top-girth u osi X.
+  // Bottom-girth smije mijenjati samo dubinu (osu Y) donjeg spoja.
+  assert.match(shape, /curve to var\(--tab-top-girth\) calc\(100% - var\(--tab-bottom-girth\)\) with var\(--tab-top-girth\) 100%/);
+  assert.match(shape, /curve to 100% 100% with calc\(100% - var\(--tab-top-girth\)\) 100%/);
+  assert.doesNotMatch(shape, /curve to var\(--tab-bottom-girth\) calc\(100% - var\(--tab-bottom-girth\)\) with var\(--tab-bottom-girth\) 100%/);
+  assert.doesNotMatch(shape, /with calc\(100% - var\(--tab-bottom-girth\)\) 100%/);
+
+  // Gornji radijus ostaje simetričan i odvojen od mobilne dubine donjeg spoja.
+  assert.match(shape, /--tab-top-girth:\s*10px/);
+  assert.match(shape, /--tab-top-girth:\s*9px/);
+  const mobile = css.slice(css.indexOf('@media (max-width: 480px)'), shapeEnd);
+  assert.match(mobile, /--tab-bottom-girth:\s*clamp\(3px, 1vw, 4px\)/);
+  assert.match(mobile, /--tab-bottom-girth:\s*clamp\(2px, 0\.75vw, 3px\)/);
+});
