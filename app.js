@@ -1,17 +1,15 @@
 import {
   buildHub3ARecord,
-  findBankByIban,
-  normalizeIban,
+  getBankRecognition,
   normalizeSearch,
   PAYMENT_MODELS,
   validateAll,
-  validateCroatianIban,
   validateStepOne,
-  validateStepTwo,
-  validateStepThree
+  validateStepTwo
 } from './lib/validation.js';
-import { banks, postalPlaces, meta } from './data.js';
+import { banks, postalPlaces } from './data.js';
 import { PURPOSE_CODES as purposeCodes } from './data/purpose-codes.js';
+import { attachAutocomplete, filterAutocompleteOptions } from './autocomplete.js';
 
 const formElement = document.querySelector('#payment-form');
 const panels = [...document.querySelectorAll('[data-step-panel]')];
@@ -25,6 +23,7 @@ const rawToggle = document.querySelector('#toggle-raw');
 
 let currentStep = 0;
 let barcodeRecord = '';
+const autoFilledPostal = new Map();
 
 const value = (id) => document.getElementById(id).value;
 const setValue = (id, nextValue) => { document.getElementById(id).value = nextValue; };
@@ -49,18 +48,154 @@ function readForm() {
   };
 }
 
-function populateLists() {
-  const postalCodes = [...new Set(postalPlaces.map((item) => item.postalCode))].sort();
-  const cities = [...new Set(postalPlaces.map((item) => item.city))].sort((a, b) => a.localeCompare(b, 'hr'));
-  document.querySelector('#postal-codes').innerHTML = postalCodes.map((item) => `<option value="${escapeAttribute(item)}"></option>`).join('');
-  document.querySelector('#cities').innerHTML = cities.map((item) => `<option value="${escapeAttribute(item)}"></option>`).join('');
-  document.querySelector('#purpose-code-list').innerHTML = purposeCodes.map((item) => `<option value="${escapeAttribute(item)}"></option>`).join('');
-  document.querySelector('#model-list').innerHTML = PAYMENT_MODELS.map((item) => `<option value="${escapeAttribute(item.code)}" label="${escapeAttribute(item.label)}"></option>`).join('');
-  // HUB 3A koristi isključivo EUR; popis je lokalni, bez mrežnog poziva.
+function clearFieldError(id) {
+  const errorElement = document.querySelector(`[data-error-for="${id}"]`);
+  if (errorElement) errorElement.textContent = '';
+  document.getElementById(id)?.removeAttribute('aria-invalid');
 }
 
-function escapeAttribute(input) {
-  return String(input).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+function clearPostalErrors(prefix) {
+  clearFieldError(`${prefix}PostalCode`);
+  clearFieldError(`${prefix}City`);
+}
+
+function applyPostalSelection(prefix, place) {
+  setValue(`${prefix}PostalCode`, place.postalCode);
+  setValue(`${prefix}City`, place.city);
+  autoFilledPostal.set(`${prefix}PostalCode`, place.postalCode);
+  autoFilledPostal.set(`${prefix}City`, place.city);
+  clearPostalErrors(prefix);
+  clearGeneratedResult();
+}
+
+function updatePostalCounterpart(input) {
+  const id = input.id;
+  const prefix = id.startsWith('payer') ? 'payer' : 'recipient';
+  const isPostalCode = id.endsWith('PostalCode');
+  const otherId = `${prefix}${isPostalCode ? 'City' : 'PostalCode'}`;
+  const query = normalizeSearch(input.value);
+
+  // Korisnik sada ručno mijenja ovo polje; više ga ne tretiramo kao automatski ispunjeno.
+  autoFilledPostal.delete(id);
+  const previousAutoValue = autoFilledPostal.get(otherId);
+  if (previousAutoValue !== undefined && value(otherId) === previousAutoValue) {
+    setValue(otherId, '');
+  }
+  autoFilledPostal.delete(otherId);
+
+  if (!query) {
+    clearFieldError(otherId);
+    return;
+  }
+
+  const matches = postalPlaces.filter((item) => normalizeSearch(isPostalCode ? item.postalCode : item.city) === query);
+  if (matches.length === 1) {
+    const nextValue = isPostalCode ? matches[0].city : matches[0].postalCode;
+    setValue(otherId, nextValue);
+    autoFilledPostal.set(otherId, nextValue);
+  } else if (matches.length > 1) {
+    const counterpartValues = new Set(matches.map((item) => isPostalCode ? item.city : item.postalCode));
+    if (counterpartValues.size === 1) {
+      const nextValue = [...counterpartValues][0];
+      setValue(otherId, nextValue);
+      autoFilledPostal.set(otherId, nextValue);
+    } else {
+      const counterpartValue = value(otherId);
+      const exactMatch = matches.find((item) => normalizeSearch(isPostalCode ? item.city : item.postalCode) === normalizeSearch(counterpartValue));
+      if (exactMatch) autoFilledPostal.delete(otherId);
+    }
+  }
+
+  // Nepoznata mjesta ostaju ručno unosiva; ne briše se ručno upisan par.
+  clearFieldError(otherId);
+}
+
+function initAutocompletes() {
+  document.querySelectorAll('[data-autocomplete]').forEach((input) => {
+    const listbox = document.getElementById(input.getAttribute('aria-controls'));
+    const source = input.dataset.autocomplete;
+    const prefix = input.id.startsWith('payer') ? 'payer' : input.id.startsWith('recipient') ? 'recipient' : null;
+
+    const optionsFor = (query) => {
+      if (source === 'postal-code') {
+        return filterAutocompleteOptions(postalPlaces, query, (place) => `${place.postalCode} ${place.city}`, 8);
+      }
+      if (source === 'city') {
+        return filterAutocompleteOptions(postalPlaces, query, (place) => `${place.city} ${place.postalCode}`, 8);
+      }
+      if (source === 'purpose-code') {
+        return filterAutocompleteOptions(purposeCodes, query, (code) => code, 8);
+      }
+      return filterAutocompleteOptions(PAYMENT_MODELS, query, (model) => `${model.code} ${model.label}`, 8);
+    };
+
+    const labelFor = (option) => {
+      if (source === 'postal-code') return `${option.postalCode} — ${option.city}`;
+      if (source === 'city') return `${option.city} — ${option.postalCode}`;
+      return source === 'model' ? option.label : option;
+    };
+
+    attachAutocomplete(input, {
+      listbox,
+      getOptions: optionsFor,
+      getLabel: labelFor,
+      onSelect: (option) => {
+        if (source === 'postal-code' || source === 'city') {
+          applyPostalSelection(prefix, option);
+        } else if (source === 'purpose-code') {
+          input.value = option;
+          clearFieldError('purposeCode');
+          clearGeneratedResult();
+        } else {
+          input.value = option.code;
+          applyModelRules();
+          clearFieldError('model');
+          clearGeneratedResult();
+        }
+      }
+    });
+  });
+}
+
+function applyModelRules() {
+  const modelInput = document.querySelector('#model');
+  const referenceInput = document.querySelector('#reference');
+  const referenceHint = document.querySelector('#reference-hint');
+  const isHr99 = modelInput.value.toUpperCase() === 'HR99';
+  referenceInput.disabled = isHr99;
+  if (isHr99) {
+    referenceInput.value = '';
+    referenceHint.textContent = 'Model HR99 ne koristi poziv na broj.';
+    clearFieldError('reference');
+  } else {
+    referenceHint.textContent = 'Ako poziv ima više dijelova, odvojite ih crticom (-).';
+  }
+}
+
+function initializeTheme() {
+  const toggle = document.querySelector('#theme-toggle');
+  let theme = 'light';
+  try {
+    theme = localStorage.getItem('hub3a-theme') === 'dark' ? 'dark' : 'light';
+  } catch {
+    // Privatni način preglednika može onemogućiti localStorage; tema i dalje radi u memoriji.
+  }
+
+  const apply = () => {
+    document.documentElement.dataset.theme = theme;
+    toggle.setAttribute('aria-pressed', String(theme === 'dark'));
+    toggle.setAttribute('aria-label', theme === 'dark' ? 'Uključi svijetli način' : 'Uključi tamni način');
+    toggle.querySelector('.theme-toggle__icon').textContent = theme === 'dark' ? '☀' : '☾';
+    toggle.querySelector('.theme-toggle__label').textContent = theme === 'dark' ? 'Svijetli prikaz' : 'Tamni prikaz';
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#101923' : '#f6f7fb');
+  };
+
+  apply();
+  toggle.addEventListener('click', () => {
+    theme = theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('hub3a-theme', theme); } catch { /* Ne blokiraj promjenu teme. */ }
+    apply();
+  });
 }
 
 function clearErrors() {
@@ -115,46 +250,24 @@ function validateCurrentStep() {
   return true;
 }
 
-function updatePostalCounterpart(input) {
-  const id = input.id;
-  const prefix = id.startsWith('payer') ? 'payer' : 'recipient';
-  const isPostalCode = id.endsWith('PostalCode');
-  const otherId = `${prefix}${isPostalCode ? 'City' : 'PostalCode'}`;
-  const query = normalizeSearch(input.value);
-  if (!query) {
-    setValue(otherId, '');
-    const counterpartError = document.querySelector(`[data-error-for="${otherId}"]`);
-    if (counterpartError) counterpartError.textContent = '';
-    document.getElementById(otherId)?.removeAttribute('aria-invalid');
+function updateBankMatch() {
+  const recognition = getBankRecognition(value('iban'), banks);
+  const match = document.querySelector('#bank-match');
+  const text = document.querySelector('#bank-status-text');
+  if (recognition.status === 'empty') {
+    match.classList.add('is-hidden');
+    text.textContent = '';
     return;
   }
 
-  const matches = postalPlaces.filter((item) => normalizeSearch(isPostalCode ? item.postalCode : item.city) === query);
-  if (matches.length === 1) {
-    setValue(otherId, isPostalCode ? matches[0].city : matches[0].postalCode);
-  } else if (matches.length > 1 && !isPostalCode) {
-    const existing = value(otherId);
-    const matching = matches.find((item) => item.postalCode === existing);
-    setValue(otherId, matching ? matching.postalCode : '');
+  match.classList.remove('is-hidden');
+  match.dataset.status = recognition.status;
+  if (recognition.status === 'pending') {
+    text.textContent = `Prepoznata banka: unesite još ${recognition.remaining} ${recognition.remaining === 1 ? 'znak' : 'znakova'} IBAN-a.`;
+  } else if (recognition.status === 'recognized') {
+    text.textContent = `Prepoznata banka: ${recognition.bank.name} (VBDI ${recognition.bank.code}).`;
   } else {
-    setValue(otherId, '');
-  }
-  const counterpartError = document.querySelector(`[data-error-for="${otherId}"]`);
-  if (counterpartError) counterpartError.textContent = '';
-  document.getElementById(otherId)?.removeAttribute('aria-invalid');
-}
-
-function updateBankMatch() {
-  const iban = value('iban');
-  const valid = validateCroatianIban(iban).valid;
-  const bank = valid ? findBankByIban(normalizeIban(iban), banks) : null;
-  const match = document.querySelector('#bank-match');
-  const unknown = document.querySelector('#bank-unknown');
-  match.classList.toggle('is-hidden', !bank);
-  unknown.classList.toggle('is-hidden', !valid || Boolean(bank));
-  if (bank) {
-    document.querySelector('#bank-name').textContent = bank.name;
-    document.querySelector('#bank-code').textContent = `VBDI ${bank.code}`;
+    text.textContent = 'Prepoznata banka: banka nije prepoznata.';
   }
 }
 
@@ -174,7 +287,7 @@ function drawBarcode(record) {
   // HUB3A propisuje UTF-8 bajtove, ne UTF-16 kodne jedinice JavaScripta.
   const utf8Bytes = new TextEncoder().encode(record);
   const byteString = Array.from(utf8Bytes, (byte) => String.fromCharCode(byte)).join('');
-  const success = renderer.draw(byteString, canvas, 3, 4, window.devicePixelRatio || 1, 9);
+  const success = renderer.draw(byteString, canvas, 3, 4, 4, 9);
   if (success === false) {
     globalError.textContent = 'Zapis je predugačak za PDF417 barkod.';
     globalError.classList.remove('is-hidden');
@@ -254,22 +367,9 @@ function connectEvents() {
       if (errorElement) errorElement.textContent = '';
       input.removeAttribute('aria-invalid');
       if (input.id === 'model') {
-        document.querySelector('[data-error-for="reference"]').textContent = '';
-        document.querySelector('#reference').removeAttribute('aria-invalid');
-        const referenceInput = document.querySelector('#reference');
-        const referenceHint = document.querySelector('#reference-hint');
-        const isHr99 = input.value.toUpperCase() === 'HR99';
-        referenceInput.disabled = isHr99;
-        if (isHr99) {
-          referenceInput.value = '';
-          referenceHint.textContent = 'Model HR99 ne koristi poziv na broj.';
-          document.querySelector('[data-error-for="reference"]').textContent = '';
-          referenceInput.removeAttribute('aria-invalid');
-        } else {
-          referenceHint.textContent = 'Ako poziv ima više dijelova, odvojite ih crticom (-).';
-        }
-        document.querySelector('[data-error-for="model"]').textContent = '';
-        input.removeAttribute('aria-invalid');
+        applyModelRules();
+        clearFieldError('reference');
+        clearFieldError('model');
       } else if (input.id === 'reference') {
         document.querySelector('[data-error-for="reference"]').textContent = '';
         input.removeAttribute('aria-invalid');
@@ -320,6 +420,7 @@ function connectEvents() {
 
 function resetForm() {
   formElement.reset();
+  autoFilledPostal.clear();
   clearErrors();
   clearGeneratedResult();
   rawData.textContent = '';
@@ -333,15 +434,11 @@ function resetForm() {
 }
 
 function init() {
-  populateLists();
+  initAutocompletes();
+  initializeTheme();
   connectEvents();
   updateBankMatch();
-  document.querySelector('#data-notice').textContent = meta.postalPlaces.status === 'seed'
-    ? 'Lokalni poštanski šifrarnik trenutačno sadrži početni skup odredišta. Za potpuni šifrarnik Hrvatske pošte pokrenite postupak ažuriranja iz dokumentacije.'
-    : '';
-  if (!meta.postalPlaces.status || meta.postalPlaces.status !== 'seed') {
-    document.querySelector('#data-notice').classList.add('is-hidden');
-  }
+  showStep(0);
 }
 
 init();
