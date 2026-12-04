@@ -579,7 +579,7 @@ section { min-width: 0; }
   .theme-toggle__label { display: none; }
 
   .stepper { gap: 5px; margin-bottom: 0; }
-  .stepper__item { gap: 5px; min-width: 0; justify-content: center; padding: 8px 4px; border-radius: 10px; }
+  .stepper__item { gap: 5px; min-width: 0; justify-content: center; padding: 8px 8px; border-radius: 10px; }
   .stepper__item.is-current { border-radius: 10px 10px 0 0; }
   .section-heading > div:first-child { flex: 1 1 0; min-width: 0; }
   .section-heading .section-icon { flex: 0 0 46px; }
@@ -609,7 +609,7 @@ section { min-width: 0; }
 @media (max-width: 390px) {
   .app-shell { padding-right: 11px; padding-left: 11px; }
   .stepper { gap: 4px; }
-  .stepper__item { gap: 4px; padding: 8px 2px; }
+  .stepper__item { gap: 4px; padding: 8px 6px; }
   .stepper__item.is-current { border-radius: 10px 10px 0 0; }
   .stepper__number { width: 23px; height: 23px; flex-basis: 23px; }
   .stepper__text strong { font-size: .69rem; }
@@ -620,6 +620,13 @@ section { min-width: 0; }
   .page-footer .text-button { flex-basis: 100%; text-align: left; }
 }
 
+
+/*
+ * The active first/third tab joins the form at its outer edge. Square only
+ * the matching top corner so the tab and form read as one continuous card.
+ */
+.form-card.form-card--step-0 { border-top-left-radius: 0; }
+.form-card.form-card--step-2 { border-top-right-radius: 0; }
 
 /*
  * Round-out tab: cut the two lower corners into smooth curves so the active

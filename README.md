@@ -2,7 +2,7 @@
 
 Web-aplikacija za unos podataka platitelja, primatelja i plaćanja te generiranje PDF417 barkoda za hrvatski nalog za plaćanje HUB 3A.
 
-**Trenutačna verzija: 2.4.10.** Prvi korak s podacima o platitelju u cijelosti je neobvezan. Poštanski autocomplete koristi `brojPu` i `nazivPu` kao izričitu vezu između naselja i odredišnog ureda; naziv naselja nikada se ne koristi kao zamjenski naziv poštanskog ureda. Zasebni službeni popis poštanskih ureda primarni je izvor prijedloga poštanskog broja; eksplicitne veze `postalOffice` / `nazivPu` iz šifrarnika naselja služe kao dopuna za nedostajuće brojeve.
+**Trenutačna verzija: 2.4.11.** Prvi korak s podacima o platitelju u cijelosti je neobvezan. Poštanski autocomplete koristi `brojPu` i `nazivPu` kao izričitu vezu između naselja i odredišnog ureda; naziv naselja nikada se ne koristi kao zamjenski naziv poštanskog ureda. Zasebni službeni popis poštanskih ureda primarni je izvor prijedloga poštanskog broja; eksplicitne veze `postalOffice` / `nazivPu` iz šifrarnika naselja služe kao dopuna za nedostajuće brojeve.
 
 Projekt sadrži dvije inačice aplikacije:
 
@@ -472,3 +472,11 @@ Statička Pages inačica koristi standardne pregledničke tehnologije i lokalno 
 - Na preglednicima koji podržavaju CSS `shape()` aktivni tab dobiva zaobljene donje prijelaze pomoću `clip-path`, prema pristupu iz [Modern CSS Round-Out Tabs](https://blog.master.dev/modern-css-round-out-tabs/). Ostali preglednici dobivaju jednostavniji fallback sa zaobljenim gornjim kutovima.
 - Dimenzije, raspored stupaca, unutarnji razmaci i tipografija steppera ostaju nepromijenjeni; uklonjen je samo razmak između navigacije i kartice kako bi aktivni tab mogao dijeliti zajednički rub s karticom.
 - CSS je sinkroniziran između React/Vite i GitHub Pages inačice.
+
+
+## Izdanje 2.4.11 – završno spajanje aktivnog taba i mobilni razmaci
+
+- Kada je aktivan prvi korak („Platitelj”), gornji lijevi kut obrasca nema zaobljenje kako bi se spojio s lijevim donjim prijelazom aktivnog taba. Kada je aktivan treći korak („Plaćanje”), na isti se način uklanja samo gornje desno zaobljenje. Drugi korak zadržava oba gornja zaobljena kuta.
+- React inačica označava obrazac klasom `form-card--step-N` prema aktivnom koraku; statička inačica tu klasu ažurira pri svakoj navigaciji. Time se ne oslanja na `:has()` selektor za povezivanje taba i obrasca.
+- Na mobilnim zaslonima povećan je vodoravni unutarnji razmak stepper tabova na 8 px, odnosno 6 px na zaslonima do 390 px. Brojevi, visina tabova i veličina tipografije nisu mijenjani.
+- Izmjene su jednake u React/Vite i GitHub Pages inačici.

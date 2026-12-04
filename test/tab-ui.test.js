@@ -60,3 +60,26 @@ test('neaktivni tabovi zadržavaju postojeće boje i obrube', async () => {
   assert.match(css, /\.stepper__item\.is-complete\s*\{[^}]*background:\s*#f4fbf8/);
   assert.match(css, /\.stepper__item\.is-available\s*\{[^}]*background:\s*rgba\(255,255,255,\.9\)/);
 });
+
+test('kartica spaja gornji lijevi ili desni kut s odgovarajućim aktivnim tabom', async () => {
+  const css = await styles();
+  const react = await read('../src/App.jsx');
+  const pagesHtml = await read('../site/index.html');
+  const pagesApp = await read('../site/app.js');
+
+  assert.match(css, /\.form-card\.form-card--step-0\s*\{\s*border-top-left-radius:\s*0\s*;/);
+  assert.match(css, /\.form-card\.form-card--step-2\s*\{\s*border-top-right-radius:\s*0\s*;/);
+  assert.match(react, /className=\{`form-card form-card--step-\$\{step\}`\}/);
+  assert.match(pagesHtml, /<form class="form-card form-card--step-0" id="payment-form"/);
+  assert.match(pagesApp, /formElement\.classList\.remove\('form-card--step-0', 'form-card--step-1', 'form-card--step-2'\)/);
+  assert.match(pagesApp, /formElement\.classList\.add\(`form-card--step-\$\{currentStep\}`\)/);
+});
+
+test('mobilni stepper ima unutarnji horizontalni razmak, uključujući uske zaslone', async () => {
+  const css = await styles();
+  const mobile = css.slice(css.indexOf('@media (max-width: 700px)'), css.indexOf('@media (max-width: 390px)'));
+  const narrow = css.slice(css.indexOf('@media (max-width: 390px)'), css.indexOf('/*\n * The active first/third tab'));
+
+  assert.match(mobile, /\.stepper__item\s*\{[^}]*padding:\s*8px 8px/s);
+  assert.match(narrow, /\.stepper__item\s*\{[^}]*padding:\s*8px 6px/s);
+});

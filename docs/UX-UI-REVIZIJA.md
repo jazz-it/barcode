@@ -105,3 +105,11 @@ Na uskim zaslonima prvi podređeni `div` unutar `.section-heading` sada smije se
 Stepper je spojen s karticom obrasca. Aktivni gumb koristi `--surface` i `--card-border`, jednake vrijednosti kao sadržaj ispod njega. Za preglednike s podrškom za `clip-path: shape()` primijenjen je round-out oblik donjih kutova, s odvojenim rubnim i unutarnjim slojem pseudoelemenata. Za starije preglednike ostaje fallback s običnim zaobljenim gornjim kutovima. Ne mijenjaju se širine stupaca, dimenzije brojeva, padding ni veličine teksta.
 
 Izvor tehnike: [Master.dev – Modern CSS Round-Out Tabs](https://blog.master.dev/modern-css-round-out-tabs/). Podrška za `shape()` potvrđena je u aktualnoj dokumentaciji [MDN-a](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/basic-shape/shape); budući da starije verzije preglednika možda ne podržavaju funkciju, CSS provjerava mogućnost pomoću `@supports` i zadržava fallback.
+
+
+## Izdanje 2.4.11 – povezivanje vanjskih kutova i razmak tabova
+
+- Dodane su klase `form-card--step-0`, `form-card--step-1` i `form-card--step-2` koje prate aktivni korak u obje inačice aplikacije.
+- Za prvi korak uklanja se gornje lijevo zaobljenje obrasca, a za treći korak gornje desno. Drugi korak ne mijenja geometriju gornjih kutova.
+- Mobilni stepper dobiva veći vodoravni padding kako tekst i broj ne bi izgledali priljubljeno uz bočne rubove aktivnog taba.
+- Provjereno je da su React i statički CSS identični te da se klasa obrasca ažurira pri promjeni koraka.

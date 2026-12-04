@@ -488,7 +488,7 @@ function App() {
         ))}
       </nav>
 
-      <form className="form-card" onSubmit={handleGenerate} noValidate>
+      <form className={`form-card form-card--step-${step}`} onSubmit={handleGenerate} noValidate>
         {step === 0 && (
           <section aria-labelledby="payer-title">
             <div className="section-heading">
