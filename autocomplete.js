@@ -1,4 +1,8 @@
-import { filterAutocompleteOptions } from './lib/autocomplete.js';
+import {
+  buildPostalCityOptions,
+  buildPostalOfficeOptions,
+  filterAutocompleteOptions
+} from './lib/autocomplete.js';
 
 /**
  * Pristupačni autocomplete bez izvornog <datalist> elementa, čiji izgled nije
@@ -108,4 +112,4 @@ export function attachAutocomplete(input, {
   return { close, render };
 }
 
-export { filterAutocompleteOptions };
+export { buildPostalCityOptions, buildPostalOfficeOptions, filterAutocompleteOptions };
