@@ -6,10 +6,10 @@ import {
   validateAll,
   validateStepOne,
   validateStepTwo
-} from './lib/validation.js?v=2.4.16';
-import { banks, postalPlaces, postalOffices } from './data.js?v=2.4.16';
-import { PURPOSE_CODES as purposeCodes } from './data/purpose-codes.js?v=2.4.16';
-import { attachAutocomplete, buildPostalCityOptions, buildPostalOfficeOptions, filterAutocompleteOptions, filterPostalOfficeOptions } from './autocomplete.js?v=2.4.16';
+} from './lib/validation.js?v=2.4.19';
+import { banks, postalPlaces, postalOffices } from './data.js?v=2.4.19';
+import { PURPOSE_CODES as purposeCodes } from './data/purpose-codes.js?v=2.4.19';
+import { attachAutocomplete, buildPostalCityOptions, buildPostalOfficeOptions, filterAutocompleteOptions, filterPostalOfficeOptions } from './autocomplete.js?v=2.4.19';
 
 const postalOfficeOptions = buildPostalOfficeOptions(postalPlaces, postalOffices);
 const postalCityOptions = buildPostalCityOptions(postalPlaces, postalOffices);
