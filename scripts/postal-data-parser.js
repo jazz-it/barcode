@@ -102,7 +102,10 @@ export function extractPostalPlaces(parsed) {
           output.push({
             postalCode,
             city,
-            postalOffice: postalOffices[0] || city,
+            // Ne izvoditi naziv ureda iz naziva naselja. Ako XML ne sadrži
+            // nazivPu, ostavi ga praznim kako ga autocomplete ne bi pogrešno
+            // prikazao kao naziv poštanskog ureda (npr. Grdak umjesto Sokolovca).
+            ...(postalOffices[0] ? { postalOffice: postalOffices[0] } : {}),
             ...(counties[0] ? { county: counties[0] } : {})
           });
         }
@@ -124,7 +127,7 @@ export function extractPostalPlaces(parsed) {
       unique.set(key, {
         ...place,
         city: place.city.normalize('NFC'),
-        postalOffice: place.postalOffice.normalize('NFC'),
+        ...(place.postalOffice ? { postalOffice: place.postalOffice.normalize('NFC') } : {}),
         ...(place.county ? { county: place.county.normalize('NFC') } : {})
       });
     }

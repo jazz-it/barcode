@@ -84,3 +84,15 @@ Poštanski broj, mjesto, šifra namjene i model koriste prilagođene lokalne lis
 Naziv ureda izvodi se iz izričitog polja `nazivPu` u službenom skupu „Naselje i odredišni poštanski ured”, a ne iz naziva naselja. Za jedan poštanski broj grupiraju se zapisi i bira najčešći službeni naziv ureda. Zasebni popis poštanskih ureda nadopunjuje samo brojeve koji nedostaju u skupu naselja; ne smije nadjačati eksplicitnu vezu `brojPu` / `nazivPu`.
 
 Provjeren je primjer `48306`: Hrvatska pošta prikazuje ured „48306 SOKOLOVAC”, dok je „Grdak” jedno od naselja koja mu pripadaju. Zato se u polju poštanskog broja prikazuje „48306 — Sokolovac”, a u polju mjesta „Grdak — 48306”.
+
+
+## Poštanski autocomplete i kontrola potpunosti – izdanje 2.4.8
+
+- Poštanski broj i mjesto ostaju odvojeni pojmovi: prvo polje nudi odredišni poštanski ured, drugo stvarno naselje. Stari zapis naselja bez `postalOffice` ne smije se koristiti za stvaranje naziva ureda.
+- Kratki brojčani upiti od jedne ili dvije znamenke prikazuju do 50 rezultata kako traženi ured ne bi bio odsječen zbog preniskog ograničenja; dulji upiti prikazuju najviše 12 rezultata. Popis ostaje ograničen visinom i pomiče se unutar izbornika.
+- `install.sh` više ne objavljuje nepotpun indeks bez izričite razvojne opcije. Provjerava najmanje 500 ureda i kontrolne zapise `10000 — Zagreb` i `48306 — Sokolovac`. Ako kontrola ne prođe, objava se prekida prije sinkronizacije grana.
+
+
+## Izdanje 2.4.9 – pouzdanost testova instalacije
+
+Testovi integracije `install.sh` više ne ovise o lokalnom stanju poštanskog šifrarnika u paketu. Svaki scenarij priprema vlastite testne podatke. Tekstualne usporedbe normaliziraju ANSI escape sekvence kako bi rezultati bili jednaki u obojenom i neobojenom terminalu.

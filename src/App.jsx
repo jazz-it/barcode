@@ -198,7 +198,12 @@ function PostalPair({ prefix, postalCode, city, errors, onChange, onSelectPlace 
         options={postalOfficeOptions}
         getOptionSearchText={(place) => place.postalCode}
         getOptionExactText={(place) => place.postalCode}
-        filterOptions={(available, query, _getSearchText, max) => filterPostalOfficeOptions(available, query, max)}
+        limit={50}
+        filterOptions={(available, query, _getSearchText, max) => {
+          const digits = String(query ?? '').replace(/\D/g, '');
+          const resultLimit = digits.length > 0 && digits.length <= 2 ? 50 : 12;
+          return filterPostalOfficeOptions(available, query, Math.min(max, resultLimit));
+        }}
         getOptionLabel={(place) => `${place.postalCode} — ${place.postalOffice}`}
         onChange={(value) => onChange(`${prefix}PostalCode`, value)}
         onSelect={(place) => onSelectPlace(prefix, place)}

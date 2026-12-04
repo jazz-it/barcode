@@ -4,15 +4,18 @@
  * 1. sva naselja i pripadajuće odredišne poštanske urede;
  * 2. samostalni popis poštanskih ureda.
  *
- * Bez argumenata preuzima oba XML-a. Za rad bez izravnog pristupa internetu
- * moguće je navesti obje lokalne datoteke:
- * npm run postal:refresh -- ./mjestaRh.xml ./postanskiUredi.xml
+ * Primarni XML „Naselje i odredišni poštanski ured” sadrži brojPu i nazivPu,
+ * pa je sam dovoljan za puni autocomplete po poštanskom broju.
+ * Zasebni XML „Poštanski ured” je dopunski i uvoz mu nije obvezan:
+ * npm run postal:refresh -- ./mjestaRh.xml [./postanskiUredi.xml]
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { XMLParser } from 'fast-xml-parser';
 import { extractPostalOffices, extractPostalPlaces, normalizeXmlKey } from './postal-data-parser.js';
+import { buildPostalOfficeOptions } from '../src/lib/autocomplete.js';
+import { normalizeSearch } from '../src/lib/validation.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA_DIR = path.join(ROOT, 'src/data');
@@ -22,7 +25,8 @@ const META_OUTPUT = path.join(DATA_DIR, 'data-meta.json');
 const PLACES_URL = 'https://www.posta.hr/mjestaRh.aspx?vrsta=xml';
 const OFFICES_URL = 'https://www.posta.hr/postanskiurediRh_rv.aspx?vrsta=xml';
 const MIN_PLACES = 1000;
-const MIN_OFFICES = 500;
+const MIN_OFFICE_INDEX = 500;
+const MIN_OFFICE_DIRECTORY = 500;
 
 function parseArguments() {
   const positional = [];
@@ -76,6 +80,15 @@ async function readOrFetch(inputPath, sourceUrl, label) {
   return xml;
 }
 
+async function readOptionalOrFetch(inputPath, sourceUrl, label) {
+  try {
+    return await readOrFetch(inputPath, sourceUrl, label);
+  } catch (error) {
+    console.warn(`${label}: dopunski izvor nije dostupan; nastavljam bez njega. ${error.message}`);
+    return '';
+  }
+}
+
 function parseXml(xml, label) {
   if (!xml.trim().startsWith('<')) throw new Error(`${label}: ulaz nije XML dokument.`);
   return new XMLParser({
@@ -107,17 +120,14 @@ async function writeTemporary(filePath, value) {
 
 try {
   const inputs = parseArguments();
-  const [placesXml, officesXml] = await Promise.all([
-    readOrFetch(inputs.places, PLACES_URL, 'Naselja'),
-    readOrFetch(inputs.offices, OFFICES_URL, 'Poštanski uredi')
-  ]);
-
-  const placesParsed = parseXml(placesXml, 'XML naselja');
-  const officesParsed = parseXml(officesXml, 'XML poštanskih ureda');
+  // Prvi XML je obvezan jer sadrži eksplicitnu vezu naselje -> odredišni ured.
+  const placesXml = await readOrFetch(inputs.places, PLACES_URL, 'Naselja i odredišni uredi');
+  const placesParsed = parseXml(placesXml, 'XML naselja i odredišnih ureda');
   const places = extractPostalPlaces(placesParsed);
-  const offices = extractPostalOffices(officesParsed);
   const placeCodes = new Set(places.map((place) => place.postalCode));
-  const officeCodes = new Set(offices.map((office) => office.postalCode));
+  const placeCodesWithOfficeName = new Set(
+    places.filter((place) => place.postalOffice).map((place) => place.postalCode)
+  );
 
   if (places.length < MIN_PLACES || placeCodes.size < 100) {
     throw new Error(
@@ -125,10 +135,54 @@ try {
       `očekuje se najmanje ${MIN_PLACES} parova. Prepoznati XML ključevi: ${listKeys(placesParsed)}`
     );
   }
-  if (offices.length < MIN_OFFICES || officeCodes.size < MIN_OFFICES) {
+
+  // Zasebni imenik stvarnih poštanskih ureda je samo dopunski. Ako njegov XML
+  // ne radi ili mu se struktura promijeni, primarni XML i dalje može izgraditi
+  // ispravan indeks zahvaljujući poljima brojPu/nazivPu.
+  const existingOffices = JSON.parse(await fs.readFile(OFFICES_OUTPUT, 'utf8'));
+  let offices = existingOffices;
+  let importedOfficeDirectory = false;
+  const officesXml = await readOptionalOrFetch(inputs.offices, OFFICES_URL, 'Dopunski imenik poštanskih ureda');
+
+  if (officesXml) {
+    try {
+      const officesParsed = parseXml(officesXml, 'XML poštanskih ureda');
+      const parsedOffices = extractPostalOffices(officesParsed);
+      const parsedOfficeCodes = new Set(parsedOffices.map((office) => office.postalCode));
+      if (parsedOffices.length >= MIN_OFFICE_DIRECTORY && parsedOfficeCodes.size >= MIN_OFFICE_DIRECTORY) {
+        offices = parsedOffices;
+        importedOfficeDirectory = true;
+        console.log(`Dopunski imenik: ${offices.length} ureda, ${parsedOfficeCodes.size} brojeva.`);
+      } else {
+        console.warn(
+          `Dopunski XML nije dao dovoljno zapisa (${parsedOffices.length} ureda / ` +
+          `${parsedOfficeCodes.size} brojeva); zadržavam postojeći dopunski imenik.`
+        );
+        console.warn(`Prepoznati XML ključevi: ${listKeys(officesParsed)}`);
+      }
+    } catch (error) {
+      console.warn(`Dopunski XML nije moguće iskoristiti; zadržavam postojeći imenik. ${error.message}`);
+    }
+  }
+
+  const officeIndex = buildPostalOfficeOptions(places, offices);
+  const requiredOfficeReferences = [
+    { postalCode: '10000', postalOffice: 'Zagreb' },
+    { postalCode: '48306', postalOffice: 'Sokolovac' }
+  ];
+  const missingOfficeReferences = requiredOfficeReferences.filter((expected) => !officeIndex.some((office) => (
+    office.postalCode === expected.postalCode
+    && normalizeSearch(office.postalOffice) === normalizeSearch(expected.postalOffice)
+  )));
+
+  if (officeIndex.length < MIN_OFFICE_INDEX || missingOfficeReferences.length) {
     throw new Error(
-      `XML poštanskih ureda: pronađeno ${offices.length} ureda i ${officeCodes.size} različitih brojeva; ` +
-      `očekuje se najmanje ${MIN_OFFICES}. Prepoznati XML ključevi: ${listKeys(officesParsed)}`
+      `Primarni XML dao je ${placeCodesWithOfficeName.size} različitih poštanskih brojeva ` +
+      `s izričitim nazivom odredišnog ureda, a kombinirani autocomplete indeks sadrži ` +
+      `${officeIndex.length} ureda. Očekuje se najmanje ${MIN_OFFICE_INDEX}. ` +
+      (missingOfficeReferences.length ? `Nedostaju kontrolni uredi: ${missingOfficeReferences.map((item) => `${item.postalCode} — ${item.postalOffice}`).join(', ')}. ` : '') +
+      `Prepoznati XML ključevi: ${listKeys(placesParsed)}. ` +
+      'Datoteke nisu zamijenjene.'
     );
   }
 
@@ -141,20 +195,30 @@ try {
       importedAt,
       records: places.length,
       postalCodes: placeCodes.size,
+      destinationOffices: placeCodesWithOfficeName.size,
       source: 'Hrvatska pošta – Naselje i odredišni poštanski ured',
       sourceUrl: PLACES_URL,
-      note: 'Svaki zapis povezuje naselje s pripadajućim odredišnim poštanskim uredom.'
-    },
-    postalOffices: {
+      note: 'Primarni izvor; svaki zapis povezuje naselje s pripadajućim odredišnim uredom putem brojPu/nazivPu.'
+    }
+  };
+
+  if (importedOfficeDirectory) {
+    const officeCodes = new Set(offices.map((office) => office.postalCode));
+    nextMeta.postalOffices = {
       status: 'full',
       importedAt,
       records: offices.length,
       postalCodes: officeCodes.size,
       source: 'Hrvatska pošta – Poštanski ured',
       sourceUrl: OFFICES_URL,
-      note: 'Samostalni službeni popis poštanskih ureda koristi se za autocomplete po poštanskom broju.'
-    }
-  };
+      note: 'Dopunski imenik fizičkih poštanskih ureda.'
+    };
+  } else {
+    nextMeta.postalOffices = {
+      ...(meta.postalOffices ?? {}),
+      note: 'Dopunski imenik nije osvježen; primarni autocomplete indeks izveden je iz polja brojPu/nazivPu.'
+    };
+  }
 
   await fs.mkdir(DATA_DIR, { recursive: true });
   const tempFiles = await Promise.all([
@@ -163,14 +227,18 @@ try {
     writeTemporary(META_OUTPUT, nextMeta)
   ]);
 
-  // Datoteke se zamjenjuju tek nakon što su oba XML-a uspješno parsirana i provjerena.
+  // Datoteke se zamjenjuju tek nakon što je primarni XML provjeren i stvarni
+  // indeks sadrži dovoljan broj jedinstvenih poštanskih ureda.
   await fs.rename(tempFiles[0], PLACES_OUTPUT);
   await fs.rename(tempFiles[1], OFFICES_OUTPUT);
   await fs.rename(tempFiles[2], META_OUTPUT);
 
   console.log(`Naselja: ${places.length} zapisa, ${placeCodes.size} poštanskih brojeva.`);
-  console.log(`Poštanski uredi: ${offices.length} zapisa, ${officeCodes.size} poštanskih brojeva.`);
-  console.log('Oba lokalna šifrarnika uspješno su ažurirana.');
+  console.log(`Naselja s izričitim nazivom odredišnog ureda: ${placeCodesWithOfficeName.size} brojeva.`);
+  console.log(`Autocomplete indeks: ${officeIndex.length} različitih odredišnih ureda.`);
+  console.log(importedOfficeDirectory
+    ? 'Primarni i dopunski šifrarnik uspješno su ažurirani.'
+    : 'Primarni šifrarnik uspješno je ažuriran; postojeći dopunski imenik je zadržan.');
   console.log('Sljedeći korak: npm run pages:sync, zatim npm test i npm run build.');
 } catch (error) {
   console.error(`Ažuriranje nije uspjelo: ${error.message}`);

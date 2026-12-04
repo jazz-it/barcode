@@ -43,7 +43,7 @@ test('statički autocomplete izvozi i koristi zasebne popise poštanskih ureda i
   const app = await read('../site/app.js');
   assert.match(app, /buildPostalOfficeOptions\(postalPlaces, postalOffices\)/);
   assert.match(app, /buildPostalCityOptions\(postalPlaces, postalOffices\)/);
-  assert.match(app, /filterPostalOfficeOptions\(postalOfficeOptions, query, 8\)/);
+  assert.match(app, /filterPostalOfficeOptions\(postalOfficeOptions, query, digits.length > 0 && digits.length <= 2 \? 50 : 12\)/);
   assert.match(app, /postalValidationPlaces = \[...postalPlaces, ...postalOffices\]/);
   const dataModule = await read('../site/data.js');
   assert.match(dataModule, /export const postalOffices =/);
@@ -136,4 +136,11 @@ test('sve relativne ES module putanje statičke objave postoje', async () => {
 
 test('instalacijska skripta prolazi Bash provjeru sintakse', () => {
   execFileSync('bash', ['-n', new URL('../install.sh', import.meta.url).pathname]);
+});
+
+test('React i GitHub Pages prikazuju do 50 prijedloga za kratki poštanski upit', async () => {
+  const react = await readFile(resolve(ROOT, 'src/App.jsx'), 'utf8');
+  const pages = await readFile(resolve(ROOT, 'site/app.js'), 'utf8');
+  assert.match(react, /limit=\{50\}[\s\S]{0,240}filterPostalOfficeOptions/);
+  assert.match(pages, /filterPostalOfficeOptions\(postalOfficeOptions, query, digits.length > 0 && digits.length <= 2 \? 50 : 12\)/);
 });

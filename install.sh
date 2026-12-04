@@ -31,7 +31,7 @@ reset, clean ni prisilni push.
 
 Opcije:
   --yes                          automatski potvrđuje sve upite
-  --allow-incomplete-postal-data dopušta objavu nepotpunog lokalnog šifrarnika
+  --allow-incomplete-postal-data izričito zaobilazi provjeru potpunog poštanskog indeksa (samo razvojno)
   -h, --help                     prikazuje ovu pomoć
 HELP
 }
@@ -202,6 +202,17 @@ echo "Git repozitorij: $REPO_ROOT"
 echo "Početna grana:   $ORIGINAL_BRANCH"
 echo
 
+# Vite je potreban za provjeru React produkcijske izgradnje.
+if [[ ! -x "$SCRIPT_DIR/node_modules/.bin/vite" ]]; then
+  echo "Vite nije instaliran u direktoriju paketa: $SCRIPT_DIR"
+  if confirm "Pokrenuti 'npm install --include=dev' u direktoriju paketa?"; then
+    (cd "$SCRIPT_DIR" && npm install --include=dev)
+  else
+    echo "Instalirajte razvojne ovisnosti naredbom 'npm install --include=dev' i ponovite postupak." >&2
+    exit 1
+  fi
+fi
+
 # Prvo sinkroniziraj main kako bi se mogao sačuvati eventualno potpuniji šifrarnik
 # koji je korisnik već ranije uvezao i pohranio u razvojnom repozitoriju.
 echo "[1/6] Dohvat i sinkronizacija razvojne grane main..."
@@ -226,9 +237,13 @@ const [root, fileName, metaKey] = process.argv.slice(2);
 let records = [];
 let meta = {};
 try { records = JSON.parse(fs.readFileSync(path.join(root, 'src/data', fileName), 'utf8')); } catch {}
-try { meta = JSON.parse(fs.readFileSync(path.join(root, 'src/data/data-meta.json'), 'utf8')); } catch {}
+try { meta = JSON.parse(fs.readFileSync(path.join(root, 'src/data', 'data-meta.json'), 'utf8')); } catch {}
 const dataset = meta[metaKey] || {};
-console.log(`${Array.isArray(records) ? records.length : 0}\t${dataset.status || 'unknown'}\t${dataset.importedAt || ''}`);
+const explicitOfficeCodes = new Set((Array.isArray(records) ? records : [])
+  .filter((record) => String(record?.postalOffice || record?.nazivPu || '').trim())
+  .map((record) => String(record?.postalCode || record?.brojPu || '').trim())
+  .filter((code) => /^\d{5}$/.test(code)));
+console.log(`${Array.isArray(records) ? records.length : 0}\t${dataset.status || 'unknown'}\t${dataset.importedAt || ''}\t${explicitOfficeCodes.size}`);
 NODE
 }
 
@@ -237,25 +252,33 @@ preserve_full_dataset_from_main() {
   local meta_key="$2"
   local label="$3"
   local minimum="$4"
-  local source_count source_status source_date main_count main_status main_date use_main=0
+  local source_count source_status source_date source_office_codes
+  local main_count main_status main_date main_office_codes use_main=0
 
-  IFS=$'\t' read -r source_count source_status source_date <<< "$(read_dataset_info "$SCRIPT_DIR" "$file_name" "$meta_key")"
-  IFS=$'\t' read -r main_count main_status main_date <<< "$(read_dataset_info "$REPO_ROOT" "$file_name" "$meta_key")"
+  IFS=$'\t' read -r source_count source_status source_date source_office_codes <<< "$(read_dataset_info "$SCRIPT_DIR" "$file_name" "$meta_key")"
+  IFS=$'\t' read -r main_count main_status main_date main_office_codes <<< "$(read_dataset_info "$REPO_ROOT" "$file_name" "$meta_key")"
   source_count="${source_count:-0}"
   main_count="${main_count:-0}"
+  source_office_codes="${source_office_codes:-0}"
+  main_office_codes="${main_office_codes:-0}"
 
-  # Zadrži potvrđeni i potpuniji izvor s main; status alone nije dovoljan ako
-  # datoteka ima premalo zapisa ili je metapodatak pogrešno označen.
+  # Stariji šifrarnik na main može imati više naselja, ali samo postalCode + city.
+  # Noviji primarni XML sadržava i izričiti naziv odredišnog ureda (postalOffice).
+  # Kvalitetnija veza s uredom ima prednost pred malom razlikom u broju redaka.
   if [[ "$main_status" == "full" ]] && ((main_count >= minimum)); then
-    if [[ "$source_status" != "full" ]] \
-      || ((main_count > source_count)) \
-      || { ((main_count == source_count)) && [[ "$main_date" > "$source_date" ]]; }; then
+    if [[ "$file_name" == "postal-places.json" ]] \
+      && ((source_office_codes > main_office_codes)); then
+      use_main=0
+    elif [[ "$source_status" != "full" ]] \
+      || ((main_office_codes > source_office_codes)) \
+      || { ((main_office_codes == source_office_codes)) && ((main_count > source_count)); } \
+      || { ((main_office_codes == source_office_codes)) && ((main_count == source_count)) && [[ "$main_date" > "$source_date" ]]; }; then
       use_main=1
     fi
   fi
 
   if ((use_main == 1)); then
-    echo "Pronađen je potpuniji ili noviji šifrarnik '$label' na main: $main_count zapisa."
+    echo "Pronađen je potpuniji šifrarnik '$label' na main: $main_count zapisa (izričita mapiranja ureda: $main_office_codes)."
     cp -f "$REPO_ROOT/src/data/$file_name" "$SCRIPT_DIR/src/data/$file_name"
     # Prenosi se samo metapodatak konkretnog skupa, ne cijeli data-meta.json.
     node --input-type=commonjs - "$SCRIPT_DIR/src/data/data-meta.json" "$REPO_ROOT/src/data/data-meta.json" "$meta_key" <<'NODE'
@@ -278,49 +301,84 @@ IFS=$'\t' read -r SOURCE_OFFICES_COUNT SOURCE_OFFICES_STATUS _ <<< "$(read_datas
 SOURCE_PLACES_COUNT="${SOURCE_PLACES_COUNT:-0}"
 SOURCE_OFFICES_COUNT="${SOURCE_OFFICES_COUNT:-0}"
 
-# Provjera cjelovitosti obaju lokalnih šifrarnika prije objave.
+# Provjera stvarnog indeksa koji autocomplete koristi za polje poštanskog broja.
+# Broj redaka u šifrarniku naselja nije dovoljan: stariji zapisi mogu imati
+# samo postalCode + city, bez naziva odredišnog ureda. U tom slučaju treba osvježiti primarni XML naselja.
+read_postal_office_index_count() {
+  (cd "$SCRIPT_DIR" && node scripts/check-postal-index.mjs --count-only)
+}
+
+check_postal_index_for_release() {
+  (cd "$SCRIPT_DIR" && node scripts/check-postal-index.mjs --release-check >/dev/null 2>&1)
+}
+
+report_postal_index_status() {
+  (cd "$SCRIPT_DIR" && node scripts/check-postal-index.mjs --release-check) || true
+}
+
 echo
 printf 'Šifrarnik naselja:         %s zapisa (status: %s)\n' "$SOURCE_PLACES_COUNT" "$SOURCE_PLACES_STATUS"
 printf 'Šifrarnik poštanskih ureda: %s zapisa (status: %s)\n' "$SOURCE_OFFICES_COUNT" "$SOURCE_OFFICES_STATUS"
-POSTAL_DATA_INCOMPLETE=0
-if [[ ! "$SOURCE_PLACES_COUNT" =~ ^[0-9]+$ ]] || ((SOURCE_PLACES_COUNT < 1000)) || [[ "$SOURCE_PLACES_STATUS" != "full" ]]; then
-  echo "UPOZORENJE: šifrarnik naselja nije potvrđen kao potpun. Pokrenite 'npm run postal:refresh'." >&2
-  POSTAL_DATA_INCOMPLETE=1
-fi
-if [[ ! "$SOURCE_OFFICES_COUNT" =~ ^[0-9]+$ ]] || ((SOURCE_OFFICES_COUNT < 500)) || [[ "$SOURCE_OFFICES_STATUS" != "full" ]]; then
-  if [[ "$SOURCE_PLACES_STATUS" == "full" ]] && ((SOURCE_PLACES_COUNT >= 1000)); then
-    echo "Napomena: dopunski popis poštanskih ureda nije potpun ($SOURCE_OFFICES_COUNT zapisa)." >&2
-    echo "Potpun šifrarnik naselja već sadrži broj i naziv odredišnog ureda (brojPu/nazivPu)," >&2
-    echo "pa će autocomplete poštanskih brojeva i dalje koristiti sve te urede." >&2
-    echo "Za dodatne podatke o uredima možete naknadno pokrenuti 'npm run postal:refresh'." >&2
-  else
-    echo "UPOZORENJE: samostalni šifrarnik poštanskih ureda nije potvrđen kao potpun." >&2
-    echo "Preporučuje se uvoz oba službena XML skupa Hrvatske pošte naredbom 'npm run postal:refresh'." >&2
+POSTAL_OFFICE_INDEX_COUNT="$(read_postal_office_index_count)"
+printf 'Stvarni broj prijedloga poštanskih ureda: %s\n' "$POSTAL_OFFICE_INDEX_COUNT"
+if ! check_postal_index_for_release; then
+  report_postal_index_status
+  echo >&2
+  echo "UPOZORENJE: poštanski indeks nije potpun ili nema obvezne kontrolne zapise (trenutačno ${POSTAL_OFFICE_INDEX_COUNT:-0} ureda)." >&2
+  echo "Najčešći uzrok je stariji šifrarnik naselja bez polja postalOffice/nazivPu uz početni popis ureda." >&2
+  echo "Primarni XML 'Naselje i odredišni poštanski ured' sadrži brojPu i nazivPu te je dovoljan za puni autocomplete." >&2
+  echo "Zasebni XML 'Poštanski ured' koristi se samo kao dopunski izvor." >&2
+
+  if [[ ! -d "$SCRIPT_DIR/node_modules/fast-xml-parser" ]]; then
+    echo "Za uvoz službenih XML datoteka potreban je fast-xml-parser."
+    if confirm "Instalirati razvojne ovisnosti prije osvježavanja šifrarnika?"; then
+      (cd "$SCRIPT_DIR" && npm install --include=dev)
+    fi
+  fi
+
+  if [[ -d "$SCRIPT_DIR/node_modules/fast-xml-parser" ]] \
+    && confirm "Sada pokrenuti 'npm run postal:refresh' i osvježiti primarni XML (uz opcionalni dopunski imenik)?"; then
+    (cd "$SCRIPT_DIR" && npm run postal:refresh)
+    POSTAL_OFFICE_INDEX_COUNT="$(read_postal_office_index_count)"
+    printf 'Broj prijedloga nakon osvježavanja: %s\n' "$POSTAL_OFFICE_INDEX_COUNT"
+  fi
+
+  if ! check_postal_index_for_release; then
+    report_postal_index_status
     POSTAL_DATA_INCOMPLETE=1
   fi
 fi
+
+# Osvježavanje zamjenjuje primarni šifrarnik naselja tek nakon provjere stvarnog
+# indeksa; konačni status ponovno čitamo nakon pokušaja uvoza XML-a.
+IFS=$'\t' read -r SOURCE_PLACES_COUNT SOURCE_PLACES_STATUS _ <<< "$(read_dataset_info "$SCRIPT_DIR" "postal-places.json" "postalPlaces")"
+IFS=$'\t' read -r SOURCE_OFFICES_COUNT SOURCE_OFFICES_STATUS _ <<< "$(read_dataset_info "$SCRIPT_DIR" "postal-offices.json" "postalOffices")"
+SOURCE_PLACES_COUNT="${SOURCE_PLACES_COUNT:-0}"
+SOURCE_OFFICES_COUNT="${SOURCE_OFFICES_COUNT:-0}"
+
+POSTAL_DATA_INCOMPLETE=0
+if [[ ! "$SOURCE_PLACES_COUNT" =~ ^[0-9]+$ ]] || ((SOURCE_PLACES_COUNT < 1000)) || [[ "$SOURCE_PLACES_STATUS" != "full" ]]; then
+  echo "UPOZORENJE: šifrarnik naselja nije potvrđen kao potpun." >&2
+  POSTAL_DATA_INCOMPLETE=1
+fi
+if ! check_postal_index_for_release; then
+  POSTAL_DATA_INCOMPLETE=1
+fi
+
 if ((POSTAL_DATA_INCOMPLETE == 1)); then
   if ((ALLOW_INCOMPLETE_POSTAL == 0)); then
-    if ! confirm "Želite li ipak nastaviti s nepotpunim šifrarnicima?"; then
-      echo "Objava je otkazana." >&2
-      exit 1
-    fi
+    report_postal_index_status
+    echo "Pogreška: objava je zaustavljena jer poštanski autocomplete nema potpun i provjeren indeks." >&2
+    echo "Nije dovoljno imati velik popis naselja: moraju postojati stvarni nazivi ureda te kontrolni zapisi 10000 — Zagreb i 48306 — Sokolovac." >&2
+    echo "Osvježite podatke naredbom 'npm run postal:refresh', provjerite 'npm run postal:check' i ponovno pokrenite install.sh." >&2
+    echo "Nijedna Git grana nije sinkronizirana ni pushana." >&2
+    exit 1
   else
-    echo "Nastavljam zbog opcije --allow-incomplete-postal-data." >&2
+    echo "UPOZORENJE: nastavljam s nepotpunim indeksom samo zbog izričite opcije --allow-incomplete-postal-data." >&2
   fi
 fi
 
-# Ovisnosti se instaliraju samo u direktoriju paketa, ne u gh-pages.
-if [[ ! -x "$SCRIPT_DIR/node_modules/.bin/vite" ]]; then
-  echo
-  echo "Vite nije instaliran u direktoriju paketa: $SCRIPT_DIR"
-  if confirm "Pokrenuti 'npm install --include=dev' u direktoriju paketa?"; then
-    (cd "$SCRIPT_DIR" && npm install --include=dev)
-  else
-    echo "Instalirajte ovisnosti naredbom 'npm install --include=dev' i ponovite postupak." >&2
-    exit 1
-  fi
-fi
+# Ovisnosti su provjerene prije uvoza; gh-pages ne treba node_modules.
 
 # Sinkronizacija i provjere nad konačnim podacima izvode se prije commita.
 echo

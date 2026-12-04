@@ -14,7 +14,8 @@ export function attachAutocomplete(input, {
   getOptions,
   getLabel,
   onSelect,
-  limit = 8
+  limit = 8,
+  getLimit
 }) {
   const root = input.closest('.autocomplete-field');
   let visibleOptions = [];
@@ -42,7 +43,8 @@ export function attachAutocomplete(input, {
   };
 
   const render = () => {
-    visibleOptions = getOptions(input.value).slice(0, limit);
+    const visibleLimit = typeof getLimit === 'function' ? getLimit(input.value) : limit;
+    visibleOptions = getOptions(input.value).slice(0, visibleLimit);
     listbox.replaceChildren();
     activeIndex = -1;
 

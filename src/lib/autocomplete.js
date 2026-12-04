@@ -36,14 +36,14 @@ export function filterAutocompleteOptions(
 }
 
 function officeFields(record) {
-  const postalCode = String(record?.postalCode ?? record?.code ?? '').trim();
+  const postalCode = String(record?.postalCode || record?.brojPu || record?.code || '').trim();
   // Naziv poštanskog ureda mora doći iz izričitog polja `postalOffice` /
   // `nazivPu`. Nikada ga ne izvodimo iz naziva naselja (`city`): naselje poput
   // Grdaka može imati broj 48306, ali odredišni ured za taj broj je Sokolovac.
   const postalOffice = String(
-    record?.postalOffice ?? record?.officeName ?? record?.office ?? record?.name ?? ''
+    record?.postalOffice || record?.nazivPu || record?.officeName || record?.office || ''
   ).trim();
-  const city = String(record?.city ?? record?.locality ?? record?.place ?? '').trim();
+  const city = String(record?.city || record?.naselje || record?.locality || record?.place || '').trim();
   return { postalCode, postalOffice, city };
 }
 
@@ -70,27 +70,28 @@ function addOfficeCandidate(groups, record) {
 /**
  * Izgrađuje popis odredišnih poštanskih ureda.
  *
- * Primarni izvor je skup „Naselje i odredišni poštanski ured”: `brojPu` i
- * `nazivPu` izričito povezuju svako naselje s njegovim odredišnim uredom.
- * Iz tog skupa naziv se određuje većinskim glasom za isti poštanski broj.
+ * Zasebni službeni skup „Poštanski ured” (`postalOffices`) kanonski je izvor
+ * naziva fizičkih ureda. Primarni skup „Naselje i odredišni poštanski ured”
+ * (`postalPlaces`) dopunjava brojeve koji nedostaju, ali samo kada zapis
+ * izričito sadrži `postalOffice` / `nazivPu`.
  *
- * Zasebni popis „Poštanski ured” služi samo kao dopuna za brojeve koji u skupu
- * naselja nedostaju. Ne smije nadjačati izričito mapiranje `nazivPu` jer bi
- * pogrešno parsiran naziv naselja mogao zamijeniti naziv poštanskog ureda.
- * Primjer: Grdak je naselje koje pripada uredu 48306 Sokolovac; nije naziv
- * poštanskog ureda.
+ * Nikada se ne koristi naziv naselja kao zamjena za naziv poštanskog ureda.
+ * Primjer: Grdak je naselje koje pripada uredu 48306 Sokolovac; nije naziv ureda.
+ * Stariji zapisi koji sadrže samo `postalCode` + `city` ne mogu stvoriti
+ * prijedlog ureda; zato provjera i osvježavanje moraju osigurati potpun imenik.
  */
 export function buildPostalOfficeOptions(places = [], officialOffices = []) {
   const groups = new Map();
 
-  for (const record of places) addOfficeCandidate(groups, record);
+  // Službeni popis fizičkih ureda je kanonski izvor kad sadrži određeni broj.
+  for (const record of officialOffices) addOfficeCandidate(groups, record);
 
-  // Dopunski direktorij koristi se samo za kodove bez izričitog mapiranja
-  // u skupu naselja. Ako isti broj postoji u oba skupa, `nazivPu` ima prednost.
-  for (const record of officialOffices) {
+  // Primarni skup naselja dopunjava samo brojeve koji nedostaju, koristeći
+  // eksplicitnu vezu brojPu/nazivPu, nikada naziv samog naselja.
+  for (const record of places) {
     const normalized = officeFields(record);
     if (!/^\d{5}$/.test(normalized.postalCode) || !normalized.postalOffice) continue;
-    if (groups.has(normalized.postalCode) && groups.get(normalized.postalCode).size > 0) continue;
+    if (groups.has(normalized.postalCode)) continue;
     addOfficeCandidate(groups, record);
   }
 
@@ -103,8 +104,6 @@ export function buildPostalOfficeOptions(places = [], officialOffices = []) {
       ));
       return {
         postalCode,
-        // Kod odabira poštanskog broja polje mjesta dobiva naziv odredišnog ureda,
-        // a ne proizvoljno naselje koje taj ured opslužuje.
         city: canonical.postalOffice,
         postalOffice: canonical.postalOffice
       };
@@ -120,8 +119,8 @@ export function buildPostalOfficeOptions(places = [], officialOffices = []) {
 export function buildPostalCityOptions(places = [], officialOffices = []) {
   const cities = new Map();
   const add = (record) => {
-    const postalCode = String(record?.postalCode ?? '').trim();
-    const city = String(record?.city ?? record?.locality ?? record?.place ?? '').trim();
+    const postalCode = String(record?.postalCode ?? record?.brojPu ?? '').trim();
+    const city = String(record?.city || record?.naselje || record?.locality || record?.place || '').trim();
     if (!/^\d{5}$/.test(postalCode) || !city) return;
 
     const key = `${postalCode}|${normalizeSearch(city)}`;
@@ -148,7 +147,7 @@ export function buildPostalCityOptions(places = [], officialOffices = []) {
  * Točno podudaranje ima prednost, a vjerojatno izostavljena nula rangira se
  * ispred običnih prefiksnih rezultata kako bi se tipfeler lakše uočio.
  */
-export function filterPostalOfficeOptions(options, query, limit = 8) {
+export function filterPostalOfficeOptions(options, query, limit = 12) {
   const normalizedQuery = normalizeSearch(query).replace(/\s+/g, '');
   if (!normalizedQuery) return options.slice(0, limit);
 

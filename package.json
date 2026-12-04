@@ -1,7 +1,7 @@
 {
   "name": "hub3a-pdf417-generator-hr",
   "private": true,
-  "version": "2.4.7",
+  "version": "2.4.9",
   "type": "module",
   "engines": {
     "node": ">=22.12.0"
@@ -12,7 +12,8 @@
     "preview": "vite preview",
     "test": "node --test",
     "postal:refresh": "node scripts/refresh-postal-data.mjs",
-    "pages:sync": "node scripts/sync-pages.mjs"
+    "pages:sync": "node scripts/sync-pages.mjs",
+    "postal:check": "node scripts/check-postal-index.mjs"
   },
   "dependencies": {
     "react": "19.3.1",

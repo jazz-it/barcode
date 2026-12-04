@@ -110,3 +110,34 @@ test('službeni zapis Hrvatske pošte povezuje Grdak s uredom 48306 Sokolovac', 
   assert.ok(places.some((place) => place.postalCode === '48306' && place.city === 'Grdak' && place.postalOffice === 'Sokolovac'));
   assert.ok(places.some((place) => place.postalCode === '48306' && place.city === 'Sokolovac' && place.postalOffice === 'Sokolovac'));
 });
+
+test('ne koristi naziv naselja kao zamjenski naziv ureda ako XML nema nazivPu', () => {
+  const parsed = {
+    mjestaRH: {
+      mjesto: [
+        { brojPu: '48306', naselje: 'GRDAK', zupanija: 'KOPRIVNIČKO-KRIŽEVAČKA' }
+      ]
+    }
+  };
+  const places = extractPostalPlaces(parsed);
+  assert.equal(places.length, 1);
+  assert.equal(places[0].city, 'Grdak');
+  assert.equal(places[0].postalOffice, undefined);
+});
+
+
+test('primarni XML nosi oba kontrolna poštanska ureda potrebna za provjeru objave', () => {
+  const parsed = {
+    mjestaRH: {
+      totalCount: '6787',
+      mjesto: [
+        { brojPu: '10000', nazivPu: 'ZAGREB', naselje: 'ZAGREB-DONJI GRAD' },
+        { brojPu: '48306', nazivPu: 'SOKOLOVAC', naselje: 'GRDAK' },
+        { brojPu: '48306', nazivPu: 'SOKOLOVAC', naselje: 'SOKOLOVAC' }
+      ]
+    }
+  };
+  const places = extractPostalPlaces(parsed);
+  assert.ok(places.some((place) => place.postalCode === '10000' && place.postalOffice === 'Zagreb'));
+  assert.ok(places.some((place) => place.postalCode === '48306' && place.postalOffice === 'Sokolovac'));
+});

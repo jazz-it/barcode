@@ -123,7 +123,8 @@ function initAutocompletes() {
 
     const optionsFor = (query) => {
       if (source === 'postal-code') {
-        return filterPostalOfficeOptions(postalOfficeOptions, query, 8);
+        const digits = String(query ?? '').replace(/\D/g, '');
+        return filterPostalOfficeOptions(postalOfficeOptions, query, digits.length > 0 && digits.length <= 2 ? 50 : 12);
       }
       if (source === 'city') {
         return filterAutocompleteOptions(postalCityOptions, query, (place) => `${place.city} ${place.postalCode}`, 8, (place) => place.city);
@@ -144,6 +145,11 @@ function initAutocompletes() {
       listbox,
       getOptions: optionsFor,
       getLabel: labelFor,
+      getLimit: (query) => {
+        if (source !== 'postal-code') return 8;
+        const digits = String(query ?? '').replace(/\D/g, '');
+        return digits.length > 0 && digits.length <= 2 ? 50 : 12;
+      },
       onSelect: (option) => {
         if (source === 'postal-code' || source === 'city') {
           applyPostalSelection(prefix, option);

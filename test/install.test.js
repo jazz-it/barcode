@@ -9,6 +9,13 @@ import { fileURLToPath } from 'node:url';
 const packageRoot = fileURLToPath(new URL('../', import.meta.url));
 const installer = join(packageRoot, 'install.sh');
 
+// Terminali mogu obojiti numerički izlaz i kada ga test hvata kroz pipe.
+// Usporedbe sadržaja normaliziraju ANSI escape sekvence kako test ovisi
+// o vrijednosti, a ne o postavkama boja okruženja.
+function stripAnsi(value) {
+  return String(value).replace(/\u001B\[[0-?]*[ -/]*[@-~]/g, '');
+}
+
 function git(cwd, args, options = {}) {
   return execFileSync('git', ['-C', cwd, ...args], { encoding: 'utf8', ...options }).trim();
 }
@@ -65,7 +72,7 @@ async function createFakeNpm(sandbox) {
   const bin = join(sandbox, 'fake-bin');
   await mkdir(bin, { recursive: true });
   const npm = join(bin, 'npm');
-  await writeFile(npm, `#!/usr/bin/env bash\nset -e\ncase "$*" in\n  "run pages:sync") node "$TEST_PACKAGE_DIR/scripts/sync-pages.mjs" ;;\n  "test"|"run build") echo "Simulirana naredba: npm $*" ;;\n  *) echo "Neočekivana npm naredba u testu: $*" >&2; exit 90 ;;\nesac\n`);
+  await writeFile(npm, `#!/usr/bin/env bash\nset -e\ncase "$*" in\n  "run pages:sync") node "$TEST_PACKAGE_DIR/scripts/sync-pages.mjs" ;;\n  "run postal:refresh") node "$TEST_PACKAGE_DIR/test-fixtures/fake-postal-refresh.mjs" ;;\n  "test"|"run build") echo "Simulirana naredba: npm $*" ;;\n  *) echo "Neočekivana npm naredba u testu: $*" >&2; exit 90 ;;\nesac\n`);
   execFileSync('chmod', ['+x', npm]);
   return `${bin}:${process.env.PATH}`;
 }
@@ -101,6 +108,8 @@ test('install.sh interaktivno orkestrira sinkronizaciju i push grana main i gh-p
     city: `TEST-NASELJE-${index}`,
     postalOffice: `TEST-UREĐAJ-${index}`
   }));
+  completePlaces[0] = { postalCode: '10000', city: 'Zagreb', postalOffice: 'Zagreb' };
+  completePlaces[1] = { postalCode: '48306', city: 'Grdak', postalOffice: 'Sokolovac' };
   const completeOffices = Array.from({ length: 650 }, (_, index) => ({
     postalCode: String(50000 + index).padStart(5, '0'),
     postalOffice: `TEST-PO-${index}`,
@@ -218,6 +227,8 @@ test('install.sh ne blokira objavu kada su naselja potpuna, a dopunski imenik ur
     city: `TEST-NASELJE-${index}`,
     postalOffice: `TEST-UREĐAJ-${index}`
   }));
+  completePlaces[0] = { postalCode: '10000', city: 'Zagreb', postalOffice: 'Zagreb' };
+  completePlaces[1] = { postalCode: '48306', city: 'Grdak', postalOffice: 'Sokolovac' };
   const mainMeta = {
     postalPlaces: { status: 'full', importedAt: '2026-12-03', records: completePlaces.length },
     postalOffices: { status: 'seed', records: seedOffices.length }
@@ -241,8 +252,171 @@ test('install.sh ne blokira objavu kada su naselja potpuna, a dopunski imenik ur
   });
 
   assert.equal(result.status, 0, `objava mora uspjeti uz potpun šifrarnik naselja.\nSTDOUT:\n${result.stdout}\nSTDERR:\n${result.stderr}`);
-  const combinedOutput = `${result.stdout}\n${result.stderr}`;
-  assert.match(combinedOutput, /Potpun šifrarnik naselja već sadrži broj i naziv odredišnog ureda/);
+  const combinedOutput = stripAnsi(`${result.stdout}\n${result.stderr}`);
+  assert.match(combinedOutput, /Stvarni broj prijedloga poštanskih ureda: 1200/);
+  assert.doesNotMatch(combinedOutput, /autocomplete poštanskih brojeva ima samo/);
   assert.equal(JSON.parse(await readFile(join(packageCopy, 'src/data/postal-places.json'), 'utf8')).length, 1200);
   assert.equal(JSON.parse(await readFile(join(packageCopy, 'src/data/postal-offices.json'), 'utf8')).length, 1);
+});
+
+
+test('install.sh otkriva stari popis naselja bez postalOffice i osvježava indeks poštanskih ureda', async (t) => {
+  try {
+    execFileSync('rsync', ['--version'], { stdio: 'ignore' });
+  } catch {
+    t.skip('rsync nije instaliran; integracijski test zahtijeva rsync.');
+    return;
+  }
+
+  const sandbox = await mkdtemp(join(tmpdir(), 'hub3a-legacy-postal-index-'));
+  t.after(() => rm(sandbox, { recursive: true, force: true }));
+  const { target } = await createRemoteAndClone(sandbox);
+  const packageCopy = join(sandbox, 'barcode-generator-hr');
+  await cp(packageRoot, packageCopy, { recursive: true });
+
+  // Uvijek pripremi početni paket sa starim, nepotpunim šifrarnicima.
+  // packageRoot može već sadržavati punu bazu nakon npm run postal:refresh;
+  // test ne smije ovisiti o trenutačnim lokalnim podacima developera.
+  const packageSeedPlaces = Array.from({ length: 60 }, (_, index) => ({
+    postalCode: String(48000 + index),
+    city: `POČETNO-NASELJE-${index}`
+    // Namjerno bez postalOffice: testira se stari format.
+  }));
+  const packageSeedOffices = Array.from({ length: 60 }, (_, index) => ({
+    postalCode: String(48000 + index),
+    postalOffice: index === 0 ? 'Koprivnica' : `POČETNI-URED-${index}`,
+    city: index === 0 ? 'Koprivnica' : `POČETNO-MJESTO-${index}`
+  }));
+  const packageSeedMetaPath = join(packageCopy, 'src/data/data-meta.json');
+  const packageSeedMeta = JSON.parse(await readFile(packageSeedMetaPath, 'utf8'));
+  packageSeedMeta.postalPlaces = { status: 'seed', records: packageSeedPlaces.length };
+  packageSeedMeta.postalOffices = { status: 'seed', records: packageSeedOffices.length };
+  await writeFile(join(packageCopy, 'src/data/postal-places.json'), `${JSON.stringify(packageSeedPlaces)}\n`);
+  await writeFile(join(packageCopy, 'src/data/postal-offices.json'), `${JSON.stringify(packageSeedOffices)}\n`);
+  await writeFile(packageSeedMetaPath, `${JSON.stringify(packageSeedMeta, null, 2)}\n`);
+
+  // Main sadrži stari skup: grad/naselje i broj postoje, ali nema postalOffice/nazivPu.
+  // Zasebni imenik ureda na mainu također je samo početni.
+  const legacyPlaces = Array.from({ length: 1200 }, (_, index) => ({
+    postalCode: String(48000 + (index % 60)).padStart(5, '0'),
+    city: index === 306 ? 'Grdak' : `STARI-UNOS-${index}`
+  }));
+  const seedOffices = [{ postalCode: '48000', postalOffice: 'Koprivnica', city: 'Koprivnica' }];
+  const meta = {
+    postalPlaces: { status: 'full', importedAt: '2026-12-03', records: legacyPlaces.length },
+    postalOffices: { status: 'seed', records: seedOffices.length }
+  };
+  await mkdir(join(target, 'src/data'), { recursive: true });
+  await writeFile(join(target, 'src/data/postal-places.json'), `${JSON.stringify(legacyPlaces)}\n`);
+  await writeFile(join(target, 'src/data/postal-offices.json'), `${JSON.stringify(seedOffices)}\n`);
+  await writeFile(join(target, 'src/data/data-meta.json'), `${JSON.stringify(meta)}\n`);
+  git(target, ['add', 'src/data/postal-places.json', 'src/data/postal-offices.json', 'src/data/data-meta.json']);
+  git(target, ['commit', '-qm', 'Store legacy settlement-only postal data']);
+  git(target, ['push', '-q', 'origin', 'main']);
+
+  await mkdir(join(packageCopy, 'node_modules/.bin'), { recursive: true });
+  await writeFile(join(packageCopy, 'node_modules/.bin/vite'), '#!/usr/bin/env bash\nexit 0\n');
+  await mkdir(join(packageCopy, 'node_modules/fast-xml-parser'), { recursive: true });
+  execFileSync('chmod', ['+x', join(packageCopy, 'node_modules/.bin/vite')]);
+  const fakePath = await createFakeNpm(sandbox);
+  const result = spawnSync('bash', [join(packageCopy, 'install.sh'), '--yes', target], {
+    env: { ...process.env, PATH: fakePath, TEST_PACKAGE_DIR: packageCopy },
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'pipe']
+  });
+
+  assert.equal(result.status, 0, `instalacija mora osvježiti stari indeks.\nSTDOUT:\n${result.stdout}\nSTDERR:\n${result.stderr}`);
+  const output = stripAnsi(`${result.stdout}\n${result.stderr}`);
+  assert.match(output, /Stvarni broj prijedloga poštanskih ureda: 60/);
+  assert.match(output, /postal:refresh/);
+  assert.match(output, /Broj prijedloga nakon osvježavanja: 601/);
+
+  const pagesData = git(target, ['show', 'origin/gh-pages:data.js']);
+  assert.match(pagesData, /"postalCode":"48306"[^}]*"postalOffice":"Sokolovac"/);
+  assert.match(pagesData, /"postalCode":"48000"[^}]*"postalOffice":"TEST-UREĐAJ-0"/);
+});
+
+test('install.sh provjerava stvarni broj ureda i nudi osvježavanje primarnog XML-a', async () => {
+  const script = await readFile(installer, 'utf8');
+  assert.match(script, /scripts\/check-postal-index\.mjs/);
+  assert.match(script, /postal:refresh/);
+  assert.match(script, /fast-xml-parser/);
+  assert.match(script, /check_postal_index_for_release/);
+  assert.match(script, /objava je zaustavljena jer poštanski autocomplete nema potpun i provjeren indeks/);
+  assert.match(script, /48306 — Sokolovac/);
+  assert.match(script, /check-postal-index\.mjs --release-check/);
+  assert.match(script, /primarni XML 'Naselje i odredišni poštanski ured'/i);
+});
+
+test('install.sh ne zamjenjuje noviji potpuni XML šifrarnik starijim većim šifrarnikom bez postalOffice s main', async (t) => {
+  try {
+    execFileSync('rsync', ['--version'], { stdio: 'ignore' });
+  } catch {
+    t.skip('rsync nije instaliran; integracijski test zahtijeva rsync.');
+    return;
+  }
+
+  const sandbox = await mkdtemp(join(tmpdir(), 'hub3a-better-postal-quality-'));
+  t.after(() => rm(sandbox, { recursive: true, force: true }));
+  const { target } = await createRemoteAndClone(sandbox);
+  const packageCopy = join(sandbox, 'barcode-generator-hr');
+  await cp(packageRoot, packageCopy, { recursive: true });
+
+  const legacyMainPlaces = Array.from({ length: 1200 }, (_, index) => ({
+    postalCode: String(48000 + (index % 60)).padStart(5, '0'),
+    city: index === 306 ? 'Grdak' : `STARI-UNOS-${index}`
+    // Namjerno bez postalOffice/nazivPu.
+  }));
+  const legacyMainMeta = {
+    postalPlaces: { status: 'full', importedAt: '2026-12-03', records: legacyMainPlaces.length },
+    postalOffices: { status: 'seed', records: 1 }
+  };
+  const seedOffice = [{ postalCode: '48000', postalOffice: 'Koprivnica', city: 'Koprivnica' }];
+  await mkdir(join(target, 'src/data'), { recursive: true });
+  await writeFile(join(target, 'src/data/postal-places.json'), `${JSON.stringify(legacyMainPlaces)}\n`);
+  await writeFile(join(target, 'src/data/postal-offices.json'), `${JSON.stringify(seedOffice)}\n`);
+  await writeFile(join(target, 'src/data/data-meta.json'), `${JSON.stringify(legacyMainMeta)}\n`);
+  git(target, ['add', 'src/data/postal-places.json', 'src/data/postal-offices.json', 'src/data/data-meta.json']);
+  git(target, ['commit', '-qm', 'Store older settlement-only postal data']);
+  git(target, ['push', '-q', 'origin', 'main']);
+
+  const refreshedPlacePairs = [
+    { postalCode: '10000', city: 'Zagreb', postalOffice: 'Zagreb' },
+    { postalCode: '48306', city: 'Grdak', postalOffice: 'Sokolovac' },
+    ...Array.from({ length: 598 }, (_, index) => ({
+      postalCode: String(50000 + index),
+      city: `Novo naselje ${index}`,
+      postalOffice: `Novi ured ${index}`
+    }))
+  ];
+  // Najmanje 1000 zapisa naselja i 600 različitih ureda.
+  const refreshedPlaces = [...refreshedPlacePairs, ...refreshedPlacePairs];
+  const refreshedMeta = {
+    postalPlaces: { status: 'full', importedAt: '2026-12-04', records: refreshedPlaces.length },
+    postalOffices: { status: 'seed', records: seedOffice.length }
+  };
+  await writeFile(join(packageCopy, 'src/data/postal-places.json'), `${JSON.stringify(refreshedPlaces)}\n`);
+  await writeFile(join(packageCopy, 'src/data/postal-offices.json'), `${JSON.stringify(seedOffice)}\n`);
+  await writeFile(join(packageCopy, 'src/data/data-meta.json'), `${JSON.stringify(refreshedMeta)}\n`);
+
+  await mkdir(join(packageCopy, 'node_modules/.bin'), { recursive: true });
+  await writeFile(join(packageCopy, 'node_modules/.bin/vite'), '#!/usr/bin/env bash\nexit 0\n');
+  execFileSync('chmod', ['+x', join(packageCopy, 'node_modules/.bin/vite')]);
+  const fakePath = await createFakeNpm(sandbox);
+  const result = spawnSync('bash', [join(packageCopy, 'install.sh'), '--yes', target], {
+    env: { ...process.env, PATH: fakePath, TEST_PACKAGE_DIR: packageCopy },
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'pipe']
+  });
+
+  assert.equal(result.status, 0, `instalacija mora zadržati kvalitetniji XML skup.\nSTDOUT:\n${result.stdout}\nSTDERR:\n${result.stderr}`);
+  const packagePlaces = JSON.parse(await readFile(join(packageCopy, 'src/data/postal-places.json'), 'utf8'));
+  assert.equal(packagePlaces.length, 1200, 'kvalitetniji skup s postalOffice mora ostati u paketu iako main ima više redaka');
+  assert.ok(packagePlaces.some((place) => place.postalCode === '48306' && place.postalOffice === 'Sokolovac'));
+
+  git(target, ['fetch', 'origin']);
+  const publishedPlaces = JSON.parse(git(target, ['show', 'origin/main:src/data/postal-places.json']));
+  assert.equal(publishedPlaces.length, 1200, 'main mora dobiti noviji šifrarnik s eksplicitnim uredima');
+  const pagesData = git(target, ['show', 'origin/gh-pages:data.js']);
+  assert.match(pagesData, /"postalCode":"48306"[^}]*"postalOffice":"Sokolovac"/);
 });
