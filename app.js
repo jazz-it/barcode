@@ -5,10 +5,10 @@ import {
   PAYMENT_MODELS,
   validateAll,
   validateBeforeStep
-} from './lib/validation.js?v=2.4.22';
-import { banks, postalPlaces, postalOffices } from './data.js?v=2.4.22';
-import { PURPOSE_CODE_OPTIONS as purposeCodeOptions } from './data/purpose-codes.js?v=2.4.22';
-import { attachAutocomplete, buildPostalCityOptions, buildPostalOfficeOptions, filterAutocompleteOptions, filterPostalOfficeOptions } from './autocomplete.js?v=2.4.22';
+} from './lib/validation.js?v=2.4.23';
+import { banks, postalPlaces, postalOffices } from './data.js?v=2.4.23';
+import { PURPOSE_CODE_OPTIONS as purposeCodeOptions } from './data/purpose-codes.js?v=2.4.23';
+import { attachAutocomplete, buildPostalCityOptions, buildPostalOfficeOptions, filterAutocompleteOptions, filterPostalOfficeOptions } from './autocomplete.js?v=2.4.23';
 
 const postalOfficeOptions = buildPostalOfficeOptions(postalPlaces, postalOffices);
 const postalCityOptions = buildPostalCityOptions(postalPlaces, postalOffices);
@@ -244,8 +244,6 @@ function updateStepperAvailability() {
 
 function showStep(nextStep) {
   currentStep = Math.max(0, Math.min(2, nextStep));
-  formElement.classList.remove('form-card--step-0', 'form-card--step-1', 'form-card--step-2');
-  formElement.classList.add(`form-card--step-${currentStep}`);
   panels.forEach((panel, index) => panel.classList.toggle('is-hidden', index !== currentStep));
   stepButtons.forEach((button, index) => {
     button.classList.toggle('is-current', index === currentStep);

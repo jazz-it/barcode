@@ -126,6 +126,19 @@ h1 {
   margin-bottom: 0;
 }
 
+/* Linija obrasca prolazi ispod neaktivnih tabova; aktivni tab ostaje iznad nje. */
+.stepper::after {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: var(--card-border);
+  content: "";
+  pointer-events: none;
+}
+
 .stepper__item {
   --tab-outline: var(--line);
   --tab-surface: rgba(255,255,255,0.72);
@@ -196,6 +209,9 @@ h1 {
   background: var(--surface);
   box-shadow: var(--shadow);
 }
+
+/* Gornji rub forme uvijek je ravan; aktivni tab određuje vizualni spoj. */
+.form-card { border-radius: 0 0 20px 20px; }
 
 section { min-width: 0; }
 .section-heading, .result-header {
@@ -650,6 +666,7 @@ section { min-width: 0; }
   .stepper { gap: 4px; }
   .stepper__item { padding-right: 5px; padding-left: 5px; border-radius: 10px 10px 0 0; }
   .form-card, .result-card { padding: 15px 12px; }
+  .form-card { border-radius: 0 0 15px 15px; }
   .section-icon { width: 36px; height: 36px; flex-basis: 36px; }
   .button { padding: 9px 9px; font-size: .84rem; }
   .page-footer { align-items: flex-start; }
@@ -728,13 +745,6 @@ section { min-width: 0; }
   .stepper__number { width: 21px; height: 21px; flex-basis: 21px; font-size: .64rem; }
   .stepper__text strong { font-size: .6rem; }
 }
-
-/*
- * The active first/third tab joins the form at its outer edge. Square only
- * the matching top corner so the tab and form read as one continuous card.
- */
-.form-card.form-card--step-0 { border-top-left-radius: 0; }
-.form-card.form-card--step-2 { border-top-right-radius: 0; }
 
 /*
  * Sva tri taba koriste jednak round-out obris i isti spoj s karticom. Boje
