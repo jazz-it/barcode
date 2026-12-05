@@ -7,8 +7,8 @@
     <meta name="description" content="Generator HUB3A PDF417 barkoda za plaćanja u eurima u Republici Hrvatskoj." />
     <meta name="color-scheme" content="light dark" />
     <title>HUB3A – generator 2D barkoda</title>
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2.4.20" />
-    <link rel="stylesheet" href="./styles.css?v=2.4.20" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2.4.21" />
+    <link rel="stylesheet" href="./styles.css?v=2.4.21" />
   </head>
   <body>
     <main class="app-shell">
@@ -38,7 +38,7 @@
 
       <form class="form-card form-card--step-0" id="payment-form" novalidate>
         <section class="step-panel" data-step-panel="0" id="payer-step" aria-labelledby="payer-title">
-          <div class="section-heading"><div><p class="eyebrow">KORAK 1 OD 3</p><h2 id="payer-title" tabindex="-1">Podaci o platitelju</h2><p class="step-intro">Sva polja u ovom koraku su neobvezna. Možete nastaviti bez unosa.</p></div><span class="section-icon" aria-hidden="true">01</span></div>
+          <div class="section-heading"><div><p class="eyebrow">KORAK 1 OD 3</p><h2 id="payer-title" tabindex="-1">Podaci o platitelju</h2><p class="field-legend"><span aria-hidden="true">*</span> Obvezno polje</p></div><span class="section-icon" aria-hidden="true">01</span></div>
           <div class="field-grid">
             <div class="field"><label for="payerName">Ime i prezime / naziv</label><input id="payerName" name="payerName" autocomplete="section-payer name" aria-describedby="payerName-error" maxlength="30" placeholder="Ime, prezime ili naziv tvrtke" /><small class="field__error" id="payerName-error" data-error-for="payerName" role="alert"></small></div>
             <div class="field"><label for="payerAddress">Adresa</label><input id="payerAddress" name="payerAddress" autocomplete="section-payer street-address" aria-describedby="payerAddress-error" maxlength="27" placeholder="Ulica i kućni broj" /><small class="field__error" id="payerAddress-error" data-error-for="payerAddress" role="alert"></small></div>
@@ -62,20 +62,20 @@
         </section>
 
         <section class="step-panel is-hidden" data-step-panel="1" id="recipient-step" aria-labelledby="recipient-title">
-          <div class="section-heading"><div><p class="eyebrow">KORAK 2 OD 3</p><h2 id="recipient-title" tabindex="-1">Podaci o primatelju</h2></div><span class="section-icon" aria-hidden="true">02</span></div>
+          <div class="section-heading"><div><p class="eyebrow">KORAK 2 OD 3</p><h2 id="recipient-title" tabindex="-1">Podaci o primatelju</h2><p class="field-legend"><span aria-hidden="true">*</span> Obvezno polje</p></div><span class="section-icon" aria-hidden="true">02</span></div>
           <div class="field-grid">
-            <div class="field"><label for="recipientName">Ime i prezime / naziv</label><input id="recipientName" name="recipientName" autocomplete="section-recipient name" aria-describedby="recipientName-error" maxlength="25" placeholder="Ime, prezime ili naziv primatelja" required /><small class="field__error" id="recipientName-error" data-error-for="recipientName" role="alert"></small></div>
-            <div class="field"><label for="recipientAddress">Adresa</label><input id="recipientAddress" name="recipientAddress" autocomplete="section-recipient street-address" aria-describedby="recipientAddress-error" maxlength="25" placeholder="Ulica i kućni broj" required /><small class="field__error" id="recipientAddress-error" data-error-for="recipientAddress" role="alert"></small></div>
+            <div class="field"><label for="recipientName">Ime i prezime / naziv<span class="field__required" aria-hidden="true"> *</span></label><input id="recipientName" name="recipientName" autocomplete="section-recipient name" aria-describedby="recipientName-error" maxlength="25" placeholder="Ime, prezime ili naziv primatelja" required /><small class="field__error" id="recipientName-error" data-error-for="recipientName" role="alert"></small></div>
+            <div class="field"><label for="recipientAddress">Adresa<span class="field__required" aria-hidden="true"> *</span></label><input id="recipientAddress" name="recipientAddress" autocomplete="section-recipient street-address" aria-describedby="recipientAddress-error" maxlength="25" placeholder="Ulica i kućni broj" required /><small class="field__error" id="recipientAddress-error" data-error-for="recipientAddress" role="alert"></small></div>
           </div>
           <div class="field-grid field-grid--postal">
             <div class="field autocomplete-field">
-              <label for="recipientPostalCode">Poštanski broj</label>
+              <label for="recipientPostalCode">Poštanski broj<span class="field__required" aria-hidden="true"> *</span></label>
               <div class="autocomplete__control"><input id="recipientPostalCode" name="recipientPostalCode" data-autocomplete="postal-code" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="recipient-postal-listbox" inputmode="numeric" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-describedby="recipient-postal-hint recipientPostalCode-error" maxlength="5" pattern="[0-9]{5}" placeholder="npr. 21000" required /><span class="autocomplete__indicator" aria-hidden="true">⌄</span></div>
               <div class="autocomplete__listbox is-hidden" id="recipient-postal-listbox" role="listbox" aria-label="Prijedlozi poštanskih brojeva"></div>
               <small class="field__error" id="recipientPostalCode-error" data-error-for="recipientPostalCode" role="alert"></small>
             </div>
             <div class="field autocomplete-field">
-              <label for="recipientCity">Mjesto / grad</label>
+              <label for="recipientCity">Mjesto / grad<span class="field__required" aria-hidden="true"> *</span></label>
               <div class="autocomplete__control"><input id="recipientCity" name="recipientCity" data-autocomplete="city" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="recipient-city-listbox" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-describedby="recipient-postal-hint recipientCity-error" maxlength="25" placeholder="npr. Split" required /><span class="autocomplete__indicator" aria-hidden="true">⌄</span></div>
               <div class="autocomplete__listbox is-hidden" id="recipient-city-listbox" role="listbox" aria-label="Prijedlozi mjesta"></div>
               <small class="field__error" id="recipientCity-error" data-error-for="recipientCity" role="alert"></small>
@@ -83,7 +83,7 @@
             <small class="postal-pair__hint" id="recipient-postal-hint">Odaberite prijedlog ili ručno upišite mjesto i pripadajući poštanski broj.</small>
           </div>
           <div class="field field--iban">
-            <label for="iban">IBAN primatelja</label>
+            <label for="iban">IBAN primatelja<span class="field__required" aria-hidden="true"> *</span></label>
             <input id="iban" name="iban" autocomplete="off" inputmode="text" aria-describedby="iban-hint iban-error" maxlength="26" placeholder="HR00 0000 0000 0000 0000 0" spellcheck="false" required />
             <small class="field__hint" id="iban-hint">Hrvatski IBAN ima 21 znak. Razmaci se mogu upisati radi čitljivosti.</small>
             <small class="field__error" id="iban-error" data-error-for="iban" role="alert"></small>
@@ -93,9 +93,9 @@
         </section>
 
         <section class="step-panel is-hidden" data-step-panel="2" id="payment-step" aria-labelledby="payment-title">
-          <div class="section-heading"><div><p class="eyebrow">KORAK 3 OD 3</p><h2 id="payment-title" tabindex="-1">Podaci o plaćanju</h2></div><span class="section-icon" aria-hidden="true">03</span></div>
+          <div class="section-heading"><div><p class="eyebrow">KORAK 3 OD 3</p><h2 id="payment-title" tabindex="-1">Podaci o plaćanju</h2><p class="field-legend"><span aria-hidden="true">*</span> Obvezno polje</p></div><span class="section-icon" aria-hidden="true">03</span></div>
           <div class="field-grid field-grid--payment">
-            <div class="field"><label for="amount">Iznos</label><input id="amount" name="amount" inputmode="decimal" maxlength="18" placeholder="npr. 125,50" autocomplete="off" aria-describedby="amount-error" required /><small class="field__error" id="amount-error" data-error-for="amount" role="alert"></small></div>
+            <div class="field"><label for="amount">Iznos<span class="field__required" aria-hidden="true"> *</span></label><input id="amount" name="amount" inputmode="decimal" maxlength="18" placeholder="npr. 125,50" autocomplete="off" aria-describedby="amount-error" required /><small class="field__error" id="amount-error" data-error-for="amount" role="alert"></small></div>
             <div class="field field--readonly"><label id="currency-label" for="currency">Valuta</label><input id="currency" name="currency" value="EUR" readonly aria-describedby="currency-hint" /><small class="field__hint" id="currency-hint">Fiksna valuta HUB3A obrasca.</small></div>
             <div class="field autocomplete-field">
               <label for="purposeCode">Šifra namjene</label>
@@ -104,14 +104,14 @@
               <small class="field__hint" id="purposeCode-hint">Ako polje ostavite praznim, koristi se zadana šifra COST.</small><small class="field__error" id="purposeCode-error" data-error-for="purposeCode" role="alert"></small>
             </div>
             <div class="field autocomplete-field">
-              <label for="model">Model poziva na broj</label>
+              <label for="model">Model poziva na broj<span class="field__required" aria-hidden="true"> *</span></label>
               <div class="autocomplete__control"><input id="model" name="model" data-autocomplete="model" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="model-listbox" value="HR00" maxlength="4" placeholder="HR00" autocomplete="off" aria-describedby="model-hint model-error" required /><span class="autocomplete__indicator" aria-hidden="true">⌄</span></div>
               <div class="autocomplete__listbox is-hidden" id="model-listbox" role="listbox" aria-label="Dopušteni modeli poziva na broj"></div>
               <small class="field__hint" id="model-hint">Odaberite model iz službenog pregleda HUB/FINA.</small><small class="field__error" id="model-error" data-error-for="model" role="alert"></small>
             </div>
-            <div class="field"><label for="reference">Poziv na broj</label><input id="reference" name="reference" inputmode="text" maxlength="22" placeholder="npr. 12345-67890-1" autocomplete="off" aria-describedby="reference-hint reference-error" /><small class="field__hint" id="reference-hint">Ako poziv ima više dijelova, odvojite ih crticom (-).</small><small class="field__error" id="reference-error" data-error-for="reference" role="alert"></small></div>
+            <div class="field"><label for="reference">Poziv na broj<span class="field__required" aria-hidden="true"> *</span></label><input id="reference" name="reference" inputmode="text" maxlength="22" placeholder="npr. 12345-67890-1" autocomplete="off" required aria-describedby="reference-hint reference-error" /><small class="field__hint" id="reference-hint">Ako poziv ima više dijelova, odvojite ih crticom (-).</small><small class="field__error" id="reference-error" data-error-for="reference" role="alert"></small></div>
           </div>
-          <div class="field"><label for="description">Opis plaćanja</label><input id="description" name="description" maxlength="35" placeholder="Svrha ili opis plaćanja" autocomplete="off" aria-describedby="description-error" required /><small class="field__error" id="description-error" data-error-for="description" role="alert"></small></div>
+          <div class="field"><label for="description">Opis plaćanja<span class="field__required" aria-hidden="true"> *</span></label><input id="description" name="description" maxlength="35" placeholder="Svrha ili opis plaćanja" autocomplete="off" aria-describedby="description-error" required /><small class="field__error" id="description-error" data-error-for="description" role="alert"></small></div>
           <div class="form-actions"><button type="button" class="button button--quiet" data-back>← Natrag</button><button type="submit" class="button button--primary">Generiraj PDF417 <span aria-hidden="true">→</span></button></div>
         </section>
       </form>
@@ -133,9 +133,9 @@
         <button type="button" class="text-button" id="reset">Očisti obrazac</button>
       </footer>
     </main>
-    <script src="./js/libbcmath.js?v=2.4.20"></script>
-    <script src="./js/bcmath.js?v=2.4.20"></script>
-    <script src="./js/pdf417.js?v=2.4.20"></script>
-    <script type="module" src="./app.js?v=2.4.20"></script>
+    <script src="./js/libbcmath.js?v=2.4.21"></script>
+    <script src="./js/bcmath.js?v=2.4.21"></script>
+    <script src="./js/pdf417.js?v=2.4.21"></script>
+    <script type="module" src="./app.js?v=2.4.21"></script>
   </body>
 </html>

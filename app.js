@@ -6,10 +6,10 @@ import {
   validateAll,
   validateStepOne,
   validateStepTwo
-} from './lib/validation.js?v=2.4.20';
-import { banks, postalPlaces, postalOffices } from './data.js?v=2.4.20';
-import { PURPOSE_CODES as purposeCodes } from './data/purpose-codes.js?v=2.4.20';
-import { attachAutocomplete, buildPostalCityOptions, buildPostalOfficeOptions, filterAutocompleteOptions, filterPostalOfficeOptions } from './autocomplete.js?v=2.4.20';
+} from './lib/validation.js?v=2.4.21';
+import { banks, postalPlaces, postalOffices } from './data.js?v=2.4.21';
+import { PURPOSE_CODES as purposeCodes } from './data/purpose-codes.js?v=2.4.21';
+import { attachAutocomplete, buildPostalCityOptions, buildPostalOfficeOptions, filterAutocompleteOptions, filterPostalOfficeOptions } from './autocomplete.js?v=2.4.21';
 
 const postalOfficeOptions = buildPostalOfficeOptions(postalPlaces, postalOffices);
 const postalCityOptions = buildPostalCityOptions(postalPlaces, postalOffices);
@@ -172,8 +172,11 @@ function applyModelRules() {
   const modelInput = document.querySelector('#model');
   const referenceInput = document.querySelector('#reference');
   const referenceHint = document.querySelector('#reference-hint');
+  const referenceRequiredMarker = document.querySelector('label[for="reference"] .field__required');
   const isHr99 = modelInput.value.toUpperCase() === 'HR99';
   referenceInput.disabled = isHr99;
+  referenceInput.required = !isHr99;
+  if (referenceRequiredMarker) referenceRequiredMarker.hidden = isHr99;
   if (isHr99) {
     referenceInput.value = '';
     referenceHint.textContent = 'Model HR99 ne koristi poziv na broj.';
@@ -448,8 +451,7 @@ function resetForm() {
   rawToggle.textContent = 'Prikaži sirovi HUB3A zapis';
   rawToggle.setAttribute('aria-expanded', 'false');
   rawData.classList.add('is-hidden');
-  document.querySelector('#reference').disabled = false;
-  document.querySelector('#reference-hint').textContent = 'Ako poziv ima više dijelova, odvojite ih crticom (-).';
+  applyModelRules();
   showStep(0);
   updateBankMatch();
 }
