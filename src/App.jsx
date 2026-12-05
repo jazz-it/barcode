@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import banks from './data/banks.json';
 import postalPlaces from './data/postal-places.json';
 import postalOffices from './data/postal-offices.json';
-import { PURPOSE_CODES as purposeCodes } from './data/purpose-codes.js';
+import { PURPOSE_CODE_OPTIONS as purposeCodeOptions } from './data/purpose-codes.js';
 import { buildPostalCityOptions, buildPostalOfficeOptions, filterAutocompleteOptions, filterPostalOfficeOptions } from './lib/autocomplete.js';
 import {
   buildHub3ARecord,
@@ -10,8 +10,7 @@ import {
   normalizeSearch,
   PAYMENT_MODELS,
   validateAll,
-  validateStepOne,
-  validateStepTwo
+  validateBeforeStep
 } from './lib/validation.js';
 
 const INITIAL_FORM = {
@@ -259,6 +258,7 @@ function App() {
   const canvasRef = useRef(null);
   const headingRefs = useRef([]);
   const previousStep = useRef(step);
+  const pendingErrorFocus = useRef(false);
   const autoFilledPostal = useRef({});
 
   useEffect(() => {
@@ -272,9 +272,17 @@ function App() {
       headingRefs.current[step]?.focus();
       previousStep.current = step;
     }
-  }, [step]);
+    if (pendingErrorFocus.current) {
+      pendingErrorFocus.current = false;
+      focusFirstError(errors);
+    }
+  }, [step, errors]);
 
   const bankRecognition = useMemo(() => getBankRecognition(form.iban, banks), [form.iban]);
+  const stepAvailability = useMemo(() => ({
+    1: !validateBeforeStep(1, form, postalValidationPlaces),
+    2: !validateBeforeStep(2, form, postalValidationPlaces)
+  }), [form]);
 
   const updateForm = (key, value) => {
     setForm((current) => ({
@@ -380,14 +388,31 @@ function App() {
     return () => window.cancelAnimationFrame(id);
   }, [barcodeData]);
 
-  const moveNext = () => {
-    const stepErrors = step === 0 ? validateStepOne(form, postalValidationPlaces) : validateStepTwo(form, postalValidationPlaces);
-    setErrors(stepErrors);
-    if (Object.keys(stepErrors).length) {
-      focusFirstError(stepErrors);
+  const navigateToStep = (targetStep) => {
+    if (targetStep <= step) {
+      setErrors({});
+      setStep(targetStep);
       return;
     }
-    setStep((current) => Math.min(current + 1, STEPS.length - 1));
+
+    const blocked = validateBeforeStep(targetStep, form, postalValidationPlaces);
+    if (blocked) {
+      setErrors(blocked.errors);
+      if (step === blocked.step) {
+        focusFirstError(blocked.errors);
+      } else {
+        pendingErrorFocus.current = true;
+        setStep(blocked.step);
+      }
+      return;
+    }
+
+    setErrors({});
+    setStep(targetStep);
+  };
+
+  const moveNext = () => {
+    if (step < STEPS.length - 1) navigateToStep(step + 1);
   };
 
   const moveBack = () => {
@@ -477,17 +502,11 @@ function App() {
           <button
             type="button"
             key={item.title}
-            className={`stepper__item ${step === index ? 'is-current' : ''} ${step > index ? 'is-complete' : ''} ${step === 0 && index === 1 ? 'is-available' : ''}`}
+            className={`stepper__item ${step === index ? 'is-current' : ''} ${step > index ? 'is-complete' : ''} ${step < index && stepAvailability[index] ? 'is-available' : ''}`}
             onClick={() => {
-              if (index < step) {
-                setStep(index);
-              } else if (step === 0 && index === 1) {
-                // Platitelj je neobvezan: naslov „Primatelj” vodi izravno
-                // na sljedeći korak, uz ista pravila provjere kao „Nastavi”.
-                moveNext();
-              }
+              if (index !== step) navigateToStep(index);
             }}
-            disabled={index > step && !(step === 0 && index === 1)}
+            disabled={index > step && !stepAvailability[index]}
             aria-current={step === index ? 'step' : undefined}
           >
             <span className="stepper__number">{step > index ? '✓' : index + 1}</span>
@@ -552,11 +571,13 @@ function App() {
               {bankRecognition.status !== 'empty' && (
                 <p className="bank-match" data-status={bankRecognition.status} role="status" aria-live="polite" aria-atomic="true">
                   <span className="status-dot" aria-hidden="true" />
-                  {bankRecognition.status === 'pending'
-                    ? `Prepoznata banka: unesite još ${bankRecognition.remaining} ${bankRecognition.remaining === 1 ? 'znak' : 'znakova'} IBAN-a.`
-                    : bankRecognition.status === 'recognized'
-                      ? <>Prepoznata banka: <strong>{bankRecognition.bank.name}</strong> <span className="bank-code">VBDI {bankRecognition.bank.code}</span></>
-                      : 'Prepoznata banka: banka nije prepoznata.'}
+                  <span className="bank-status-text">
+                    {bankRecognition.status === 'pending'
+                      ? `Prepoznata banka: unesite još ${bankRecognition.remaining} ${bankRecognition.remaining === 1 ? 'znak' : 'znakova'} IBAN-a.`
+                      : bankRecognition.status === 'recognized'
+                        ? <>Prepoznata banka: <strong>{bankRecognition.bank.name}</strong> <span className="bank-code">VBDI {bankRecognition.bank.code}</span></>
+                        : 'Prepoznata banka: banka nije prepoznata.'}
+                  </span>
                 </p>
               )}
             </div>
@@ -589,16 +610,17 @@ function App() {
                 id="purposeCode"
                 label="Šifra namjene"
                 value={form.purposeCode}
-                options={purposeCodes}
-                getOptionSearchText={(code) => code}
-                getOptionLabel={(code) => code}
+                options={purposeCodeOptions}
+                getOptionSearchText={(item) => `${item.code} ${item.label}`}
+                getOptionExactText={(item) => item.code}
+                getOptionLabel={(item) => `${item.code} — ${item.label}`}
                 onChange={(value) => updateForm('purposeCode', value.toUpperCase())}
-                onSelect={(code) => updateForm('purposeCode', code)}
+                onSelect={(item) => updateForm('purposeCode', item.code)}
                 error={errors.purposeCode}
-                maxLength={4}
-                placeholder="npr. COST"
+                maxLength={80}
+                placeholder="npr. COST ili troškovi"
                 autoComplete="off"
-                hint="Ako polje ostavite praznim, koristi se zadana šifra COST."
+                hint="Pretražite po šifri ili nazivu; u HUB3A zapis ulazi samo šifra. Prazno polje koristi COST."
               />
               <AutocompleteField
                 id="model"

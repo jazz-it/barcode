@@ -9,8 +9,8 @@ Izvori provjereni 4. prosinca 2026. Tehnička pravila aplikacije primarno se osl
   - Definira 14 redaka zapisa, UTF-8, dopuštene znakove, ograničenja polja, EUR i iznos u centima.
 - **HUB**, *Jedinstveni pregled osnovnih modela poziva na broj*, primjena od 1. travnja 2022. [Službena stranica s dokumentima](https://www.hub.hr/hr/poziv-na-broj-jedinstveni-pregled-osnovnih-modela) · [PDF – hrvatska verzija](https://www.hub.hr/sites/default/files/inline-files/Jedinstveni%20pregled%20osnovnih%20modela%20poziva%20na%20broj%20-%20primjena%20travanj%202022_0.pdf)
   - Dokument navodi pravila sastavljanja poziva, maksimalne duljine, posebne modele, kontrolne algoritme i posljedicu neusklađenosti sadržaja s modelom.
-- **HUB**, *Šifre namjene*. [Službeni popis](https://www.hub.hr/index.php/hr/sifre-namjene)
-  - HUB3A specifikacija opisuje polje šifre namjene kao četveroslovnu oznaku prema ISO 20022.
+- **HUB**, *Šifre namjene*. [Službena stranica](https://www.hub.hr/index.php/hr/sifre-namjene) · [PDF s hrvatskim nazivima šifri](https://www.hub.hr/sites/default/files/inline-files/sifre_namjene_ver_sijecanj_2012_0.pdf) (siječanj 2012.)
+  - HUB3A specifikacija opisuje polje šifre namjene kao četveroslovnu oznaku prema ISO 20022. Hrvatski nazivi iz PDF-a služe samo za čitljiviji prikaz u autocompleteu; validacija i HUB3A zapis i dalje koriste četveroslovnu oznaku.
 
 ## IBAN i banke
 

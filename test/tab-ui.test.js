@@ -16,52 +16,61 @@ async function styles() {
 test('mobilno zaglavlje koraka dopušta sužavanje teksta, ali ne i oznake 01/02/03', async () => {
   const css = await styles();
   const mobile = css.slice(css.indexOf('@media (max-width: 700px)'), css.indexOf('@media (max-width: 390px)'));
-  const narrow = css.slice(css.indexOf('@media (max-width: 390px)'), css.indexOf('@media (prefers-reduced-motion'));
+  const narrow = css.slice(css.indexOf('@media (max-width: 390px)'), css.indexOf('@media (max-width: 480px)'));
 
   assert.match(mobile, /\.section-heading\s*>\s*div:first-child\s*\{[^}]*flex:\s*1\s+1\s+0[^}]*min-width:\s*0/s);
   assert.match(mobile, /\.section-heading\s+\.section-icon\s*\{[^}]*flex:\s*0\s+0\s+46px/s);
   assert.match(narrow, /\.section-icon\s*\{[^}]*width:\s*36px[^}]*height:\s*36px[^}]*flex-basis:\s*36px/s);
 });
 
-test('aktivni stepper tab dijeli površinsku boju i rub s karticom obrasca', async () => {
+test('sva tri taba koriste isti spoj s karticom, a aktivni se razlikuje samo bojom stanja', async () => {
   const css = await styles();
+  const baseStart = css.indexOf('.stepper__item {');
+  const baseEnd = css.indexOf('.stepper__item:disabled', baseStart);
+  const base = css.slice(baseStart, baseEnd);
 
-  assert.match(css, /--card-border:\s*var\(--line\)/);
+  assert.ok(baseStart >= 0 && baseEnd > baseStart);
   assert.match(css, /\.stepper\s*\{[^}]*margin-bottom:\s*0/s);
   assert.match(css, /\.form-card,\s*\.result-card\s*\{[^}]*border:\s*1px solid var\(--card-border\)/s);
-  assert.match(css, /\.stepper__item\.is-current\s*\{[^}]*border-color:\s*var\(--card-border\)[^}]*border-bottom-color:\s*var\(--surface\)[^}]*border-radius:\s*14px 14px 0 0[^}]*background:\s*var\(--surface\)/s);
-  assert.match(css, /:root\[data-theme="dark"\]\s+\.stepper__item\.is-current\s*\{[^}]*background:\s*var\(--surface\)/s);
+  assert.match(base, /border-radius:\s*14px 14px 0 0/);
+  assert.match(base, /border-bottom-color:\s*var\(--surface\)/);
+  assert.match(base, /margin-bottom:\s*-1px/);
+  assert.match(css, /\.stepper__item\.is-current\s*\{[^}]*--tab-outline:\s*var\(--card-border\)[^}]*--tab-surface:\s*var\(--surface\)/s);
+  assert.doesNotMatch(css, /\.stepper__item\.is-current::before|\.stepper__item\.is-current::after/);
+  const mobileFallback = css.slice(css.indexOf('@media (max-width: 700px)'), css.indexOf('@media (max-width: 390px)'));
+  const narrowFallback = css.slice(css.indexOf('@media (max-width: 390px)'), css.indexOf('@media (max-width: 480px)'));
+  assert.match(mobileFallback, /\.stepper__item\s*\{[^}]*border-radius:\s*10px 10px 0 0/s);
+  assert.doesNotMatch(mobileFallback, /\.stepper__item\.is-current\s*\{/);
+  assert.match(narrowFallback, /\.stepper__item\s*\{[^}]*border-radius:\s*10px 10px 0 0/s);
 });
 
-test('aktivni tab koristi CSS shape() round-out efekt s kompatibilnim fallbackom', async () => {
+test('round-out geometrija primjenjuje jednaku putanju na sve tabove', async () => {
   const css = await styles();
-  const fallbackStart = css.indexOf('/* Fallback tab:');
-  const fallbackEnd = css.indexOf('.stepper__item.is-complete', fallbackStart);
-  const fallback = css.slice(fallbackStart, fallbackEnd);
   const shapeStart = css.indexOf('@supports (clip-path: shape(');
   const shapeEnd = css.indexOf('@media (prefers-reduced-motion', shapeStart);
   const shape = css.slice(shapeStart, shapeEnd);
 
-  assert.ok(fallbackStart >= 0 && fallbackEnd > fallbackStart);
-  assert.match(fallback, /border-radius:\s*14px 14px 0 0/);
   assert.ok(shapeStart >= 0 && shapeEnd > shapeStart);
-  assert.match(shape, /\.stepper__item\.is-current::before/);
-  assert.match(shape, /\.stepper__item\.is-current::after/);
+  assert.match(shape, /\.stepper__item\s*\{[^}]*border-color:\s*transparent[^}]*border-radius:\s*0[^}]*background:\s*transparent/s);
+  assert.match(shape, /\.stepper__item::before,\s*\.stepper__item::after\s*\{/);
   assert.match(shape, /clip-path:\s*shape\(/);
   assert.match(shape, /inset:\s*-1px -1px -1px/);
   assert.match(shape, /inset:\s*0 0 -2px/);
-  assert.match(shape, /background:\s*var\(--card-border\)/);
-  assert.match(shape, /background:\s*var\(--surface\)/);
+  assert.match(shape, /background:\s*var\(--tab-outline\)/);
+  assert.match(shape, /background:\s*var\(--tab-surface\)/);
+  assert.doesNotMatch(shape, /\.is-current::before|\.is-current::after/);
 });
 
-test('neaktivni tabovi zadržavaju postojeće boje i obrube', async () => {
+test('aktivni, dovršeni i dostupni tabovi imaju različite boje, ali zajedničku geometriju', async () => {
   const css = await styles();
-  assert.match(css, /\.stepper__item\s*\{[^}]*border:\s*1px solid var\(--line\)[^}]*background:\s*rgba\(255,255,255,0\.72\)/s);
-  assert.match(css, /\.stepper__item\.is-complete\s*\{[^}]*background:\s*#f4fbf8/);
-  assert.match(css, /\.stepper__item\.is-available\s*\{[^}]*background:\s*rgba\(255,255,255,\.9\)/);
+  assert.match(css, /\.stepper__item\.is-current\s*\{[^}]*--tab-outline:\s*var\(--card-border\)[^}]*--tab-surface:\s*var\(--surface\)/s);
+  assert.match(css, /\.stepper__item\.is-complete\s*\{[^}]*--tab-outline:\s*#b8d9cf[^}]*--tab-surface:\s*#f4fbf8/s);
+  assert.match(css, /\.stepper__item\.is-available\s*\{[^}]*--tab-outline:\s*#c4d5e5[^}]*--tab-surface:\s*rgba\(255,255,255,\.9\)/s);
+  assert.match(css, /:root\[data-theme="dark"\] \.stepper__item\.is-current\s*\{[^}]*--tab-surface:\s*var\(--surface\)/s);
+  assert.match(css, /:root\[data-theme="dark"\] \.stepper__item\.is-complete\s*\{[^}]*--tab-surface:\s*#1a342e/s);
 });
 
-test('kartica spaja gornji lijevi ili desni kut s odgovarajućim aktivnim tabom', async () => {
+test('kartica spaja gornji lijevi ili desni kut s odgovarajućim tabom', async () => {
   const css = await styles();
   const react = await read('../src/App.jsx');
   const pagesHtml = await read('../site/index.html');
@@ -75,9 +84,9 @@ test('kartica spaja gornji lijevi ili desni kut s odgovarajućim aktivnim tabom'
   assert.match(pagesApp, /formElement\.classList\.add\(`form-card--step-\$\{currentStep\}`\)/);
 });
 
-test('mobilni stepper zadržava broj i naziv u jednom retku te svim tabovima daje jednaku širinu', async () => {
+test('mobilni stepper zadržava jednak vodoravni raspored svih triju tabova', async () => {
   const css = await styles();
-  const compact = css.slice(css.indexOf('@media (max-width: 480px)'), css.indexOf('/*\n * The active first/third tab'));
+  const compact = css.slice(css.indexOf('@media (max-width: 480px)'), css.indexOf('@media (max-width: 350px)'));
   const narrow = css.slice(css.indexOf('@media (max-width: 350px)'), css.indexOf('/*\n * The active first/third tab'));
 
   assert.match(compact, /\.stepper\s*\{[^}]*display:\s*flex[^}]*flex-flow:\s*row nowrap[^}]*width:\s*100%[^}]*min-width:\s*0/s);
@@ -90,13 +99,12 @@ test('mobilni stepper zadržava broj i naziv u jednom retku te svim tabovima daj
   assert.match(narrow, /\.stepper__number\s*\{[^}]*flex-basis:\s*21px/s);
 });
 
-test('round-out geometrija čuva punu širinu aktivnog taba i simetrično uvlači samo donje kutove', async () => {
+test('round-out geometrija zadržava punu širinu i simetrično spaja oba donja kuta', async () => {
   const css = await styles();
   const shapeStart = css.indexOf('@supports (clip-path: shape(');
   const shapeEnd = css.indexOf('@media (prefers-reduced-motion', shapeStart);
   const shape = css.slice(shapeStart, shapeEnd);
 
-  // Obje bočne stranice moraju ležati na vanjskim rubovima širine elementa.
   assert.match(shape, /from var\(--tab-top-girth\) 100%/);
   assert.match(shape, /curve to 0 calc\(100% - var\(--tab-bottom-girth\)\) with 0 100%/);
   assert.match(shape, /vline to var\(--tab-top-girth\)/);
@@ -104,12 +112,8 @@ test('round-out geometrija čuva punu širinu aktivnog taba i simetrično uvlač
   assert.match(shape, /curve to 100% var\(--tab-top-girth\) with 100% 0/);
   assert.match(shape, /vline to calc\(100% - var\(--tab-bottom-girth\)\)/);
   assert.match(shape, /curve to calc\(100% - var\(--tab-top-girth\)\) 100% with 100% 100%/);
-
-  // Horizontalni radijus donjih lukova ostaje tab-top-girth; donja vrijednost
-  // mijenja samo koordinatu Y, pa mobilno smanjenje ne sužava tab.
   assert.match(shape, /--tab-top-girth:\s*10px/);
   assert.match(shape, /--tab-top-girth:\s*9px/);
-  assert.match(shape, /curve to 0 calc\(100% - var\(--tab-bottom-girth\)\) with 0 100%/);
   assert.doesNotMatch(shape, /curve to var\(--tab-bottom-girth\) calc\(100% - var\(--tab-bottom-girth\)\)/);
   const mobile = css.slice(css.indexOf('@media (max-width: 480px)'), shapeEnd);
   assert.match(mobile, /--tab-bottom-girth:\s*clamp\(3px, 1vw, 4px\)/);

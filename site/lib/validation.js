@@ -1,6 +1,6 @@
-import { PAYMENT_MODELS, validateReference } from './payment-models.js?v=2.4.21';
-import { HUB3A_CURRENCIES } from '../data/currencies.js?v=2.4.21';
-import { PURPOSE_CODES } from '../data/purpose-codes.js?v=2.4.21';
+import { PAYMENT_MODELS, validateReference } from './payment-models.js?v=2.4.22';
+import { HUB3A_CURRENCIES } from '../data/currencies.js?v=2.4.22';
+import { PURPOSE_CODES } from '../data/purpose-codes.js?v=2.4.22';
 
 export { PAYMENT_MODELS, validateReference };
 
@@ -198,6 +198,26 @@ export function validateStepTwo(form, knownPlaces = []) {
   const ibanError = validateCroatianIban(form.iban);
   if (!ibanError.valid) errors.iban = ibanError.message;
   return errors;
+}
+
+/**
+ * Provjerava sve korake koji prethode ciljnom koraku. Vraća prvi korak s
+ * pogreškama kako bi navigacija mogla prikazati upravo taj obrazac i fokusirati
+ * prvo nevaljano polje. Platitelj je neobvezan, ali djelomično uneseni podaci
+ * i dalje moraju biti međusobno valjani.
+ */
+export function validateBeforeStep(targetStep, form, knownPlaces = []) {
+  const validators = [
+    () => validateStepOne(form, knownPlaces),
+    () => validateStepTwo(form, knownPlaces)
+  ];
+
+  for (let index = 0; index < Math.min(Math.max(0, targetStep), validators.length); index += 1) {
+    const errors = validators[index]();
+    if (Object.keys(errors).length) return { step: index, errors };
+  }
+
+  return null;
 }
 
 export function validateStepThree(form) {

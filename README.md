@@ -2,7 +2,7 @@
 
 Web-aplikacija za unos podataka platitelja, primatelja i plaćanja te generiranje PDF417 barkoda za hrvatski nalog za plaćanje HUB 3A.
 
-**Trenutačna verzija: 2.4.21.** Prvi korak s podacima o platitelju u cijelosti je neobvezan. Poštanski autocomplete koristi `brojPu` i `nazivPu` kao izričitu vezu između naselja i odredišnog ureda; naziv naselja nikada se ne koristi kao zamjenski naziv poštanskog ureda. Zasebni službeni popis poštanskih ureda primarni je izvor prijedloga poštanskog broja; eksplicitne veze `postalOffice` / `nazivPu` iz šifrarnika naselja služe kao dopuna za nedostajuće brojeve.
+**Trenutačna verzija: 2.4.22.** Prvi korak s podacima o platitelju u cijelosti je neobvezan. Poštanski autocomplete koristi `brojPu` i `nazivPu` kao izričitu vezu između naselja i odredišnog ureda; naziv naselja nikada se ne koristi kao zamjenski naziv poštanskog ureda. Zasebni službeni popis poštanskih ureda primarni je izvor prijedloga poštanskog broja; eksplicitne veze `postalOffice` / `nazivPu` iz šifrarnika naselja služe kao dopuna za nedostajuće brojeve.
 
 Projekt sadrži dvije inačice aplikacije:
 
@@ -49,7 +49,7 @@ Uobičajeni rad aplikacije odvija se lokalno u pregledniku. Uneseni podaci ne š
 
 Obrazac je podijeljen u tri koraka:
 
-1. **Platitelj** – neobvezni ime i prezime ili naziv, adresa, poštanski broj i mjesto. Korak se može preskočiti bez unosa ijednog podatka: klikom na „Nastavi” ili izravno klikom na korak „Primatelj” u navigaciji iznad obrasca. Ako se pojedino polje ipak ispuni, njegova se duljina, format i međusobna usklađenost unesenih poštanskih podataka provjeravaju.
+1. **Platitelj** – neobvezni ime i prezime ili naziv, adresa, poštanski broj i mjesto. Korak se može preskočiti bez unosa ijednog podatka. Navigacija iznad obrasca dopušta izravan pristup svakom sljedećem koraku čim su svi prethodni koraci valjani; pri pokušaju preskakanja nevaljanog koraka aplikacija otvara prvi korak s pogreškom i fokusira nevaljano polje. Ako se pojedino polje platitelja ispuni, njegova se duljina, format i međusobna usklađenost unesenih poštanskih podataka provjeravaju.
 2. **Primatelj** – ime i prezime ili naziv, adresa, poštanski broj i mjesto te IBAN primatelja.
 3. **Plaćanje** – iznos, valuta, šifra namjene, model i poziv na broj te opis plaćanja.
 
@@ -242,7 +242,7 @@ Skripta provjerava najmanje 1000 zapisa naselja, najmanje 500 jedinstvenih pošt
 
 ### Šifre namjene
 
-`src/data/purpose-codes.js` sadrži lokalni skup četveroslovnih šifri namjene. Aplikacija omogućuje prijedloge i provjerava da unesena vrijednost postoji u tom skupu.
+`src/data/purpose-codes.js` sadrži lokalni skup četveroslovnih šifri namjene i hrvatske nazive iz HUB-ova objavljenog popisa. Autocomplete prikazuje oznaku i naziv (primjerice `COST — Troškovi`), ali u HUB3A zapis sprema se samo četveroslovna šifra; pretraživanje obuhvaća i oznaku i naziv.
 
 ### Valuta
 
@@ -455,7 +455,7 @@ Statička Pages inačica koristi standardne pregledničke tehnologije i lokalno 
 
 ---
 
-*Dokumentacija odgovara strukturi izdanja 2.4.17. Prije produkcijske uporabe provjerite aktualnost vanjskih specifikacija i osvježite primarni šifrarnik „Naselje i odredišni poštanski ured”. Dopunski imenik fizičkih ureda nije obvezan.*
+*Dokumentacija odgovara strukturi izdanja 2.4.22. Prije produkcijske uporabe provjerite aktualnost vanjskih specifikacija i osvježite primarni šifrarnik „Naselje i odredišni poštanski ured”. Dopunski imenik fizičkih ureda nije obvezan.*
 
 
 ## Izdanje 2.4.9 – popravci testova instalacije
@@ -518,6 +518,16 @@ Pri svakom izdanju povećajte `version` u `package.json`, a zatim pokrenite `npm
 - Time su lijeva i desna strana zrcalno simetrične i na mobilnim zaslonima, gdje se dubina donjeg spoja smanjuje. Gornji lijevi i desni kut ostaju jednaki.
 - Nisu mijenjani širina tabova, njihov vodoravni raspored, dimenzije oznaka ni desktop dizajn.
 - `pages:sync` postavlja nove cache-busting oznake `?v=2.4.17`.
+
+
+## Izdanje 2.4.22 – navigacija koracima i dosljedniji tabovi
+
+- Navigacija dopušta izravan klik na treći korak čim su svi prethodni koraci valjani. Nakon povratka s trećeg na drugi korak, tab trećeg koraka ostaje dostupan dok su podaci primatelja valjani; ako nisu, navigacija otvara prvi korak s pogreškom i fokusira nevaljano polje.
+- Provjera preduvjeta zajednička je React i statičkoj GitHub Pages inačici. Neobvezna polja platitelja ne blokiraju prijelaz kada su prazna, ali djelomično unesene nevaljane vrijednosti blokiraju ga.
+- Sve tri oznake koraka koriste isti oblik i round-out spoj s karticom obrasca. Aktivni, dovršeni, dostupni i nedostupni koraci razlikuju se bojom, a ne osnovnom geometrijom. U fallback prikazu bez podrške za CSS `shape()` svi tabovi zadržavaju jednake zaobljene gornje kutove i ravni donji spoj.
+- Status prepoznate banke ostaje u jednom retku uz statusnu točku; dulji tekst prelama se unutar vlastitog bloka, bez prebacivanja ispod točke.
+- Prijedlozi šifre namjene prikazuju četveroslovni kod i hrvatski naziv iz HUB-ova objavljenog popisa. Pretraživanje radi po kodu i nazivu, a u HUB3A zapisu ostaje samo kod.
+- Dodani su regresijski testovi za navigaciju, pretraživanje/oznake šifri namjene, status banke i zajedničku geometriju tabova. `pages:sync` postavlja nove cache-busting oznake `?v=2.4.22`.
 
 
 ## Izdanje 2.4.21 – poravnanje oznaka koraka i obvezna polja

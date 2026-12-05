@@ -4,10 +4,10 @@
 
 - **Valuta:** HUB 3A koristi EUR. Valuta je prikazana kao nepromjenjivo polje (`readonly`) iste širine, visine, tipografije i poravnanja kao ostala polja. Nema autocompletea jer nema izbora.
 - **Model i poziv na broj:** model je odvojeno validiran i pogreška se prikazuje uz model. Promjena modela uklanja zastarjelu pogrešku poziva na broj. HR99 automatski prazni i onemogućuje poziv na broj.
-- **Šifra namjene:** prijedlozi dolaze iz lokalnog šifrarnika, a ručno upisana vrijednost provjerava se prema tom popisu. Prazno polje koristi COST kao zadanu vrijednost.
+- **Šifra namjene:** prijedlozi prikazuju četveroslovnu oznaku i hrvatski naziv iz HUB-ova objavljenog popisa. Pretraživanje obuhvaća oboje, ali odabirom se pohranjuje samo kod. Prazno polje koristi COST kao zadanu vrijednost.
 - **Poštanski broj i mjesto:** povezani su, ali se ne pogađa poštanski broj kada mjesto odgovara više zapisa. Brisanje jednog polja uklanja zastarjelu vrijednost drugoga. Poznati parovi međusobno se provjeravaju.
-- **IBAN i banka:** banka se prepoznaje iz VBDI-ja u hrvatskom IBAN-u. Narančasta točka označava da još nema 11 znakova potrebnih za izdvajanje VBDI-ja, zelena označava prepoznat VBDI, a crvena neprepoznat VBDI. Povratna informacija objavljuje se pristupačnim statusnim elementom.
-- **Višekoračni obrazac:** prikazuje se samo aktivni korak; sljedeći se otvara nakon uspješne validacije. Koraci koji još nisu dosegnuti ne mogu se otvoriti iz navigacije. Statički ulazni modul i njegov lokalni autocomplete modul provjeravaju se i na postojanje svih uvoznih putanja.
+- **IBAN i banka:** banka se prepoznaje iz VBDI-ja u hrvatskom IBAN-u. Narančasta točka označava da još nema 11 znakova potrebnih za izdvajanje VBDI-ja, zelena označava prepoznat VBDI, a crvena neprepoznat VBDI. Povratna informacija objavljuje se pristupačnim statusnim elementom; točka ostaje uz tekst, koji se prelama unutar svojeg bloka.
+- **Navigacija koracima:** sva tri taba imaju isti oblik i round-out spoj s karticom; aktivni, dovršeni, dostupni i nedostupni koraci razlikuju se bojom. Prikazuje se samo sadržaj aktivnog koraka. Iz navigacije je dopušten izravan pristup svakom sljedećem koraku kada su svi prethodni koraci valjani; pokušaj preskakanja nevaljanog koraka otvara prvi korak s pogreškom. Prazna polja platitelja ne blokiraju prijelaz, ali djelomično unesene nevaljane vrijednosti se provjeravaju. Statička inačica koristi istu validacijsku funkciju kao React.
 - **Prazni elementi:** prazne globalne poruke, poruke pogreške i sirovi zapis ne zauzimaju prostor niti prikazuju okvir.
 - **Poštanski unos:** autocomplete predlaže lokalne zapise, ali ručni unos ostaje dopušten za naselja koja nisu u trenutačnom šifrarniku.
 
@@ -113,6 +113,15 @@ Izvor tehnike: [Master.dev – Modern CSS Round-Out Tabs](https://blog.master.de
 - Za prvi korak uklanja se gornje lijevo zaobljenje obrasca, a za treći korak gornje desno. Drugi korak ne mijenja geometriju gornjih kutova.
 - Mobilni stepper dobiva veći vodoravni padding kako tekst i broj ne bi izgledali priljubljeno uz bočne rubove aktivnog taba.
 - Provjereno je da su React i statički CSS identični te da se klasa obrasca ažurira pri promjeni koraka.
+
+
+## Izdanje 2.4.22 – navigacija, prikaz šifri i tabovi
+
+Treći korak sada se može otvoriti klikom na njegov tab iz bilo kojeg prethodnog koraka, ali samo kada su svi preduvjeti valjani. Provjera prolazi redom kroz podatke platitelja i primatelja. Ako se pronađe pogreška, sučelje otvara pripadajući korak, prikazuje poruku i fokusira prvo nevaljano polje. Isto pravilo provodi se u React/Vite i statičkoj inačici.
+
+Sva tri taba koriste zajedničku round-out geometriju, uključujući preglednike koji ne podržavaju CSS `shape()` — ondje fallback također zadržava jednake zaobljene gornje kutove i ravni donji rub. Razlikuju se samo boje stanja.
+
+Statusna točka banke ostaje lijevo od tekstualnog bloka; dugačak naziv banke ili poruka prelama se unutar bloka, a ne ispod točke. Prijedlozi šifri namjene prikazuju kod i hrvatski naziv, no odabrana vrijednost i dalje je samo četveroslovni kod.
 
 
 ## Izdanje 2.4.21 – stabilno poravnanje oznaka i obvezna polja

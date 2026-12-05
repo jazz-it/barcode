@@ -127,38 +127,48 @@ h1 {
 }
 
 .stepper__item {
+  --tab-outline: var(--line);
+  --tab-surface: rgba(255,255,255,0.72);
+  --tab-color: var(--muted);
+  position: relative;
+  isolation: isolate;
+  z-index: 0;
   display: flex;
   align-items: center;
   gap: 11px;
   min-width: 0;
+  margin-bottom: -1px;
   padding: 13px 15px;
   text-align: left;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  color: var(--muted);
-  background: rgba(255,255,255,0.72);
+  border: 1px solid var(--tab-outline);
+  border-bottom-color: var(--surface);
+  border-radius: 14px 14px 0 0;
+  color: var(--tab-color);
+  background: var(--tab-surface);
   cursor: default;
   transition: border-color .16s ease, background .16s ease, color .16s ease;
 }
 
 .stepper__item:disabled { opacity: 0.72; }
 .stepper__item:not(:disabled) { cursor: pointer; }
-/* Fallback tab: top corners remain rounded, while its lower edge joins the card. */
 .stepper__item.is-current {
-  position: relative;
-  isolation: isolate;
-  z-index: 1;
-  margin-bottom: -1px;
-  border-color: var(--card-border);
-  border-bottom-color: var(--surface);
-  border-radius: 14px 14px 0 0;
-  background: var(--surface);
-  color: var(--brand);
+  --tab-outline: var(--card-border);
+  --tab-surface: var(--surface);
+  --tab-color: var(--brand);
+  z-index: 3;
   box-shadow: none;
 }
-.stepper__item.is-complete { border-color: #b8d9cf; background: #f4fbf8; color: #17684f; }
-.stepper__item.is-available { border-color: #c4d5e5; background: rgba(255,255,255,.9); }
-.stepper__item.is-available:hover { border-color: #8eabc8; color: var(--brand); }
+.stepper__item.is-complete {
+  --tab-outline: #b8d9cf;
+  --tab-surface: #f4fbf8;
+  --tab-color: #17684f;
+}
+.stepper__item.is-available {
+  --tab-outline: #c4d5e5;
+  --tab-surface: rgba(255,255,255,.9);
+  --tab-color: var(--brand);
+}
+.stepper__item.is-available:hover { --tab-outline: #8eabc8; --tab-color: var(--brand); }
 
 .stepper__number {
   width: 31px;
@@ -297,8 +307,8 @@ section { min-width: 0; }
 .field--iban .field { margin-bottom: 0; }
 .bank-match {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  flex-wrap: nowrap;
+  align-items: flex-start;
   gap: 7px;
   margin: 9px 0 0;
   color: #456276;
@@ -306,7 +316,8 @@ section { min-width: 0; }
 }
 .bank-match strong { color: #17684f; }
 .bank-code { padding: 2px 6px; border-radius: 5px; background: #eef6f3; color: #17684f; font-size: .72rem; font-weight: 700; }
-.status-dot { width: 7px; height: 7px; display: inline-block; flex: 0 0 7px; border-radius: 50%; background: #17976d; }
+.status-dot { width: 7px; height: 7px; display: inline-block; flex: 0 0 7px; margin-top: .43em; border-radius: 50%; background: #17976d; }
+.bank-status-text { flex: 1 1 auto; min-width: 0; }
 
 .form-actions {
   display: flex;
@@ -514,11 +525,30 @@ section { min-width: 0; }
 :root[data-theme="dark"] .page-footer,
 :root[data-theme="dark"] .privacy-note { color: var(--muted); }
 :root[data-theme="dark"] .field label { color: #d7e2ee; }
-:root[data-theme="dark"] .stepper__item { color: var(--muted); border-color: var(--line); background: #172536; }
-:root[data-theme="dark"] .stepper__item.is-current { color: var(--brand); border-color: var(--card-border); border-bottom-color: var(--surface); background: var(--surface); box-shadow: none; }
-:root[data-theme="dark"] .stepper__item.is-complete { color: #8dd9bc; border-color: #3c6c5a; background: #1a342e; }
-:root[data-theme="dark"] .stepper__item.is-available { color: #d6e5f4; border-color: #526d88; background: #203348; }
-:root[data-theme="dark"] .stepper__item.is-available:hover { border-color: #82a6ca; color: #f0f7ff; }
+:root[data-theme="dark"] .stepper__item {
+  --tab-outline: var(--line);
+  --tab-surface: #172536;
+  --tab-color: var(--muted);
+}
+:root[data-theme="dark"] .stepper__item.is-current {
+  --tab-outline: var(--card-border);
+  --tab-surface: var(--surface);
+  --tab-color: var(--brand);
+}
+:root[data-theme="dark"] .stepper__item.is-complete {
+  --tab-outline: #3c6c5a;
+  --tab-surface: #1a342e;
+  --tab-color: #8dd9bc;
+}
+:root[data-theme="dark"] .stepper__item.is-available {
+  --tab-outline: #526d88;
+  --tab-surface: #203348;
+  --tab-color: #d6e5f4;
+}
+:root[data-theme="dark"] .stepper__item.is-available:hover {
+  --tab-outline: #82a6ca;
+  --tab-color: #f0f7ff;
+}
 :root[data-theme="dark"] .stepper__number { color: #c3d0de; background: #304357; }
 :root[data-theme="dark"] .stepper__item.is-complete .stepper__number { color: #b0f0d7; background: #285241; }
 :root[data-theme="dark"] .field input { color: var(--ink); background: var(--field-bg); border-color: var(--field-border); }
@@ -589,8 +619,7 @@ section { min-width: 0; }
   .theme-toggle__label { display: none; }
 
   .stepper { gap: 5px; margin-bottom: 0; }
-  .stepper__item { gap: 5px; min-width: 0; justify-content: center; padding: 8px 8px; border-radius: 10px; }
-  .stepper__item.is-current { border-radius: 10px 10px 0 0; }
+  .stepper__item { gap: 5px; min-width: 0; justify-content: center; padding: 8px 8px; border-radius: 10px 10px 0 0; }
   .section-heading > div:first-child { flex: 1 1 0; min-width: 0; }
   .section-heading .section-icon { flex: 0 0 46px; }
   .stepper__number { width: 25px; height: 25px; flex-basis: 25px; font-size: .72rem; }
@@ -619,8 +648,7 @@ section { min-width: 0; }
 @media (max-width: 390px) {
   .app-shell { padding-right: 11px; padding-left: 11px; }
   .stepper { gap: 4px; }
-  .stepper__item { padding-right: 5px; padding-left: 5px; }
-  .stepper__item.is-current { border-radius: 10px 10px 0 0; }
+  .stepper__item { padding-right: 5px; padding-left: 5px; border-radius: 10px 10px 0 0; }
   .form-card, .result-card { padding: 15px 12px; }
   .section-icon { width: 36px; height: 36px; flex-basis: 36px; }
   .button { padding: 9px 9px; font-size: .84rem; }
@@ -631,7 +659,7 @@ section { min-width: 0; }
 /*
  * Na mobilnim zaslonima zadržava se vodoravni raspored: sva tri taba imaju
  * potpuno jednaku fleksibilnu širinu, a broj i naziv ostaju u jednom retku.
- * Aktivni tab koristi isti round-out oblik kao na desktopu.
+ * Sva tri taba koriste isti round-out oblik kao na desktopu.
  */
 @media (max-width: 480px) {
   .stepper {
@@ -660,8 +688,8 @@ section { min-width: 0; }
     text-align: left;
   }
 
-  .stepper__item.is-current {
-    border-radius: 14px 14px 0 0;
+  .stepper__item {
+    border-radius: 10px 10px 0 0;
   }
 
   .stepper__number {
@@ -709,30 +737,25 @@ section { min-width: 0; }
 .form-card.form-card--step-2 { border-top-right-radius: 0; }
 
 /*
- * Round-out tab: cut the two lower corners into smooth curves so the active
- * step visually grows out of the form card. Browsers without shape() keep the
- * rounded-top fallback defined above.
+ * Sva tri taba koriste jednak round-out obris i isti spoj s karticom. Boje
+ * stanja određuju samo varijable --tab-outline i --tab-surface. Preglednici
+ * bez shape() zadržavaju zajednički zaobljeni fallback definiran iznad.
  * Technique: https://blog.master.dev/modern-css-round-out-tabs/
  */
 @supports (clip-path: shape(from bottom left, line to 100% 100%)) {
-  .stepper__item.is-current {
+  .stepper__item {
     border-color: transparent;
     border-radius: 0;
     background: transparent;
   }
 
-  .stepper__item.is-current::before,
-  .stepper__item.is-current::after {
+  .stepper__item::before,
+  .stepper__item::after {
     position: absolute;
     pointer-events: none;
     clip-path: shape(
       from var(--tab-top-girth) 100%,
-      /*
-       * Bočne stranice ostaju na samim rubovima elementa (x = 0 i x = 100%).
-       * Gornji lukovi zaobljuju samo kutove, a donji lukovi uvlače samo
-       * donje kutove prema obrascu. Horizontalni radijus ostaje tab-top-girth;
-       * tab-bottom-girth mijenja isključivo vertikalnu dubinu donjeg spoja.
-       */
+      /* Isti obris za sva tri taba; mijenjaju se samo njihove boje stanja. */
       curve to 0 calc(100% - var(--tab-bottom-girth)) with 0 100%,
       vline to var(--tab-top-girth),
       curve to var(--tab-top-girth) 0 with 0 0,
@@ -744,25 +767,20 @@ section { min-width: 0; }
     content: "";
   }
 
-  .stepper__item.is-current::before {
+  .stepper__item::before {
     --tab-top-girth: 10px;
     --tab-bottom-girth: 10px;
     z-index: -2;
     inset: -1px -1px -1px;
-    background: var(--card-border);
+    background: var(--tab-outline);
   }
 
-  .stepper__item.is-current::after {
+  .stepper__item::after {
     --tab-top-girth: 9px;
     --tab-bottom-girth: 9px;
     z-index: -1;
     inset: 0 0 -2px;
-    background: var(--surface);
-  }
-
-  :root[data-theme="dark"] .stepper__item.is-current {
-    border-color: transparent;
-    background: transparent;
+    background: var(--tab-surface);
   }
 }
 
@@ -773,8 +791,8 @@ section { min-width: 0; }
  */
 @media (max-width: 480px) {
   @supports (clip-path: shape(from bottom left, line to 100% 100%)) {
-    .stepper__item.is-current::before { --tab-bottom-girth: clamp(3px, 1vw, 4px); }
-    .stepper__item.is-current::after { --tab-bottom-girth: clamp(2px, 0.75vw, 3px); }
+    .stepper__item::before { --tab-bottom-girth: clamp(3px, 1vw, 4px); }
+    .stepper__item::after { --tab-bottom-girth: clamp(2px, 0.75vw, 3px); }
   }
 }
 

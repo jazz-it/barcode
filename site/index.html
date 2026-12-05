@@ -7,8 +7,8 @@
     <meta name="description" content="Generator HUB3A PDF417 barkoda za plaćanja u eurima u Republici Hrvatskoj." />
     <meta name="color-scheme" content="light dark" />
     <title>HUB3A – generator 2D barkoda</title>
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2.4.21" />
-    <link rel="stylesheet" href="./styles.css?v=2.4.21" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2.4.22" />
+    <link rel="stylesheet" href="./styles.css?v=2.4.22" />
   </head>
   <body>
     <main class="app-shell">
@@ -87,7 +87,7 @@
             <input id="iban" name="iban" autocomplete="off" inputmode="text" aria-describedby="iban-hint iban-error" maxlength="26" placeholder="HR00 0000 0000 0000 0000 0" spellcheck="false" required />
             <small class="field__hint" id="iban-hint">Hrvatski IBAN ima 21 znak. Razmaci se mogu upisati radi čitljivosti.</small>
             <small class="field__error" id="iban-error" data-error-for="iban" role="alert"></small>
-            <p class="bank-match is-hidden" id="bank-match" data-status="pending" role="status" aria-live="polite" aria-atomic="true"><span class="status-dot" aria-hidden="true"></span><span id="bank-status-text"></span></p>
+            <p class="bank-match is-hidden" id="bank-match" data-status="pending" role="status" aria-live="polite" aria-atomic="true"><span class="status-dot" aria-hidden="true"></span><span id="bank-status-text" class="bank-status-text"></span></p>
           </div>
           <div class="form-actions"><button type="button" class="button button--quiet" data-back>← Natrag</button><button type="button" class="button button--primary" data-next>Nastavi <span aria-hidden="true">→</span></button></div>
         </section>
@@ -99,9 +99,9 @@
             <div class="field field--readonly"><label id="currency-label" for="currency">Valuta</label><input id="currency" name="currency" value="EUR" readonly aria-describedby="currency-hint" /><small class="field__hint" id="currency-hint">Fiksna valuta HUB3A obrasca.</small></div>
             <div class="field autocomplete-field">
               <label for="purposeCode">Šifra namjene</label>
-              <div class="autocomplete__control"><input id="purposeCode" name="purposeCode" data-autocomplete="purpose-code" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="purpose-code-listbox" value="COST" maxlength="4" placeholder="npr. COST" autocomplete="off" aria-describedby="purposeCode-hint purposeCode-error" /><span class="autocomplete__indicator" aria-hidden="true">⌄</span></div>
+              <div class="autocomplete__control"><input id="purposeCode" name="purposeCode" data-autocomplete="purpose-code" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="purpose-code-listbox" value="COST" maxlength="80" placeholder="npr. COST ili troškovi" autocomplete="off" aria-describedby="purposeCode-hint purposeCode-error" /><span class="autocomplete__indicator" aria-hidden="true">⌄</span></div>
               <div class="autocomplete__listbox is-hidden" id="purpose-code-listbox" role="listbox" aria-label="Dopuštene šifre namjene"></div>
-              <small class="field__hint" id="purposeCode-hint">Ako polje ostavite praznim, koristi se zadana šifra COST.</small><small class="field__error" id="purposeCode-error" data-error-for="purposeCode" role="alert"></small>
+              <small class="field__hint" id="purposeCode-hint">Pretražite po šifri ili nazivu; u HUB3A zapis ulazi samo šifra. Prazno polje koristi COST.</small><small class="field__error" id="purposeCode-error" data-error-for="purposeCode" role="alert"></small>
             </div>
             <div class="field autocomplete-field">
               <label for="model">Model poziva na broj<span class="field__required" aria-hidden="true"> *</span></label>
@@ -133,9 +133,9 @@
         <button type="button" class="text-button" id="reset">Očisti obrazac</button>
       </footer>
     </main>
-    <script src="./js/libbcmath.js?v=2.4.21"></script>
-    <script src="./js/bcmath.js?v=2.4.21"></script>
-    <script src="./js/pdf417.js?v=2.4.21"></script>
-    <script type="module" src="./app.js?v=2.4.21"></script>
+    <script src="./js/libbcmath.js?v=2.4.22"></script>
+    <script src="./js/bcmath.js?v=2.4.22"></script>
+    <script src="./js/pdf417.js?v=2.4.22"></script>
+    <script type="module" src="./app.js?v=2.4.22"></script>
   </body>
 </html>

@@ -200,6 +200,26 @@ export function validateStepTwo(form, knownPlaces = []) {
   return errors;
 }
 
+/**
+ * Provjerava sve korake koji prethode ciljnom koraku. Vraća prvi korak s
+ * pogreškama kako bi navigacija mogla prikazati upravo taj obrazac i fokusirati
+ * prvo nevaljano polje. Platitelj je neobvezan, ali djelomično uneseni podaci
+ * i dalje moraju biti međusobno valjani.
+ */
+export function validateBeforeStep(targetStep, form, knownPlaces = []) {
+  const validators = [
+    () => validateStepOne(form, knownPlaces),
+    () => validateStepTwo(form, knownPlaces)
+  ];
+
+  for (let index = 0; index < Math.min(Math.max(0, targetStep), validators.length); index += 1) {
+    const errors = validators[index]();
+    if (Object.keys(errors).length) return { step: index, errors };
+  }
+
+  return null;
+}
+
 export function validateStepThree(form) {
   const errors = {};
   const currency = String(form.currency ?? '').trim().toUpperCase();
