@@ -113,3 +113,12 @@ Izvor tehnike: [Master.dev – Modern CSS Round-Out Tabs](https://blog.master.de
 - Za prvi korak uklanja se gornje lijevo zaobljenje obrasca, a za treći korak gornje desno. Drugi korak ne mijenja geometriju gornjih kutova.
 - Mobilni stepper dobiva veći vodoravni padding kako tekst i broj ne bi izgledali priljubljeno uz bočne rubove aktivnog taba.
 - Provjereno je da su React i statički CSS identični te da se klasa obrasca ažurira pri promjeni koraka.
+
+
+## Izdanje 2.4.20 – puna vizualna širina aktivnog taba
+
+Na mobilnoj snimci zaslona aktivni prvi tab izgledao je uži od preostala dva iako su svi Flexbox elementi imali jednaku širinu. Uzrok je bio u putanji `clip-path: shape()`: gornji lukovi prelazili su u okomite stranice pomaknute prema unutra za radijus zaobljenja. Zato je vidljiva bočna granica aktivnog taba bila uvučena s obje strane.
+
+Putanja je izmijenjena tako da obje okomite stranice ostaju na koordinatama `x = 0` i `x = 100%`. Zaobljenje gornjih kutova i donji round-out lukovi ostaju, a mobilna vrijednost `--tab-bottom-girth` i dalje mijenja samo vertikalnu dubinu donjeg spoja. Time se vizualna širina aktivnog taba poklapa s njegovom Flexbox širinom i s lijevim/desnim rubom obrasca.
+
+Regresijski test provjerava obje rubne koordinate, simetriju geometrije i podudarnost React CSS-a sa statičkom Pages inačicom. Testiranje CSS-a ne zamjenjuje završnu provjeru na fizičkom Pixelu 8 u Firefoxu.

@@ -90,22 +90,27 @@ test('mobilni stepper zadržava broj i naziv u jednom retku te svim tabovima daj
   assert.match(narrow, /\.stepper__number\s*\{[^}]*flex-basis:\s*21px/s);
 });
 
-test('mobilni round-out oblik koristi isti vodoravni radijus lijevo i desno', async () => {
+test('round-out geometrija čuva punu širinu aktivnog taba i simetrično uvlači samo donje kutove', async () => {
   const css = await styles();
   const shapeStart = css.indexOf('@supports (clip-path: shape(');
   const shapeEnd = css.indexOf('@media (prefers-reduced-motion', shapeStart);
   const shape = css.slice(shapeStart, shapeEnd);
 
-  // Lijevi i desni donji luk moraju koristiti isti top-girth u osi X.
-  // Bottom-girth smije mijenjati samo dubinu (osu Y) donjeg spoja.
-  assert.match(shape, /curve to var\(--tab-top-girth\) calc\(100% - var\(--tab-bottom-girth\)\) with var\(--tab-top-girth\) 100%/);
-  assert.match(shape, /curve to 100% 100% with calc\(100% - var\(--tab-top-girth\)\) 100%/);
-  assert.doesNotMatch(shape, /curve to var\(--tab-bottom-girth\) calc\(100% - var\(--tab-bottom-girth\)\) with var\(--tab-bottom-girth\) 100%/);
-  assert.doesNotMatch(shape, /with calc\(100% - var\(--tab-bottom-girth\)\) 100%/);
+  // Obje bočne stranice moraju ležati na vanjskim rubovima širine elementa.
+  assert.match(shape, /from var\(--tab-top-girth\) 100%/);
+  assert.match(shape, /curve to 0 calc\(100% - var\(--tab-bottom-girth\)\) with 0 100%/);
+  assert.match(shape, /vline to var\(--tab-top-girth\)/);
+  assert.match(shape, /curve to var\(--tab-top-girth\) 0 with 0 0/);
+  assert.match(shape, /curve to 100% var\(--tab-top-girth\) with 100% 0/);
+  assert.match(shape, /vline to calc\(100% - var\(--tab-bottom-girth\)\)/);
+  assert.match(shape, /curve to calc\(100% - var\(--tab-top-girth\)\) 100% with 100% 100%/);
 
-  // Gornji radijus ostaje simetričan i odvojen od mobilne dubine donjeg spoja.
+  // Horizontalni radijus donjih lukova ostaje tab-top-girth; donja vrijednost
+  // mijenja samo koordinatu Y, pa mobilno smanjenje ne sužava tab.
   assert.match(shape, /--tab-top-girth:\s*10px/);
   assert.match(shape, /--tab-top-girth:\s*9px/);
+  assert.match(shape, /curve to 0 calc\(100% - var\(--tab-bottom-girth\)\) with 0 100%/);
+  assert.doesNotMatch(shape, /curve to var\(--tab-bottom-girth\) calc\(100% - var\(--tab-bottom-girth\)\)/);
   const mobile = css.slice(css.indexOf('@media (max-width: 480px)'), shapeEnd);
   assert.match(mobile, /--tab-bottom-girth:\s*clamp\(3px, 1vw, 4px\)/);
   assert.match(mobile, /--tab-bottom-girth:\s*clamp\(2px, 0\.75vw, 3px\)/);

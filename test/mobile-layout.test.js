@@ -61,7 +61,7 @@ test('mobilni round-out smanjuje samo donje lukove i čuva desktopno zaobljenje 
   assert.match(shape, /--tab-top-girth:\s*9px/);
   assert.match(shape, /--tab-bottom-girth:\s*9px/);
   assert.match(shape, /vline to var\(--tab-top-girth\)/);
-  assert.match(shape, /curve to calc\(var\(--tab-top-girth\) \* 2\) 0/);
+  assert.match(shape, /curve to var\(--tab-top-girth\) 0 with 0 0/);
   assert.match(shape, /vline to calc\(100% - var\(--tab-bottom-girth\)\)/);
 
   const mobileOverride = css.slice(css.lastIndexOf('/*\n * Na mobitelu smanjuju se samo donji lukovi'));

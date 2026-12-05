@@ -25,6 +25,22 @@ function gitPathExists(cwd, revisionPath) {
   return result.status === 0;
 }
 
+// Integracijski testovi moraju imati deterministički početni paket: lokalni
+// radni primjerak može već sadržavati puni šifrarnik nakon postal:refresh.
+// Time testovi provjeravaju baš migraciju iz početnog ZIP-a, a ne ovise o
+// tome koji su podaci slučajno bili prisutni u direktoriju iz kojeg se testiraju.
+async function resetPackagePostalDataToSeed(packageCopy) {
+  const seedPlaces = [{ postalCode: '10000', city: 'Zagreb', postalOffice: 'Zagreb' }];
+  const seedOffices = [{ postalCode: '10000', postalOffice: 'Zagreb', city: 'Zagreb' }];
+  const metaPath = join(packageCopy, 'src/data/data-meta.json');
+  const meta = JSON.parse(await readFile(metaPath, 'utf8'));
+  meta.postalPlaces = { status: 'seed', records: seedPlaces.length };
+  meta.postalOffices = { status: 'seed', records: seedOffices.length };
+  await writeFile(join(packageCopy, 'src/data/postal-places.json'), `${JSON.stringify(seedPlaces)}\n`);
+  await writeFile(join(packageCopy, 'src/data/postal-offices.json'), `${JSON.stringify(seedOffices)}\n`);
+  await writeFile(metaPath, `${JSON.stringify(meta, null, 2)}\n`);
+}
+
 async function createRemoteAndClone(sandbox) {
   const seed = join(sandbox, 'seed');
   const bare = join(sandbox, 'origin.git');
@@ -91,17 +107,8 @@ test('install.sh interaktivno orkestrira sinkronizaciju i push grana main i gh-p
   const packageCopy = join(sandbox, 'barcode-generator-hr');
   await cp(packageRoot, packageCopy, { recursive: true });
 
-  // Uvijek simuliraj mali početni ZIP. Test ne smije ovisiti o tome je li
-  // stvarni paket na kojem se test pokreće već dobio potpuniji šifrarnik.
-  const seedPlaces = [{ postalCode: '10000', city: 'Zagreb', postalOffice: 'Zagreb' }];
-  const seedOffices = [{ postalCode: '10000', postalOffice: 'Zagreb', city: 'Zagreb' }];
-  const seedMetaPath = join(packageCopy, 'src/data/data-meta.json');
-  const seedMeta = JSON.parse(await readFile(seedMetaPath, 'utf8'));
-  seedMeta.postalPlaces = { status: 'seed', records: seedPlaces.length };
-  seedMeta.postalOffices = { status: 'seed', records: seedOffices.length };
-  await writeFile(join(packageCopy, 'src/data/postal-places.json'), `${JSON.stringify(seedPlaces)}\n`);
-  await writeFile(join(packageCopy, 'src/data/postal-offices.json'), `${JSON.stringify(seedOffices)}\n`);
-  await writeFile(seedMetaPath, `${JSON.stringify(seedMeta, null, 2)}\n`);
+  // Uvijek simuliraj mali početni ZIP, neovisno o lokalnom stanju podataka.
+  await resetPackagePostalDataToSeed(packageCopy);
 
   const completePlaces = Array.from({ length: 1200 }, (_, index) => ({
     postalCode: String(10000 + index).padStart(5, '0'),
@@ -192,35 +199,9 @@ test('install.sh sprema prekinutu prethodnu sinkronizaciju u stash i sam nastavl
   const { target, bare } = await createRemoteAndClone(sandbox);
   const packageCopy = join(sandbox, 'barcode-generator-hr');
   await cp(packageRoot, packageCopy, { recursive: true });
-
-  // Test mora biti determinističan, neovisno o tome sadrži li
-  // stvarni paket već potpunu bazu nakon prethodnog oporavka.
-  const seedPlaces = Array.from({ length: 60 }, (_, index) => ({
-    postalCode: String(10000 + index),
-    city: `POČETNO-NASELJE-${index}`
-  }));
-  seedPlaces[0] = { postalCode: '10000', city: 'Zagreb' };
-
-  const seedOffices = [{
-    postalCode: '48000',
-    postalOffice: 'Koprivnica',
-    city: 'Koprivnica'
-  }];
-
-  const metaPath = join(packageCopy, 'src/data/data-meta.json');
-  const seedMeta = JSON.parse(await readFile(metaPath, 'utf8'));
-  seedMeta.postalPlaces = { status: 'seed', records: 60 };
-  seedMeta.postalOffices = { status: 'seed', records: 1 };
-
-  await writeFile(
-    join(packageCopy, 'src/data/postal-places.json'),
-    `${JSON.stringify(seedPlaces)}\n`
-  );
-  await writeFile(
-    join(packageCopy, 'src/data/postal-offices.json'),
-    `${JSON.stringify(seedOffices)}\n`
-  );
-  await writeFile(metaPath, `${JSON.stringify(seedMeta)}\n`);
+  // I ovaj scenarij mora početi od istog malog ZIP-a. Bez toga bi test pao
+  // na paketu koji je prethodno dobio puni (i bolji) šifrarnik od 6784 zapisa.
+  await resetPackagePostalDataToSeed(packageCopy);
 
   // Simuliraj nepotpuni prethodni rsync na main: izmijenjeni tracked README,
   // nove datoteke te potpuni poštanski šifrarnik koji još nije commitan.
