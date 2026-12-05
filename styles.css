@@ -716,19 +716,20 @@ section { min-width: 0; }
     position: absolute;
     pointer-events: none;
     clip-path: shape(
-      from bottom left,
+      from var(--tab-top-girth) 100%,
       /*
-       * Horizontalni radijus obje strane uvijek prati tab-top-girth; samo se
-       * vertikalna dubina donjeg spoja prilagođava tab-bottom-girth. Time su
-       * lijeva i desna geometrija zrcalno simetrične i kad su vrijednosti različite.
+       * Bočne stranice ostaju na samim rubovima elementa (x = 0 i x = 100%).
+       * Gornji lukovi zaobljuju samo kutove, a donji lukovi uvlače samo
+       * donje kutove prema obrascu. Horizontalni radijus ostaje tab-top-girth;
+       * tab-bottom-girth mijenja isključivo vertikalnu dubinu donjeg spoja.
        */
-      curve to var(--tab-top-girth) calc(100% - var(--tab-bottom-girth)) with var(--tab-top-girth) 100%,
+      curve to 0 calc(100% - var(--tab-bottom-girth)) with 0 100%,
       vline to var(--tab-top-girth),
-      curve to calc(var(--tab-top-girth) * 2) 0 with var(--tab-top-girth) 0,
-      hline to calc(100% - calc(var(--tab-top-girth) * 2)),
-      curve to calc(100% - var(--tab-top-girth)) var(--tab-top-girth) with calc(100% - var(--tab-top-girth)) 0,
+      curve to var(--tab-top-girth) 0 with 0 0,
+      hline to calc(100% - var(--tab-top-girth)),
+      curve to 100% var(--tab-top-girth) with 100% 0,
       vline to calc(100% - var(--tab-bottom-girth)),
-      curve to 100% 100% with calc(100% - var(--tab-top-girth)) 100%
+      curve to calc(100% - var(--tab-top-girth)) 100% with 100% 100%
     );
     content: "";
   }
