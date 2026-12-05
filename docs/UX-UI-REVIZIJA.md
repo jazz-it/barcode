@@ -115,6 +115,13 @@ Izvor tehnike: [Master.dev – Modern CSS Round-Out Tabs](https://blog.master.de
 - Provjereno je da su React i statički CSS identični te da se klasa obrasca ažurira pri promjeni koraka.
 
 
+## Izdanje 2.4.21 – stabilno poravnanje oznaka i obvezna polja
+
+Brojčana oznaka koraka više se ne centrira prema ukupnoj visini sadržaja zaglavlja. `.section-heading` koristi poravnanje uz gornji rub, pa oznake `01`, `02` i `03` ostaju na istoj vertikalnoj poziciji i kada se naslov prelama ili je sadržaj jednog koraka viši.
+
+Dugi opis u prvom koraku uklonjen je. Obvezna polja sada imaju crvenu zvjezdicu uz naziv, a kratka legenda „* Obvezno polje” objašnjava oznaku. Polja bez zvjezdice neobvezna su; izvorni HTML/React atribut `required` ostaje na svim obveznim kontrolama. Promjena je usklađena u React i GitHub Pages inačici te u svijetloj i tamnoj temi.
+
+
 ## Izdanje 2.4.20 – puna vizualna širina aktivnog taba
 
 Na mobilnoj snimci zaslona aktivni prvi tab izgledao je uži od preostala dva iako su svi Flexbox elementi imali jednaku širinu. Uzrok je bio u putanji `clip-path: shape()`: gornji lukovi prelazili su u okomite stranice pomaknute prema unutra za radijus zaobljenja. Zato je vidljiva bočna granica aktivnog taba bila uvučena s obje strane.

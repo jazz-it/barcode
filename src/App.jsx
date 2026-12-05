@@ -56,6 +56,14 @@ function focusFirstError(errorMap) {
   window.requestAnimationFrame(() => document.getElementById(elementId)?.focus());
 }
 
+function FieldLabel({ htmlFor, label, required }) {
+  return (
+    <label htmlFor={htmlFor}>
+      {label}{required && <span className="field__required" aria-hidden="true"> *</span>}
+    </label>
+  );
+}
+
 function Field({ id, label, value, onChange, error, hint, ...inputProps }) {
   const errorId = `${id}-error`;
   const hintId = `${id}-hint`;
@@ -63,7 +71,7 @@ function Field({ id, label, value, onChange, error, hint, ...inputProps }) {
 
   return (
     <div className={`field ${error ? 'field--invalid' : ''}`}>
-      <label htmlFor={id}>{label}</label>
+      <FieldLabel htmlFor={id} label={label} required={inputProps.required} />
       <input
         id={id}
         name={id}
@@ -129,7 +137,7 @@ function AutocompleteField({
 
   return (
     <div className={`field autocomplete-field ${error ? 'field--invalid' : ''}`}>
-      <label htmlFor={id}>{label}</label>
+      <FieldLabel htmlFor={id} label={label} required={inputProps.required} />
       <div className="autocomplete__control">
         <input
           id={id}
@@ -493,10 +501,10 @@ function App() {
           <section aria-labelledby="payer-title">
             <div className="section-heading">
               <div>
-              <p className="eyebrow">KORAK 1 OD 3</p>
-              <h2 id="payer-title" tabIndex={-1} ref={(node) => { headingRefs.current[0] = node; }}>Podaci o platitelju</h2>
-              <p className="step-intro">Sva polja u ovom koraku su neobvezna. Možete nastaviti bez unosa.</p>
-            </div>
+                <p className="eyebrow">KORAK 1 OD 3</p>
+                <h2 id="payer-title" tabIndex={-1} ref={(node) => { headingRefs.current[0] = node; }}>Podaci o platitelju</h2>
+                <p className="field-legend"><span aria-hidden="true">*</span> Obvezno polje</p>
+              </div>
               <span className="section-icon" aria-hidden="true">01</span>
             </div>
             <div className="field-grid">
@@ -513,7 +521,11 @@ function App() {
         {step === 1 && (
           <section aria-labelledby="recipient-title">
             <div className="section-heading">
-              <div><p className="eyebrow">KORAK 2 OD 3</p><h2 id="recipient-title" tabIndex={-1} ref={(node) => { headingRefs.current[1] = node; }}>Podaci o primatelju</h2></div>
+              <div>
+                <p className="eyebrow">KORAK 2 OD 3</p>
+                <h2 id="recipient-title" tabIndex={-1} ref={(node) => { headingRefs.current[1] = node; }}>Podaci o primatelju</h2>
+                <p className="field-legend"><span aria-hidden="true">*</span> Obvezno polje</p>
+              </div>
               <span className="section-icon" aria-hidden="true">02</span>
             </div>
             <div className="field-grid">
@@ -559,7 +571,11 @@ function App() {
         {step === 2 && (
           <section aria-labelledby="payment-title">
             <div className="section-heading">
-              <div><p className="eyebrow">KORAK 3 OD 3</p><h2 id="payment-title" tabIndex={-1} ref={(node) => { headingRefs.current[2] = node; }}>Podaci o plaćanju</h2></div>
+              <div>
+                <p className="eyebrow">KORAK 3 OD 3</p>
+                <h2 id="payment-title" tabIndex={-1} ref={(node) => { headingRefs.current[2] = node; }}>Podaci o plaćanju</h2>
+                <p className="field-legend"><span aria-hidden="true">*</span> Obvezno polje</p>
+              </div>
               <span className="section-icon" aria-hidden="true">03</span>
             </div>
             <div className="field-grid field-grid--payment">
@@ -615,7 +631,7 @@ function App() {
                 hint={form.model === 'HR99' ? 'Model HR99 ne koristi poziv na broj.' : 'Ako poziv ima više dijelova, odvojite ih crticom (-).'}
               />
             </div>
-            <Field id="description" label="Opis plaćanja" value={form.description} onChange={(e) => updateForm('description', e.target.value)} error={errors.description} maxLength={35} placeholder="Svrha ili opis plaćanja" autoComplete="off" />
+            <Field id="description" label="Opis plaćanja" required value={form.description} onChange={(e) => updateForm('description', e.target.value)} error={errors.description} maxLength={35} placeholder="Svrha ili opis plaćanja" autoComplete="off" />
 
             <div className="form-actions">
               <button type="button" className="button button--quiet" onClick={moveBack}>← Natrag</button>

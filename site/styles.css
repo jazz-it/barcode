@@ -195,6 +195,8 @@ section { min-width: 0; }
   gap: 16px;
   margin-bottom: 25px;
 }
+/* Oznaka koraka ne smije ovisiti o visini opisa ili prelamanju naslova. */
+.section-heading { align-items: flex-start; }
 .section-heading h2:focus, .result-header h2:focus { outline: none; }
 .section-heading h2, .result-header h2 {
   margin: 0;
@@ -236,6 +238,14 @@ section { min-width: 0; }
   font-size: .83rem;
   font-weight: 700;
 }
+.field__required { color: var(--danger); font-weight: 850; }
+.field-legend {
+  margin: .28rem 0 0;
+  color: var(--muted);
+  font-size: .72rem;
+  line-height: 1.35;
+}
+.field-legend span { color: var(--danger); font-size: .9rem; font-weight: 850; }
 .field input {
   display: block;
   width: 100%;
@@ -783,12 +793,4 @@ section { min-width: 0; }
   .result-status { display: none; }
   .barcode-frame { min-height: 0; padding: 4mm; border: 0; }
   .barcode-canvas { width: min(100%, 90mm); max-width: 90mm; }
-}
-
-/* Kratka napomena u prvom, neobveznom koraku obrasca. */
-.step-intro {
-  margin: 0.45rem 0 0;
-  color: var(--text-muted, #6b7280);
-  font-size: 0.875rem;
-  line-height: 1.45;
 }

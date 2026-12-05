@@ -2,7 +2,7 @@
 
 Web-aplikacija za unos podataka platitelja, primatelja i plaćanja te generiranje PDF417 barkoda za hrvatski nalog za plaćanje HUB 3A.
 
-**Trenutačna verzija: 2.4.20.** Prvi korak s podacima o platitelju u cijelosti je neobvezan. Poštanski autocomplete koristi `brojPu` i `nazivPu` kao izričitu vezu između naselja i odredišnog ureda; naziv naselja nikada se ne koristi kao zamjenski naziv poštanskog ureda. Zasebni službeni popis poštanskih ureda primarni je izvor prijedloga poštanskog broja; eksplicitne veze `postalOffice` / `nazivPu` iz šifrarnika naselja služe kao dopuna za nedostajuće brojeve.
+**Trenutačna verzija: 2.4.21.** Prvi korak s podacima o platitelju u cijelosti je neobvezan. Poštanski autocomplete koristi `brojPu` i `nazivPu` kao izričitu vezu između naselja i odredišnog ureda; naziv naselja nikada se ne koristi kao zamjenski naziv poštanskog ureda. Zasebni službeni popis poštanskih ureda primarni je izvor prijedloga poštanskog broja; eksplicitne veze `postalOffice` / `nazivPu` iz šifrarnika naselja služe kao dopuna za nedostajuće brojeve.
 
 Projekt sadrži dvije inačice aplikacije:
 
@@ -518,6 +518,15 @@ Pri svakom izdanju povećajte `version` u `package.json`, a zatim pokrenite `npm
 - Time su lijeva i desna strana zrcalno simetrične i na mobilnim zaslonima, gdje se dubina donjeg spoja smanjuje. Gornji lijevi i desni kut ostaju jednaki.
 - Nisu mijenjani širina tabova, njihov vodoravni raspored, dimenzije oznaka ni desktop dizajn.
 - `pages:sync` postavlja nove cache-busting oznake `?v=2.4.17`.
+
+
+## Izdanje 2.4.21 – poravnanje oznaka koraka i obvezna polja
+
+- Oznake `01`, `02` i `03` poravnate su uz gornji rub zaglavlja, neovisno o visini sadržaja, opisu ili prelamanju naslova.
+- Uklonjen je dugi opis neobveznih podataka platitelja. Sva polja bez zvjezdice ostaju neobvezna.
+- Obvezna polja dobivaju crvenu zvjezdicu uz naziv, uz kratku legendu „* Obvezno polje”. Izvorni atribut `required` na kontrolama ostaje sačuvan radi validacije i pristupačnosti.
+- Isti prikaz primijenjen je u React/Vite aplikaciji i statičkoj GitHub Pages inačici.
+- `pages:sync` postavlja nove cache-busting oznake resursa na `?v=2.4.21`.
 
 
 ## Izdanje 2.4.20 – puna širina aktivnog mobilnog taba
