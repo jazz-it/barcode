@@ -2,7 +2,7 @@
 
 Web-aplikacija za unos podataka platitelja, primatelja i plaćanja te generiranje PDF417 barkoda za hrvatski nalog za plaćanje HUB 3A.
 
-**Trenutačna verzija: 2.4.22.** Prvi korak s podacima o platitelju u cijelosti je neobvezan. Poštanski autocomplete koristi `brojPu` i `nazivPu` kao izričitu vezu između naselja i odredišnog ureda; naziv naselja nikada se ne koristi kao zamjenski naziv poštanskog ureda. Zasebni službeni popis poštanskih ureda primarni je izvor prijedloga poštanskog broja; eksplicitne veze `postalOffice` / `nazivPu` iz šifrarnika naselja služe kao dopuna za nedostajuće brojeve.
+Prvi korak s podacima o platitelju u cijelosti je neobvezan. Poštanski autocomplete koristi `brojPu` i `nazivPu` kao izričitu vezu između naselja i odredišnog ureda; naziv naselja nikada se ne koristi kao zamjenski naziv poštanskog ureda. Zasebni službeni popis poštanskih ureda primarni je izvor prijedloga poštanskog broja; eksplicitne veze `postalOffice` / `nazivPu` iz šifrarnika naselja služe kao dopuna za nedostajuće brojeve.
 
 Projekt sadrži dvije inačice aplikacije:
 
@@ -346,6 +346,8 @@ npm run pages:sync
 
 Skripta sinkronizira zajedničke module i resurse, ali ne pretvara React komponente u statički JavaScript. Promjene sučelja napravljene samo u `src/App.jsx` treba zasebno prenijeti u `site/index.html` i `site/app.js`. Nakon toga pokrenite testove i provjerite objavljivu verziju.
 
+Pri promjeni statičkih resursa povećajte `version` u `package.json`, a zatim pokrenite `npm run pages:sync`. Skripta automatski dodaje `?v=<verzija>` CSS-u, JavaScriptu, faviconu i lokalnim ES-module uvozima. Time mobilni preglednici preuzimaju nove resurse umjesto da koriste staru predmemoriranu datoteku istog naziva. React/Vite produkcijska izgradnja zasebno koristi hashirane nazive resursa.
+
 ## Struktura projekta
 
 ```text
@@ -454,105 +456,3 @@ React inačica koristi:
 Statička Pages inačica koristi standardne pregledničke tehnologije i lokalno priložene JavaScript biblioteke. PDF417 biblioteka nalazi se u `public/js/` i `site/js/`, zajedno s tekstom licence GNU LGPL-3.0. Ostale ovisnosti imaju vlastite licence; pojedinosti su u datotekama licence i izvornoj dokumentaciji paketa.
 
 ---
-
-*Dokumentacija odgovara strukturi izdanja 2.4.22. Prije produkcijske uporabe provjerite aktualnost vanjskih specifikacija i osvježite primarni šifrarnik „Naselje i odredišni poštanski ured”. Dopunski imenik fizičkih ureda nije obvezan.*
-
-
-## Izdanje 2.4.9 – popravci testova instalacije
-
-- Integracijski testovi instalacijske skripte sada uklanjaju ANSI kontrolne sekvence prije tekstualnih usporedbi, pa nisu ovisni o bojama terminala.
-- Test migracije starog poštanskog šifrarnika samostalno stvara početne podatke, neovisno o tome sadrži li radni paket već puni šifrarnik nakon `npm run postal:refresh`.
-- Puna baza u stvarnom razvojnom projektu ostaje sačuvana; testne početne baze postoje samo u privremenim testnim direktorijima.
-
-
-## Izdanje 2.4.10 – mobilno zaglavlje koraka i zaobljeni tabovi
-
-- U mobilnom prikazu tekstualni dio `.section-heading` može se suziti bez guranja numeričke oznake koraka. `.section-icon` ima fiksnu fleksibilnu osnovu od 46 px, odnosno 36 px na zaslonima do 390 px, pa zadržava postojeće dimenzije i ne spljošti se kada opis prvog koraka prelama tekst.
-- Navigacija koraka vizualno je povezana s karticom obrasca. Aktivni tab koristi istu površinsku boju i rub kao sadržaj ispod njega, a ostali tabovi zadržavaju svoje pozadinske boje i obrube.
-- Na preglednicima koji podržavaju CSS `shape()` aktivni tab dobiva zaobljene donje prijelaze pomoću `clip-path`, prema pristupu iz [Modern CSS Round-Out Tabs](https://blog.master.dev/modern-css-round-out-tabs/). Ostali preglednici dobivaju jednostavniji fallback sa zaobljenim gornjim kutovima.
-- Dimenzije, raspored stupaca, unutarnji razmaci i tipografija steppera ostaju nepromijenjeni; uklonjen je samo razmak između navigacije i kartice kako bi aktivni tab mogao dijeliti zajednički rub s karticom.
-- CSS je sinkroniziran između React/Vite i GitHub Pages inačice.
-
-
-## Izdanje 2.4.11 – završno spajanje aktivnog taba i mobilni razmaci
-
-- Kada je aktivan prvi korak („Platitelj”), gornji lijevi kut obrasca nema zaobljenje kako bi se spojio s lijevim donjim prijelazom aktivnog taba. Kada je aktivan treći korak („Plaćanje”), na isti se način uklanja samo gornje desno zaobljenje. Drugi korak zadržava oba gornja zaobljena kuta.
-- React inačica označava obrazac klasom `form-card--step-N` prema aktivnom koraku; statička inačica tu klasu ažurira pri svakoj navigaciji. Time se ne oslanja na `:has()` selektor za povezivanje taba i obrasca.
-- Na mobilnim zaslonima povećan je vodoravni unutarnji razmak stepper tabova na 8 px, odnosno 6 px na zaslonima do 390 px. Brojevi, visina tabova i veličina tipografije nisu mijenjani.
-- Izmjene su jednake u React/Vite i GitHub Pages inačici.
-
-
-## Izdanje 2.4.12 – responzivni mobilni stepper
-
-- Na zaslonima širine do 480 px koraci se prikazuju okomito: broj koraka nalazi se iznad naziva. Time naziv više ne dijeli ograničenu vodoravnu širinu s kružnom oznakom.
-- Sva tri taba zadržavaju jednake širine, centriran sadržaj, vidljive bočne obrube i najmanje 64 px visine; na zaslonima do 350 px visina je 60 px.
-- Vodoravni raspored ostaje nepromijenjen na širim mobilnim zaslonima, tabletima i stolnim računalima.
-- Izmjena je jednaka u React/Vite i GitHub Pages inačici; zaobljeni aktivni tab i njegovo spajanje s karticom ostaju sačuvani.
-
-
-## Izdanje 2.4.15 – jednak i vodoravan mobilni stepper
-
-- Na zaslonima do 480 px broj koraka i naziv ponovno se prikazuju jedan pokraj drugoga, kao na desktopu.
-- Mobilni stepper koristi fleksibilni raspored s tri jednaka stupca (`flex: 1 1 0`), pa širina aktivnog taba više ne ovisi o njegovu sadržaju ili stanju.
-- Aktivni tab zadržava CSS `shape()` round-out oblik i spajanje s karticom; za preglednike bez podrške ostaje zaobljeni fallback.
-- Na vrlo uskim zaslonima smanjuju se samo unutarnji razmaci i oznaka broja, bez slaganja broja iznad naziva.
-- Za mobilne širine tadašnji zajednički `tab-girth` pseudoelemenata aktivnog taba smanjen je s desktopnih 10/9 px na prilagodljivih 3–4/2–3 px.
-- Desktop izgled i postojeći raspored ostaju nepromijenjeni; izmjena je jednaka u React/Vite i GitHub Pages inačici.
-
-### Predmemorija preglednika i objava novih verzija
-
-Pri svakom izdanju povećajte `version` u `package.json`, a zatim pokrenite `npm run pages:sync`. Skripta automatski dodaje `?v=<verzija>` CSS-u, JavaScriptu, faviconu i lokalnim ES-module uvozima statičke GitHub Pages verzije. Tako Firefox i drugi mobilni preglednici preuzimaju nove resurse umjesto da ponovno koriste staru predmemoriranu datoteku istog naziva. React/Vite produkcijska izgradnja zasebno koristi hashirane nazive izlaznih resursa.
-
-
-## Izdanje 2.4.16 – odvojeni gornji i donji lukovi mobilnog taba
-
-- Geometrija `clip-path: shape()` sada koristi zasebne varijable `--tab-top-girth` i `--tab-bottom-girth`.
-- Na mobilnim zaslonima smanjuje se samo donji luk koji povezuje aktivni tab s karticom; gornji lijevi i desni kut zadržavaju zaobljenje od 10/9 px kao na desktopu.
-- Time se uklanja kvadratičan izgled aktivnog taba na najmanjim zaslonima, bez promjene širine tabova, vodoravnog rasporeda ili desktop dizajna.
-- `pages:sync` osvježava verzijske oznake resursa na `?v=2.4.16`.
-
-
-## Izdanje 2.4.17 – simetrična geometrija aktivnog taba
-
-- Ispravljena je geometrija `clip-path: shape()` aktivnog taba: lijevi i desni donji luk sada koriste isti horizontalni radijus (`--tab-top-girth`), dok `--tab-bottom-girth` određuje samo vertikalnu dubinu spoja s obrascem.
-- Time su lijeva i desna strana zrcalno simetrične i na mobilnim zaslonima, gdje se dubina donjeg spoja smanjuje. Gornji lijevi i desni kut ostaju jednaki.
-- Nisu mijenjani širina tabova, njihov vodoravni raspored, dimenzije oznaka ni desktop dizajn.
-- `pages:sync` postavlja nove cache-busting oznake `?v=2.4.17`.
-
-
-## Izdanje 2.4.22 – navigacija koracima i dosljedniji tabovi
-
-- Navigacija dopušta izravan klik na treći korak čim su svi prethodni koraci valjani. Nakon povratka s trećeg na drugi korak, tab trećeg koraka ostaje dostupan dok su podaci primatelja valjani; ako nisu, navigacija otvara prvi korak s pogreškom i fokusira nevaljano polje.
-- Provjera preduvjeta zajednička je React i statičkoj GitHub Pages inačici. Neobvezna polja platitelja ne blokiraju prijelaz kada su prazna, ali djelomično unesene nevaljane vrijednosti blokiraju ga.
-- Sve tri oznake koraka koriste isti oblik i round-out spoj s karticom obrasca. Aktivni, dovršeni, dostupni i nedostupni koraci razlikuju se bojom, a ne osnovnom geometrijom. U fallback prikazu bez podrške za CSS `shape()` svi tabovi zadržavaju jednake zaobljene gornje kutove i ravni donji spoj.
-- Status prepoznate banke ostaje u jednom retku uz statusnu točku; dulji tekst prelama se unutar vlastitog bloka, bez prebacivanja ispod točke.
-- Prijedlozi šifre namjene prikazuju četveroslovni kod i hrvatski naziv iz HUB-ova objavljenog popisa. Pretraživanje radi po kodu i nazivu, a u HUB3A zapisu ostaje samo kod.
-- Dodani su regresijski testovi za navigaciju, pretraživanje/oznake šifri namjene, status banke i zajedničku geometriju tabova. `pages:sync` postavlja nove cache-busting oznake `?v=2.4.22`.
-
-
-## Izdanje 2.4.21 – poravnanje oznaka koraka i obvezna polja
-
-- Oznake `01`, `02` i `03` poravnate su uz gornji rub zaglavlja, neovisno o visini sadržaja, opisu ili prelamanju naslova.
-- Uklonjen je dugi opis neobveznih podataka platitelja. Sva polja bez zvjezdice ostaju neobvezna.
-- Obvezna polja dobivaju crvenu zvjezdicu uz naziv, uz kratku legendu „* Obvezno polje”. Izvorni atribut `required` na kontrolama ostaje sačuvan radi validacije i pristupačnosti.
-- Isti prikaz primijenjen je u React/Vite aplikaciji i statičkoj GitHub Pages inačici.
-- `pages:sync` postavlja nove cache-busting oznake resursa na `?v=2.4.21`.
-
-
-## Izdanje 2.4.20 – puna širina aktivnog mobilnog taba
-
-- Ispravljena je putanja `clip-path: shape()` aktivnog taba. Lijeva i desna bočna stranica sada ostaju na vanjskim rubovima Flexbox elementa (`x = 0` i `x = 100%`), umjesto da se obje uvlače prema sredini.
-- Gornji kutovi zadržavaju zaobljenje, a donji kutovi i dalje imaju round-out spoj s karticom obrasca. Na mobitelu se smanjuje samo vertikalna dubina donjih lukova.
-- Sva tri taba zadržavaju jednake Flexbox širine; aktivni tab sada je i vizualno jednake širine te poravnat s obrascem. Nisu mijenjani sadržaj, dimenzije elemenata, razmaci ni ponašanje navigacije.
-- Dodan je regresijski test koji provjerava da obje bočne stranice aktivnog oblika dodiruju puni rub elementa.
-- `pages:sync` postavlja nove cache-busting oznake resursa na `?v=2.4.20`.
-
-
-## Izdanje 2.4.19 – nastavak prekinute instalacije
-
-- `install.sh` ostaje jedina ulazna točka za sinkronizaciju razvojnog projekta na `main` i statičke objave na `gh-pages`.
-- Ako prethodno pokretanje ostavi nepohranjene promjene (primjerice prekid nakon `rsync` ili `git diff --check`), skripta ih prikazuje i nudi spremanje u sigurnosni stash.
-- Stash obuhvaća praćene i nove neversionirane datoteke. Nakon potvrde skripta sama nastavlja testove, Vite izgradnju, commit i interaktivni push obiju grana.
-- Prije stashiranja provjerava sadrži li nepohranjeno lokalno `main` stablo valjaniji potpuni poštanski šifrarnik. Ako ga sadrži, čuva ga u direktoriju paketa kako se podaci ne bi izgubili tijekom oporavka.
-- Sigurnosni stash ostaje lokalno dostupan naredbom `git stash list`; skripta ga ne briše niti automatski vraća jer može sadržavati djelomičnu staru objavu.
-- Neriješeni merge konflikti ili odbijanje stashiranja sigurno zaustavljaju postupak bez prepisivanja promjena.

@@ -486,3 +486,11 @@ test('install.sh ne zamjenjuje noviji potpuni XML šifrarnik starijim većim ši
   const pagesData = git(target, ['show', 'origin/gh-pages:data.js']);
   assert.match(pagesData, /"postalCode":"48306"[^}]*"postalOffice":"Sokolovac"/);
 });
+
+
+test('install.sh koristi verziju paketa u porukama commita', async () => {
+  const installer = await readFile(new URL('../install.sh', import.meta.url), 'utf8');
+  assert.match(installer, /PACKAGE_VERSION=.*package\.json/s);
+  assert.match(installer, /HUB3A generator v\$\{PACKAGE_VERSION\}: ujednačavanje tabova i forme/);
+  assert.match(installer, /Objava HUB3A generatora v\$\{PACKAGE_VERSION\}/);
+});

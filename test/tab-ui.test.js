@@ -70,18 +70,26 @@ test('aktivni, dovršeni i dostupni tabovi imaju različite boje, ali zajedničk
   assert.match(css, /:root\[data-theme="dark"\] \.stepper__item\.is-complete\s*\{[^}]*--tab-surface:\s*#1a342e/s);
 });
 
-test('kartica spaja gornji lijevi ili desni kut s odgovarajućim tabom', async () => {
+test('rub forme vidljiv je ispod neaktivnih tabova, a aktivni tab prekriva liniju', async () => {
+  const css = await styles();
+  assert.match(css, /\.stepper::after\s*\{[^}]*position:\s*absolute[^}]*z-index:\s*1[^}]*bottom:\s*0[^}]*height:\s*1px[^}]*background:\s*var\(--card-border\)[^}]*pointer-events:\s*none/s);
+  assert.match(css, /\.stepper__item\s*\{[^}]*z-index:\s*0/s);
+  assert.match(css, /\.stepper__item\.is-current\s*\{[^}]*z-index:\s*3/s);
+});
+
+test('forma ima ravne gornje kutove i ne ovisi o aktivnom koraku', async () => {
   const css = await styles();
   const react = await read('../src/App.jsx');
   const pagesHtml = await read('../site/index.html');
   const pagesApp = await read('../site/app.js');
 
-  assert.match(css, /\.form-card\.form-card--step-0\s*\{\s*border-top-left-radius:\s*0\s*;/);
-  assert.match(css, /\.form-card\.form-card--step-2\s*\{\s*border-top-right-radius:\s*0\s*;/);
-  assert.match(react, /className=\{`form-card form-card--step-\$\{step\}`\}/);
-  assert.match(pagesHtml, /<form class="form-card form-card--step-0" id="payment-form"/);
-  assert.match(pagesApp, /formElement\.classList\.remove\('form-card--step-0', 'form-card--step-1', 'form-card--step-2'\)/);
-  assert.match(pagesApp, /formElement\.classList\.add\(`form-card--step-\$\{currentStep\}`\)/);
+  assert.match(css, /\.form-card\s*\{\s*border-radius:\s*0 0 20px 20px\s*;\s*\}/);
+  const narrow = css.slice(css.indexOf('@media (max-width: 390px)'), css.indexOf('@media (max-width: 480px)'));
+  assert.match(narrow, /\.form-card\s*\{\s*border-radius:\s*0 0 15px 15px\s*;\s*\}/);
+  assert.doesNotMatch(css, /\.form-card\.form-card--step-[012]/);
+  assert.match(react, /<form className="form-card" onSubmit=\{handleGenerate\} noValidate>/);
+  assert.match(pagesHtml, /<form class="form-card" id="payment-form" novalidate>/);
+  assert.doesNotMatch(pagesApp, /formElement\.classList\.(?:remove|add)\([^)]*form-card--step/);
 });
 
 test('mobilni stepper zadržava jednak vodoravni raspored svih triju tabova', async () => {

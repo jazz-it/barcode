@@ -1,7 +1,7 @@
 {
   "name": "hub3a-pdf417-generator-hr",
   "private": true,
-  "version": "2.4.22",
+  "version": "2.4.23",
   "type": "module",
   "engines": {
     "node": ">=22.12.0"

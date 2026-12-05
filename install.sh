@@ -86,6 +86,7 @@ for command_name in git rsync node npm; do
   fi
 done
 
+
 for required_file in \
   "$SCRIPT_DIR/package.json" \
   "$SCRIPT_DIR/src/data/postal-places.json" \
@@ -100,6 +101,12 @@ for required_file in \
     exit 1
   fi
 done
+
+PACKAGE_VERSION="$(node -e 'const fs=require("node:fs"); const p=JSON.parse(fs.readFileSync(process.argv[1], "utf8")); process.stdout.write(p.version || "");' "$SCRIPT_DIR/package.json")"
+if [[ -z "$PACKAGE_VERSION" ]]; then
+  echo "Pogreška: nije moguće pročitati verziju iz package.json." >&2
+  exit 1
+fi
 
 if [[ ! -d "$TARGET_INPUT" ]]; then
   echo "Pogreška: ciljni direktorij ne postoji: $TARGET_INPUT" >&2
@@ -528,7 +535,7 @@ echo "Promjene pripremljene za main:"
     exit 1
   fi
   git -C "$REPO_ROOT" add -A
-  git -C "$REPO_ROOT" commit -m "Ažuriranje HUB3A generatora i poštanskog šifrarnika"
+  git -C "$REPO_ROOT" commit -m "HUB3A generator v${PACKAGE_VERSION}: ujednačavanje tabova i forme"
 else
   echo "Grana main već sadrži identičan izvorni projekt; nema novih promjena za commit."
 fi
@@ -595,7 +602,7 @@ echo "Promjene pripremljene za gh-pages:"
     exit 1
   fi
   git -C "$REPO_ROOT" add -A
-  git -C "$REPO_ROOT" commit -m "Objava ažuriranog HUB3A generatora"
+  git -C "$REPO_ROOT" commit -m "Objava HUB3A generatora v${PACKAGE_VERSION}"
 else
   echo "Sadržaj gh-pages već je ažuran; nema novih promjena za commit."
 fi

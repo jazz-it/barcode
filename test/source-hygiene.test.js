@@ -50,3 +50,12 @@ test('autorske tekstualne datoteke nemaju prazan redak na kraju', async () => {
     `Ukloni suvišne prazne retke na kraju datoteka:\n${violations.join('\n')}`
   );
 });
+
+
+test('README ne održava ručni dnevnik izdanja ni verzijski banner', async () => {
+  const readme = await readFile('README.md', 'utf8');
+  assert.doesNotMatch(readme, /^## Izdanje \d+\.\d+\.\d+/m);
+  assert.doesNotMatch(readme, /Trenutačna verzija:\s*\d+\.\d+\.\d+/i);
+  assert.match(readme, /povećajte `version` u `package\.json`/);
+  assert.match(readme, /npm run pages:sync/);
+});
