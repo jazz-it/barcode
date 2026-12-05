@@ -4,12 +4,11 @@ import {
   normalizeSearch,
   PAYMENT_MODELS,
   validateAll,
-  validateStepOne,
-  validateStepTwo
-} from './lib/validation.js?v=2.4.21';
-import { banks, postalPlaces, postalOffices } from './data.js?v=2.4.21';
-import { PURPOSE_CODES as purposeCodes } from './data/purpose-codes.js?v=2.4.21';
-import { attachAutocomplete, buildPostalCityOptions, buildPostalOfficeOptions, filterAutocompleteOptions, filterPostalOfficeOptions } from './autocomplete.js?v=2.4.21';
+  validateBeforeStep
+} from './lib/validation.js?v=2.4.22';
+import { banks, postalPlaces, postalOffices } from './data.js?v=2.4.22';
+import { PURPOSE_CODE_OPTIONS as purposeCodeOptions } from './data/purpose-codes.js?v=2.4.22';
+import { attachAutocomplete, buildPostalCityOptions, buildPostalOfficeOptions, filterAutocompleteOptions, filterPostalOfficeOptions } from './autocomplete.js?v=2.4.22';
 
 const postalOfficeOptions = buildPostalOfficeOptions(postalPlaces, postalOffices);
 const postalCityOptions = buildPostalCityOptions(postalPlaces, postalOffices);
@@ -70,6 +69,7 @@ function applyPostalSelection(prefix, place) {
   autoFilledPostal.set(`${prefix}City`, place.city);
   clearPostalErrors(prefix);
   clearGeneratedResult();
+  updateStepperAvailability();
 }
 
 function updatePostalCounterpart(input) {
@@ -130,7 +130,7 @@ function initAutocompletes() {
         return filterAutocompleteOptions(postalCityOptions, query, (place) => `${place.city} ${place.postalCode}`, 8, (place) => place.city);
       }
       if (source === 'purpose-code') {
-        return filterAutocompleteOptions(purposeCodes, query, (code) => code, 8);
+        return filterAutocompleteOptions(purposeCodeOptions, query, (item) => `${item.code} ${item.label}`, 8, (item) => item.code);
       }
       return filterAutocompleteOptions(PAYMENT_MODELS, query, (model) => `${model.code} ${model.label}`, 8);
     };
@@ -138,7 +138,7 @@ function initAutocompletes() {
     const labelFor = (option) => {
       if (source === 'postal-code') return `${option.postalCode} — ${option.postalOffice}`;
       if (source === 'city') return `${option.city} — ${option.postalCode}`;
-      return source === 'model' ? option.label : option;
+      return source === 'model' ? option.label : source === 'purpose-code' ? `${option.code} — ${option.label}` : option;
     };
 
     attachAutocomplete(input, {
@@ -154,7 +154,7 @@ function initAutocompletes() {
         if (source === 'postal-code' || source === 'city') {
           applyPostalSelection(prefix, option);
         } else if (source === 'purpose-code') {
-          input.value = option;
+          input.value = option.code;
           clearFieldError('purposeCode');
           clearGeneratedResult();
         } else {
@@ -228,6 +228,20 @@ function showErrors(errors) {
   }
 }
 
+function updateStepperAvailability() {
+  const form = readForm();
+  const canOpen = {
+    1: !validateBeforeStep(1, form, postalValidationPlaces),
+    2: !validateBeforeStep(2, form, postalValidationPlaces)
+  };
+
+  stepButtons.forEach((button, index) => {
+    const isAvailable = index > currentStep && Boolean(canOpen[index]);
+    button.classList.toggle('is-available', isAvailable);
+    button.disabled = index > currentStep && !isAvailable;
+  });
+}
+
 function showStep(nextStep) {
   currentStep = Math.max(0, Math.min(2, nextStep));
   formElement.classList.remove('form-card--step-0', 'form-card--step-1', 'form-card--step-2');
@@ -236,36 +250,39 @@ function showStep(nextStep) {
   stepButtons.forEach((button, index) => {
     button.classList.toggle('is-current', index === currentStep);
     button.classList.toggle('is-complete', index < currentStep);
-    const canOpenNextStep = currentStep === 0 && index === 1;
-    button.classList.toggle('is-available', canOpenNextStep);
-    button.disabled = index > currentStep && !canOpenNextStep;
     button.removeAttribute('aria-current');
     if (index === currentStep) button.setAttribute('aria-current', 'step');
     button.querySelector('.stepper__number').textContent = index < currentStep ? '✓' : String(index + 1);
   });
+  updateStepperAvailability();
   panels[currentStep].querySelector('h2')?.focus();
   clearGlobalError();
+}
+
+function navigateToStep(targetStep) {
+  if (targetStep <= currentStep) {
+    clearErrors();
+    showStep(targetStep);
+    return true;
+  }
+
+  const blocked = validateBeforeStep(targetStep, readForm(), postalValidationPlaces);
+  if (blocked) {
+    clearErrors();
+    showStep(blocked.step);
+    showErrors(blocked.errors);
+    panels[blocked.step].querySelector('[aria-invalid="true"]')?.focus();
+    return false;
+  }
+
+  clearErrors();
+  showStep(targetStep);
+  return true;
 }
 
 function clearGlobalError() {
   globalError.textContent = '';
   globalError.classList.add('is-hidden');
-}
-
-function validateCurrentStep() {
-  const form = readForm();
-  const errors = currentStep === 0
-    ? validateStepOne(form, postalValidationPlaces)
-    : currentStep === 1
-      ? validateStepTwo(form, postalValidationPlaces)
-      : validateStepThree(form);
-  showErrors(errors);
-  if (Object.keys(errors).length) {
-    const firstInvalid = panels[currentStep].querySelector('[aria-invalid="true"]');
-    firstInvalid?.focus();
-    return false;
-  }
-  return true;
 }
 
 function updateBankMatch() {
@@ -317,7 +334,7 @@ function drawBarcode(record) {
 function generate(event) {
   event.preventDefault();
   if (currentStep < 2) {
-    if (validateCurrentStep()) showStep(currentStep + 1);
+    navigateToStep(currentStep + 1);
     return;
   }
   const form = readForm();
@@ -359,7 +376,7 @@ function generate(event) {
 
 function connectEvents() {
   document.querySelectorAll('[data-next]').forEach((button) => button.addEventListener('click', () => {
-    if (validateCurrentStep()) showStep(currentStep + 1);
+    navigateToStep(currentStep + 1);
   }));
   document.querySelectorAll('[data-back]').forEach((button) => button.addEventListener('click', () => {
     clearErrors();
@@ -367,13 +384,7 @@ function connectEvents() {
   }));
   stepButtons.forEach((button) => button.addEventListener('click', () => {
     const index = Number(button.dataset.stepNav);
-    if (index < currentStep) {
-      showStep(index);
-    } else if (currentStep === 0 && index === 1 && validateCurrentStep()) {
-      // Platitelj je neobvezan: „Primatelj” je izravna navigacija
-      // i koristi istu validaciju kao gumb „Nastavi”.
-      showStep(1);
-    }
+    if (index !== currentStep) navigateToStep(index);
   }));
 
   formElement.addEventListener('submit', generate);
@@ -399,6 +410,7 @@ function connectEvents() {
         input.removeAttribute('aria-invalid');
       }
       clearGeneratedResult();
+      updateStepperAvailability();
     });
   });
 
