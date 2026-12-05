@@ -23,6 +23,8 @@ Zapis sadržava 14 redaka odvojenih znakom LF (`\n`):
 
 Na kraju zapisa dodaje se završni LF. Kodna stranica teksta je UTF-8. Polja se ne dopunjuju do maksimalne duljine; iznos je iznimka i popunjava se vodećim nulama. Nije dopušteno automatski kratiti tekst jer bi se time mogla promijeniti svrha naloga.
 
+**Minimalne duljine tekstualnih polja aplikacijsko su UX pravilo, a ne minimalne duljine propisane HUB3A specifikacijom.** Naziv platitelja i primatelja mora imati najmanje 2 znaka, adresa platitelja i primatelja najmanje 3, a mjesto najmanje 2 znaka. Opis plaćanja prihvaća najmanje 3 znaka. Ta se pravila primjenjuju i na neobvezna polja platitelja ako korisnik u njih nešto upiše; potpuno prazna neobvezna polja ostaju dopuštena. Iznos može biti `1` EUR, a poziv na broj zadržava minimum koji proizlazi iz odabranog modela (primjerice, HR00 dopušta jednu znamenku).
+
 **Podaci o platitelju (retci 4–6) neobvezni su.** Mogu ostati potpuno prazni. Ako je unesen samo dio podataka, provjerava se ispravnost unesenih vrijednosti; poštanski broj i mjesto mogu biti oba prazna, a ako se unese samo jedno od njih, provjerava se samostalno. Ako su uneseni oba, provjerava se njihova međusobna usklađenost kada je kombinacija poznata u lokalnom šifrarniku. Podaci primatelja i plaćanja ostaju obvezni prema pravilima aplikacije.
 
 ## Hrvatski IBAN i bankovni vodeći broj

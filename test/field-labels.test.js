@@ -72,3 +72,12 @@ test('zvjezdica koristi semantičku boju pogreške u obje teme', async () => {
   assert.match(css, /\.field__required\s*\{[^}]*color:\s*var\(--danger\)/s);
   assert.match(css, /\.field-legend span\s*\{[^}]*color:\s*var\(--danger\)/s);
 });
+
+test('status prepoznavanja banke koristi ispravno hrvatsko sklanjanje u Reactu i Pages inačici', async () => {
+  const app = await read('../src/App.jsx');
+  const pagesApp = await read('../site/app.js');
+  assert.match(app, /formatCroatianCharacterNoun\(bankRecognition\.remaining\)/);
+  assert.match(pagesApp, /formatCroatianCharacterNoun\(recognition\.remaining\)/);
+  assert.doesNotMatch(app, /remaining === 1/);
+  assert.doesNotMatch(pagesApp, /remaining === 1/);
+});

@@ -8,6 +8,9 @@ import {
   HUB3A_CURRENCIES,
   validateStepThree,
   validateStepOne,
+  validateStepTwo,
+  validateHubText,
+  formatCroatianCharacterNoun,
   findBankByIban,
   getBankRecognition,
   parseEuroAmount,
@@ -216,4 +219,59 @@ test('neobvezni podaci platitelja provjeravaju se samo ako su uneseni', () => {
   assert.deepEqual(validateStepOne({ ...VALID_FORM, payerPostalCode: '10000', payerCity: '' }, postalPlaces), {});
   assert.deepEqual(validateStepOne({ ...VALID_FORM, payerPostalCode: '', payerCity: 'Zagreb' }, postalPlaces), {});
   assert.match(validateStepOne({ ...VALID_FORM, payerPostalCode: '1000', payerCity: '' }, postalPlaces).payerPostalCode, /5 znamenaka/);
+});
+
+test('hrvatsko sklanjanje riječi znak ispravno pokriva jedninu, dvojinu, množinu i iznimke 11–14', () => {
+  assert.deepEqual([1, 2, 3, 4, 5, 11, 12, 14, 21, 22, 25].map(formatCroatianCharacterNoun), [
+    'znak', 'znaka', 'znaka', 'znaka', 'znakova', 'znakova', 'znakova', 'znakova', 'znak', 'znaka', 'znakova'
+  ]);
+});
+
+test('minimalne duljine tekstualnih polja prikazuju gramatički ispravnu poruku', () => {
+  assert.equal(validateHubText('', 30, 'Polje', { minLength: 1 }), 'Polje: unesite najmanje 1 znak.');
+  assert.equal(validateHubText('A', 30, 'Polje', { minLength: 2 }), 'Polje: unesite najmanje 2 znaka.');
+  assert.equal(validateHubText('AB', 30, 'Polje', { minLength: 3 }), 'Polje: unesite najmanje 3 znaka.');
+  assert.equal(validateHubText('ABCD', 30, 'Polje', { minLength: 5 }), 'Polje: unesite najmanje 5 znakova.');
+  assert.equal(validateHubText('A'.repeat(11), 30, 'Polje', { minLength: 12 }), 'Polje: unesite najmanje 12 znakova.');
+  assert.equal(validateHubText('A'.repeat(20), 30, 'Polje', { minLength: 21 }), 'Polje: unesite najmanje 21 znak.');
+  assert.equal(validateHubText('A'.repeat(21), 30, 'Polje', { minLength: 22 }), 'Polje: unesite najmanje 22 znaka.');
+  assert.equal(validateHubText('A'.repeat(22), 30, 'Polje', { minLength: 22 }), '');
+});
+
+test('obvezni tekstualni podaci primatelja traže najmanje 2 znaka za naziv i 3 za adresu', () => {
+  const shortName = validateStepTwo({ ...VALID_FORM, recipientName: 'A' }, postalPlaces);
+  assert.equal(shortName.recipientName, 'Ime i prezime / naziv primatelja: unesite najmanje 2 znaka.');
+
+  const shortAddress = validateStepTwo({ ...VALID_FORM, recipientAddress: 'A1' }, postalPlaces);
+  assert.equal(shortAddress.recipientAddress, 'Adresa primatelja: unesite najmanje 3 znaka.');
+
+  assert.equal(validateStepTwo({ ...VALID_FORM, recipientName: 'AB', recipientAddress: 'A 1' }, postalPlaces).recipientName, undefined);
+  assert.equal(validateStepTwo({ ...VALID_FORM, recipientName: 'AB', recipientAddress: 'A 1' }, postalPlaces).recipientAddress, undefined);
+});
+
+test('neobvezni podaci platitelja validiraju minimalnu duljinu samo ako su uneseni', () => {
+  assert.deepEqual(validateStepOne({ ...VALID_FORM, payerName: '', payerAddress: '' }, postalPlaces), {});
+
+  const shortName = validateStepOne({ ...VALID_FORM, payerName: 'A' }, postalPlaces);
+  assert.equal(shortName.payerName, 'Ime i prezime / naziv platitelja: unesite najmanje 2 znaka.');
+
+  const shortAddress = validateStepOne({ ...VALID_FORM, payerAddress: 'A1' }, postalPlaces);
+  assert.equal(shortAddress.payerAddress, 'Adresa platitelja: unesite najmanje 3 znaka.');
+
+  const shortCity = validateStepOne({ ...VALID_FORM, payerPostalCode: '', payerCity: 'X' }, postalPlaces);
+  assert.equal(shortCity.payerCity, 'Mjesto platitelja: unesite najmanje 2 znaka.');
+
+  assert.equal(validateStepOne({ ...VALID_FORM, payerName: 'AB', payerAddress: 'A 1', payerCity: 'XY' }, postalPlaces).payerName, undefined);
+});
+
+test('mjesto primatelja mora imati barem 2 znaka, neovisno o duljini poštanskog broja', () => {
+  assert.equal(validatePostalPair('10000', 'X'), 'Mjesto: unesite najmanje 2 znaka.');
+  assert.match(validateStepTwo({ ...VALID_FORM, recipientCity: 'X' }, postalPlaces).recipientCity, /najmanje 2 znaka/);
+});
+
+test('opis plaćanja prihvaća 3 znaka, a iznos i HR00 poziv na broj zadržavaju legitimni minimum od 1', () => {
+  assert.equal(validateStepThree({ ...VALID_FORM, description: 'Da' }).description, 'Opis plaćanja: unesite najmanje 3 znaka.');
+  assert.equal(validateStepThree({ ...VALID_FORM, description: 'Dar', amount: '1', reference: '1' }).description, undefined);
+  assert.equal(validateStepThree({ ...VALID_FORM, description: 'Dar', amount: '1', reference: '1' }).amount, undefined);
+  assert.equal(validateStepThree({ ...VALID_FORM, description: 'Dar', amount: '1', reference: '1' }).reference, undefined);
 });

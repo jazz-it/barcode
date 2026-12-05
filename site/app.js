@@ -1,14 +1,15 @@
 import {
   buildHub3ARecord,
   getBankRecognition,
+  formatCroatianCharacterNoun,
   normalizeSearch,
   PAYMENT_MODELS,
   validateAll,
   validateBeforeStep
-} from './lib/validation.js?v=2.4.23';
-import { banks, postalPlaces, postalOffices } from './data.js?v=2.4.23';
-import { PURPOSE_CODE_OPTIONS as purposeCodeOptions } from './data/purpose-codes.js?v=2.4.23';
-import { attachAutocomplete, buildPostalCityOptions, buildPostalOfficeOptions, filterAutocompleteOptions, filterPostalOfficeOptions } from './autocomplete.js?v=2.4.23';
+} from './lib/validation.js?v=2.4.24';
+import { banks, postalPlaces, postalOffices } from './data.js?v=2.4.24';
+import { PURPOSE_CODE_OPTIONS as purposeCodeOptions } from './data/purpose-codes.js?v=2.4.24';
+import { attachAutocomplete, buildPostalCityOptions, buildPostalOfficeOptions, filterAutocompleteOptions, filterPostalOfficeOptions } from './autocomplete.js?v=2.4.24';
 
 const postalOfficeOptions = buildPostalOfficeOptions(postalPlaces, postalOffices);
 const postalCityOptions = buildPostalCityOptions(postalPlaces, postalOffices);
@@ -296,7 +297,7 @@ function updateBankMatch() {
   match.classList.remove('is-hidden');
   match.dataset.status = recognition.status;
   if (recognition.status === 'pending') {
-    text.textContent = `Prepoznata banka: unesite još ${recognition.remaining} ${recognition.remaining === 1 ? 'znak' : 'znakova'} IBAN-a.`;
+    text.textContent = `Prepoznata banka: unesite još ${recognition.remaining} ${formatCroatianCharacterNoun(recognition.remaining)} IBAN-a.`;
   } else if (recognition.status === 'recognized') {
     text.textContent = `Prepoznata banka: ${recognition.bank.name} (VBDI ${recognition.bank.code}).`;
   } else {

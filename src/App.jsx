@@ -7,6 +7,7 @@ import { buildPostalCityOptions, buildPostalOfficeOptions, filterAutocompleteOpt
 import {
   buildHub3ARecord,
   getBankRecognition,
+  formatCroatianCharacterNoun,
   normalizeSearch,
   PAYMENT_MODELS,
   validateAll,
@@ -573,7 +574,7 @@ function App() {
                   <span className="status-dot" aria-hidden="true" />
                   <span className="bank-status-text">
                     {bankRecognition.status === 'pending'
-                      ? `Prepoznata banka: unesite još ${bankRecognition.remaining} ${bankRecognition.remaining === 1 ? 'znak' : 'znakova'} IBAN-a.`
+                      ? `Prepoznata banka: unesite još ${bankRecognition.remaining} ${formatCroatianCharacterNoun(bankRecognition.remaining)} IBAN-a.`
                       : bankRecognition.status === 'recognized'
                         ? <>Prepoznata banka: <strong>{bankRecognition.bank.name}</strong> <span className="bank-code">VBDI {bankRecognition.bank.code}</span></>
                         : 'Prepoznata banka: banka nije prepoznata.'}

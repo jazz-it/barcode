@@ -3,7 +3,7 @@ import {
   buildPostalOfficeOptions,
   filterAutocompleteOptions,
   filterPostalOfficeOptions
-} from './lib/autocomplete.js?v=2.4.23';
+} from './lib/autocomplete.js?v=2.4.24';
 
 /**
  * Pristupačni autocomplete bez izvornog <datalist> elementa, čiji izgled nije

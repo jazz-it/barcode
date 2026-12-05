@@ -114,10 +114,26 @@ export function parseEuroAmount(input) {
 
 const HUB_FIELD_PATTERN = /^[0-9A-ZČĆĐŠŽQWXY ,.:+?'\-/()]*$/u;
 
+export function formatCroatianCharacterNoun(count) {
+  const absoluteCount = Math.abs(count);
+  const lastTwoDigits = absoluteCount % 100;
+  if (lastTwoDigits >= 11 && lastTwoDigits <= 14) return 'znakova';
+
+  const lastDigit = absoluteCount % 10;
+  if (lastDigit === 1) return 'znak';
+  if (lastDigit >= 2 && lastDigit <= 4) return 'znaka';
+  return 'znakova';
+}
+
+function minimumLengthMessage(label, minLength) {
+  return `${label}: unesite najmanje ${minLength} ${formatCroatianCharacterNoun(minLength)}.`;
+}
+
 export function validateHubText(value, maxLength, label, { required = true, minLength = 1 } = {}) {
   const text = normalizeText(value);
-  if (required && text.length < minLength) return `${label}: unesite najmanje ${minLength} znakova.`;
-  if (!required && text.length === 0) return '';
+  if (text.length === 0) return required ? minimumLengthMessage(label, minLength) : '';
+  // Minimalna duljina vrijedi i za neobvezna polja čim ih korisnik počne ispunjavati.
+  if (text.length < minLength) return minimumLengthMessage(label, minLength);
   if (text.length > maxLength) return `${label}: najviše ${maxLength} znakova.`;
   if (!HUB_FIELD_PATTERN.test(text)) return `${label}: sadrži znak koji HUB3A ne podržava.`;
   return '';
@@ -128,6 +144,8 @@ export function validatePostalPair(postalCode, city, knownPlaces = []) {
   const place = normalizeText(city);
   if (!/^\d{5}$/.test(code)) return 'Poštanski broj mora imati 5 znamenaka.';
   if (!place) return 'Unesite mjesto.';
+  const cityError = validateHubText(place, 27, 'Mjesto', { minLength: 2 });
+  if (cityError) return cityError;
 
   // U početnom paketu šifrarnik može biti nepotpun. Poznatu kombinaciju ipak
   // provjeravamo: sprječavamo, primjerice, 10000 Split, ali ne blokiramo mjesto
@@ -153,6 +171,10 @@ export function validatePostalPair(postalCode, city, knownPlaces = []) {
 }
 
 
+function isPostalCityError(message) {
+  return /^Mjesto(?: platitelja)?:|^Unesite mjesto\./.test(String(message ?? ''));
+}
+
 function validateOptionalPostalPair(postalCode, city, knownPlaces = []) {
   const code = String(postalCode ?? '').trim();
   const place = String(city ?? '').trim();
@@ -164,37 +186,37 @@ function validateOptionalPostalPair(postalCode, city, knownPlaces = []) {
   if (code && !/^\d{5}$/.test(code)) {
     return 'Poštanski broj platitelja mora imati 5 znamenaka.';
   }
-  if (place) return validateHubText(place, 27, 'Mjesto platitelja');
+  if (place) return validateHubText(place, 27, 'Mjesto platitelja', { minLength: 2 });
   return '';
 }
 
 export function validateStepOne(form, knownPlaces = []) {
   const errors = {};
   const payer = [
-    ['payerName', 30, 'Ime i prezime / naziv platitelja'],
-    ['payerAddress', 27, 'Adresa platitelja']
+    ['payerName', 30, 'Ime i prezime / naziv platitelja', 2],
+    ['payerAddress', 27, 'Adresa platitelja', 3]
   ];
-  for (const [key, limit, label] of payer) {
-    const error = validateHubText(form[key], limit, label, { required: false });
+  for (const [key, limit, label, minLength] of payer) {
+    const error = validateHubText(form[key], limit, label, { required: false, minLength });
     if (error) errors[key] = error;
   }
   const postalError = validateOptionalPostalPair(form.payerPostalCode, form.payerCity, knownPlaces);
-  if (postalError) errors.payerPostalCode = postalError;
+  if (postalError) errors[isPostalCityError(postalError) ? 'payerCity' : 'payerPostalCode'] = postalError;
   return errors;
 }
 
 export function validateStepTwo(form, knownPlaces = []) {
   const errors = {};
   const fields = [
-    ['recipientName', 25, 'Ime i prezime / naziv primatelja'],
-    ['recipientAddress', 25, 'Adresa primatelja']
+    ['recipientName', 25, 'Ime i prezime / naziv primatelja', 2],
+    ['recipientAddress', 25, 'Adresa primatelja', 3]
   ];
-  for (const [key, limit, label] of fields) {
-    const error = validateHubText(form[key], limit, label);
+  for (const [key, limit, label, minLength] of fields) {
+    const error = validateHubText(form[key], limit, label, { minLength });
     if (error) errors[key] = error;
   }
   const postalError = validatePostalPair(form.recipientPostalCode, form.recipientCity, knownPlaces);
-  if (postalError) errors.recipientPostalCode = postalError;
+  if (postalError) errors[isPostalCityError(postalError) ? 'recipientCity' : 'recipientPostalCode'] = postalError;
   const ibanError = validateCroatianIban(form.iban);
   if (!ibanError.valid) errors.iban = ibanError.message;
   return errors;
@@ -243,7 +265,7 @@ export function validateStepThree(form) {
     errors.purposeCode = 'Odaberite valjanu četveroslovnu šifru namjene iz popisa.';
   }
 
-  const descriptionError = validateHubText(form.description, 35, 'Opis plaćanja', { minLength: 5 });
+  const descriptionError = validateHubText(form.description, 35, 'Opis plaćanja', { minLength: 3 });
   if (descriptionError) errors.description = descriptionError;
   return errors;
 }
